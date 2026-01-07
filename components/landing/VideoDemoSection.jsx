@@ -223,7 +223,7 @@ export default function VideoDemoSection() {
   };
 
   return (
-    <section className="w-full bg-[#0F1727] container-padding section-block-padding">
+    <section className="w-full bg-[var(--default)] container-padding section-block-padding">
       <MobileView
         activeImage={activeImage}
         activeIndex={activeIndex}

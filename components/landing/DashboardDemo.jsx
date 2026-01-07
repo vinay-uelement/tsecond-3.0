@@ -59,7 +59,11 @@ const PRODUCTS = [
     primaryBtn: "Know More",
     redirectlink: "/products/data-center?tab=bronto-stor",
     secondaryBtn: "Schedule a Demo",
-    highlights: ["Eliminating cloud dependency", "Low latency", "Data security"],
+    highlights: [
+      "Eliminating cloud dependency",
+      "Low latency",
+      "Data security",
+    ],
   },
 ];
 
@@ -139,13 +143,17 @@ const ProductHighlights = ({ highlights }) => (
 
 // Product Slide Component
 const ProductSlide = ({ product, onKnowMore, onScheduleDemo }) => (
+  
   <div className="pb-8 mx-auto">
+    
     <div
       className="relative overflow-hidden rounded-[6px] border-[0.5px] border-white/60 min-h-[720px] md:min-h-[1040px] lg:min-h-[600px]"
       style={GLASSMORPHISM_CARD_STYLES}
     >
       {/* Inner gradient overlay */}
       <div className="absolute inset-0 pointer-events-none" />
+      {/* Dark overlay */}
+        <div className="absolute inset-0 bg-[#0f1727]/50" />
 
       <div className="relative z-10 flex flex-col md:flex-row items-stretch gap-8 md:gap-14 section-block-padding container-padding">
         {/* Left: Content */}
@@ -188,7 +196,10 @@ const ProductSlide = ({ product, onKnowMore, onScheduleDemo }) => (
             </button>
 
             <div className="gradient-btn-wrapper min-w-[250px]">
-              <button className="gradient-btn min-w-[250px]" onClick={onScheduleDemo}>
+              <button
+                className="gradient-btn min-w-[250px]"
+                onClick={onScheduleDemo}
+              >
                 {product.secondaryBtn}
               </button>
             </div>
@@ -247,10 +258,8 @@ export default function DashboardDemo() {
       className="w-full relative pt-12 pb-2 px-4 bg-[var(--default)]"
       id="dashboard"
     >
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/50" />
-
       <div className="relative container-padding section-block-padding">
+
         {/* Product Carousel */}
         <Swiper
           modules={[Pagination, Autoplay]}
@@ -285,12 +294,14 @@ export default function DashboardDemo() {
             el: paginationRef.current,
             clickable: true,
             bulletClass: "swiper-pagination-bullet hero-bullet",
-            bulletActiveClass: "swiper-pagination-bullet-active hero-bullet-active",
+            bulletActiveClass:
+              "swiper-pagination-bullet-active hero-bullet-active",
           }}
           className="hero-swiper has-custom-pagination"
         >
           {PRODUCTS.map((product) => (
             <SwiperSlide key={product.id}>
+              
               <ProductSlide
                 product={product}
                 onKnowMore={handleKnowMore}

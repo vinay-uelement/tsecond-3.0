@@ -47,9 +47,9 @@ export default function Home() {
       </div>
       <BryBlock />
       <VideoDemoSection />
-       <DashboardDemo />
-       <TrustedBy />
-       <Testimonials />
+      <DashboardDemo />
+      <TrustedBy />
+      <Testimonials />
     </main>
   );
 }

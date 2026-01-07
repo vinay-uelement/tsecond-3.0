@@ -17,7 +17,7 @@ import Loading from "../global/Loading";
 // Product data configuration
 const PRODUCTS = [
   {
-    src: "/public/BRYCK1.webp",
+   src: "/products/BRYCK1.webp",
     modelSrc: "landing/BRYCK_Model-1.glb",
     datasheet: "pdf/Tsecond_BRYCK_datasheet.pdf",
     img: "/products/logo/BRYCK-Logo.webp",
