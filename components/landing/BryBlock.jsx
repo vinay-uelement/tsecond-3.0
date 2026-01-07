@@ -479,9 +479,9 @@ export default function BryBlock() {
               aria-label={isPlaying ? "Pause" : "Play"}
             >
               {isPlaying ? (
-                <IoPause className="md:w-4 w-3 h-3 md:h-4 text-[#c0c0c0] dark:text-[#555]" />
+                <IoPause className="md:w-4 w-3 h-3 md:h-4 text-[#c0c0c0]" />
               ) : (
-                <IoPlay className="md:w-4 w-3 h-3 md:h-4 text-[#c0c0c0] dark:text-[#555]" />
+                <IoPlay className="md:w-4 w-3 h-3 md:h-4 text-[#c0c0c0]" />
               )}
             </button>
             <div className="h-6 items-center flex justify-center">
