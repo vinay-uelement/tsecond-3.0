@@ -3,6 +3,7 @@ import BryBlock from "@/components/landing/BryBlock";
 import Hero from "@/components/landing/Hero";
 import OurMission from "@/components/landing/OurMission";
 import PioneerAI from "@/components/landing/PioneerAI";
+import VideoDemoSection from "@/components/landing/VideoDemoSection";
 import Image from "next/image";
 import { useEffect } from "react";
 
@@ -42,6 +43,7 @@ export default function Home() {
         </div>
       </div>
       <BryBlock />
+      <VideoDemoSection />
     </main>
   );
 }
