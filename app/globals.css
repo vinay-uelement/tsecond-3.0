@@ -322,3 +322,128 @@ body {
   position: relative;
   z-index: 1;
 }
+
+.gradient-circle-overlay {
+  position: absolute;
+  top: 50%;
+  /* Position at the end of first card (100% / 1.35 = 74.07%) + half gap */
+  left: calc((100% / 1.35) + 10px);
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Outermost ring - 86px total (40 + 46) - 6% opacity */
+.gradient-circle-overlay::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: rgba(67, 67, 67, 0.06);
+}
+
+/* Middle ring - 76px total (40 + 36) - 11% opacity */
+.gradient-circle-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: rgba(67, 67, 67, 0.11);
+}
+
+/* Inner ring - 66px total (40 + 26) - 15% opacity */
+.gradient-circle-inner-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(67, 67, 67, 0.15);
+}
+
+/* Core gradient circle - 40px */
+.gradient-circle-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #aa00f8 0%, #2080f9 100%);
+}
+
+@media (max-width: 768px) {
+  .gradient-circle-overlay {
+    display: none;
+  }
+}
+
+/* Hero Swiper */
+.hero-swiper {
+  padding: 25px 0 25px 0 !important;
+}
+
+.hero-swiper .swiper-pagination {
+  bottom: 10px !important;
+}
+
+.hero-bullet {
+  width: 15px;
+  height: 15px;
+  background: #d9d9d9 !important;
+  opacity: 1 !important;
+  margin: 0 5px !important;
+  border-radius: 1px !important;
+}
+
+.hero-bullet-active {
+  border-radius: 2px !important;
+  width: 57px !important;
+  background: linear-gradient(
+    92.9deg,
+    #aa00f8 -5.94%,
+    #2080f9 102.61%
+  ) !important;
+}
+
+/* Hero Swiper - Dark Mode */
+.dark .hero-bullet {
+  background: #555555 !important;
+}
+
+.dark .hero-bullet-active {
+  background: linear-gradient(
+    92.9deg,
+    #aa00f8 -5.94%,
+    #2080f9 102.61%
+  ) !important;
+}
+
+/* Custom Pagination Container */
+.custom-pagination {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0px !important;
+  position: relative !important;
+}
+
+/* Remove default Swiper pagination positioning when using custom container */
+.hero-swiper.has-custom-pagination .swiper-pagination {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Play/Pause Button */
+.play-pause-btn {
+  width: 20px;
+  height: 40px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.swiper-pagination-bullets,
+.swiper-pagination-bullets.swiper-pagination-horizontal {
+  bottom: 0px !important;
+}
