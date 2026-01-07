@@ -1,5 +1,6 @@
 "use client";
 import BryBlock from "@/components/landing/BryBlock";
+import DashboardDemo from "@/components/landing/DashboardDemo";
 import Hero from "@/components/landing/Hero";
 import OurMission from "@/components/landing/OurMission";
 import PioneerAI from "@/components/landing/PioneerAI";
@@ -44,6 +45,7 @@ export default function Home() {
       </div>
       <BryBlock />
       <VideoDemoSection />
+       <DashboardDemo />
     </main>
   );
 }
