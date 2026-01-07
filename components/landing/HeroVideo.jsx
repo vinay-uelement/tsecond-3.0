@@ -23,7 +23,7 @@ const HeroVideo = ({ src, isMobile, loaded, setLoaded }) => {
     <video
       ref={videoRef}
       key={src}
-      className={`absolute inset-0 w-full h-full object-cover ${
+      className={`absolute inset-0 w-full h-full object-cover rounded-[6px] ${
         isMobile ? "block md:hidden" : "hidden md:block"
       }`}
       src={src}

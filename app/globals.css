@@ -252,3 +252,41 @@ body {
 .gradient-btn-white {
   @apply px-6 py-2 rounded-[6px] cursor-pointer text-black shadow-lg transition transform duration-300 backdrop-blur-md text-[14px] font-inter-medium md:text-[16px] bg-[#fff];
 }
+
+.gradient-bg-btn {
+  background: linear-gradient(92.9deg, #aa00f8 -5.94%, #2080f9 102.61%);
+  color: #fff;
+  padding: 8px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gradient-bg-btn:hover {
+  /* transform: scale(1.05); */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 768px) {
+  .gradient-bg-btn {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(92.9deg, #aa00f8 -5.94%, #2080f9 102.61%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* for Firefox */
+  color: transparent;
+}
+
+.grecaptcha-badge {
+  visibility: hidden;
+}
