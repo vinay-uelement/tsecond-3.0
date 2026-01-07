@@ -1,5 +1,7 @@
 "use client";
 import Hero from "@/components/landing/Hero";
+import OurMission from "@/components/landing/OurMission";
+import PioneerAI from "@/components/landing/PioneerAI";
 import Image from "next/image";
 import { useEffect } from "react";
 
@@ -28,7 +30,16 @@ export default function Home() {
 
   return (
     <main className="">
-     <Hero />
+      <div className="relative overflow-hidden hero-gradient ">
+        <div className="relative">
+          <div className="bg-gradient-to-r from-[#53535300] via-[#1D377B99] to-[#113369] inset-0 absolute"></div>
+          <Hero />
+        </div>
+        <div className="container-padding">
+          <OurMission />
+          <PioneerAI />
+        </div>
+      </div>
     </main>
   );
 }

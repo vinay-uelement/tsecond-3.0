@@ -290,3 +290,35 @@ body {
 .grecaptcha-badge {
   visibility: hidden;
 }
+
+.hero-gradient {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-gradient::before {
+  content: "";
+  position: absolute;
+  width: 2000px;
+  height: 2000px;
+  top: -600px;
+  left: -140px;
+  background: linear-gradient(
+    135deg,
+    #033068 30%,
+    #7a4a9a 50%,
+    #a075b8 65%,
+    #c09fd8 80%,
+    #e0c8f0 95%,
+    #f5e8ff 100%
+  );
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-gradient > * {
+  position: relative;
+  z-index: 1;
+}
