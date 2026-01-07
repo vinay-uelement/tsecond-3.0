@@ -4,6 +4,7 @@ import DashboardDemo from "@/components/landing/DashboardDemo";
 import Hero from "@/components/landing/Hero";
 import OurMission from "@/components/landing/OurMission";
 import PioneerAI from "@/components/landing/PioneerAI";
+import TrustedBy from "@/components/landing/TrustedBy";
 import VideoDemoSection from "@/components/landing/VideoDemoSection";
 import Image from "next/image";
 import { useEffect } from "react";
@@ -46,6 +47,7 @@ export default function Home() {
       <BryBlock />
       <VideoDemoSection />
        <DashboardDemo />
+       <TrustedBy />
     </main>
   );
 }
