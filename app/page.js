@@ -37,7 +37,7 @@ export default function Home() {
     <main className="">
       <div className="relative overflow-hidden hero-gradient ">
         <div className="relative">
-          <div className="bg-gradient-to-r from-[#53535300] via-[#1D377B99] to-[#113369] inset-0 absolute"></div>
+          {/* <div className="bg-gradient-to-r from-[#53535300] via-[#1D377B99] to-[#113369] inset-0 absolute"></div> */}
           <Hero />
         </div>
         <div className="container-padding">
