@@ -211,17 +211,17 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4 justify-center md:justify-start items-center w-full md:mt-10 mt-4">
-              <div className="gradient-btn-wrapper-white min-w-[170px]">
+              <div className="gradient-btn-wrapper-white w-[200px]">
                 <button
-                  className="gradient-btn-white min-w-[170px]"
+                  className="gradient-btn-white w-[200px]"
                   onClick={() => router.push("/products")}
                 >
                   Explore Products
                 </button>
               </div>
-              <div className="gradient-btn-wrapper min-w-[170px]">
+              <div className="gradient-btn-wrapper ">
                 <button
-                  className="gradient-btn min-w-[170px]"
+                  className="gradient-btn w-[200px]"
                   onClick={() => router.push("/contact#footer")}
                 >
                   Schedule a Demo

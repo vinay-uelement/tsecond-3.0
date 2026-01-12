@@ -197,14 +197,14 @@ const ProductContent = ({ product, router }) => (
     {/* Action Buttons */}
     <div className="flex gap-4 mx-auto lg:mx-0">
       <button
-        className="gradient-bg-btn min-w-[150px] lg:min-w-[190px]"
+        className="gradient-bg-btn w-[200px]"
         onClick={() => router.push(product.activelink)}
       >
         Know More
       </button>
-      <div className="gradient-btn-wrapper min-w-[150px] lg:min-w-[190px]">
+      <div className="gradient-btn-wrapper ">
         <a
-          className="gradient-btn min-w-[150px] lg:min-w-[190px] flex gap-2 items-center justify-center"
+          className="gradient-btn w-[200px] flex gap-2 items-center justify-center"
           href={product.datasheet}
           download
         >
