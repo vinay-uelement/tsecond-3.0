@@ -20,20 +20,24 @@ const HeroVideo = ({ src, isMobile, loaded, setLoaded }) => {
   }, [src, setLoaded]);
 
   return (
-    <video
-      ref={videoRef}
-      key={src}
-      className={`absolute inset-0 w-full h-full object-cover rounded-[6px] ${
-        isMobile ? "block md:hidden" : "hidden md:block"
-      }`}
-      src={src}
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="auto"
-      style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.5s ease" }}
-    />
+    <>
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-black/50 rounded-[6px]" />
+      <video
+        ref={videoRef}
+        key={src}
+        className={`absolute inset-0 w-full h-full object-cover rounded-[6px] ${
+          isMobile ? "block md:hidden" : "hidden md:block"
+        }`}
+        src={src}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.5s ease" }}
+      />
+    </>
   );
 };
 

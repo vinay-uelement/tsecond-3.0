@@ -176,8 +176,7 @@ export default function Hero() {
           setLoaded={setMobileVideoLoaded}
         />
 
-        {/* Gradient Overlay */}
-        {/* <div className="absolute inset-0 bg-gradient-to-r from-[#53535300] via-[#1D377B99] to-[#113369]" /> */}
+        
 
         {/* Hero Content */}
         <div className="w-full flex flex-col-reverse lg:flex-row gap-3 items-center">
