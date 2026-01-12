@@ -483,3 +483,28 @@ body {
 .swiper-pagination-bullets.swiper-pagination-horizontal {
   bottom: 0px !important;
 }
+
+.card-btn {
+  padding: 0.5rem 1.5rem;
+  font-size: 16px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #ffffff;
+  color: #ffffff;
+  border-radius: 6px;
+  min-width: 180px;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.card-btn:hover {
+  background-color: #ffffff;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .card-btn {
+    font-size: 14px;
+  }
+}
