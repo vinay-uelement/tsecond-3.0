@@ -22,11 +22,11 @@ const HeroVideo = ({ src, isMobile, loaded, setLoaded }) => {
   return (
     <>
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-black/50 rounded-[6px]" />
+      <div className="absolute inset-0 bg-black/50" />
       <video
         ref={videoRef}
         key={src}
-        className={`absolute inset-0 w-full h-full object-cover rounded-[6px] ${
+        className={`absolute inset-0 w-full h-full object-cover ${
           isMobile ? "block md:hidden" : "hidden md:block"
         }`}
         src={src}
