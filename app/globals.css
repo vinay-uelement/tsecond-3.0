@@ -244,7 +244,7 @@ body {
 }
 
 .desc {
-  @apply text-[14px] md:text-[16px] 3xl:text-[18px] font-poppins-semibold text-[#232323] ;
+  @apply text-[14px] md:text-[16px] 3xl:text-[18px] font-poppins-semibold text-[#232323];
 }
 
 .fl1 {
@@ -507,6 +507,10 @@ body {
   .card-btn {
     font-size: 14px;
   }
+}
+
+.shadow-global {
+  box-shadow: 0 0 12px rgba(128, 128, 128, 0.5);
 }
 
 .my-swiper .swiper-pagination-bullet {

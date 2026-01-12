@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import HeroVideo from "./HeroVideo";
 import { defenceText } from "@/utils/localize";
 
-
 // Country mapping utilities
 const COUNTRY_CODE_MAP = {
   IN: "india",
@@ -158,7 +157,7 @@ export default function Hero() {
   }, [charIndex, deleting, lineIndex, selectedCountryData.title]);
 
   return (
-    <div className="pt-2 md:pt-4 xl:pt-8 px-2 md:px-4 xl:px-8 ">
+    <div className="">
       <section className="relative w-full h-[calc(100vh-var(--navbar-height))] bg-cover bg-center transition-all duration-700 grid lg:block place-content-center">
         {/* Desktop Video */}
         <HeroVideo
@@ -175,8 +174,6 @@ export default function Hero() {
           loaded={mobileVideoLoaded}
           setLoaded={setMobileVideoLoaded}
         />
-
-        
 
         {/* Hero Content */}
         <div className="w-full flex flex-col-reverse lg:flex-row gap-3 items-center">
