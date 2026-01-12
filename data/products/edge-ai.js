@@ -1,5 +1,5 @@
 export const edgeAiProducts = {
-  "AI Drive": {
+  "ai-drive": {
     category: "Edge AI",
     to: "/products/edge-ai?tab=ai-drive",
     image: "/products/ai-drive-front.webp",
@@ -132,10 +132,10 @@ export const edgeAiProducts = {
     ],
   },
 
-  "BRYCK AI Mini": {
+  "bryck-ai-mini": {
     category: "Edge AI",
     to: "/products/edge-ai?tab=bryck-ai-mini",
-    image: "/products/BRYCK-Mini.webp",
+    image: "/products/BRYCK-Mini1.webp",
     logoimage: "/products/white_logo/BRYCK Mini_Logo.png",
     isAi: true,
     isCube: false,
@@ -294,7 +294,7 @@ export const edgeAiProducts = {
     deploymentReadyPlatforms: [],
   },
 
-  "BRYCK AI Mini GPU": {
+  "bryck-ai-mini-gpu": {
     category: "Edge AI",
     to: "/products/edge-ai?tab=bryck-ai-mini-gpu",
     image: "/products/BRYCK-AI-Mini-GPU.webp",
@@ -442,7 +442,7 @@ export const edgeAiProducts = {
     deploymentReadyPlatforms: [],
   },
 
-  "BRYCK AI": {
+  "bryck-ai": {
     category: "Edge AI",
     to: "/products/edge-ai?tab=bryck-ai",
     isAI: true,
@@ -595,7 +595,7 @@ export const edgeAiProducts = {
     deploymentReadyPlatforms: [],
   },
 
-  "BRYCK AI CUBE": {
+  "bryck-ai-cube": {
     category: "Edge AI",
     to: "/products/edge-ai?tab=bryck-ai-cube",
     image: "/products/white_logo/BRYCK AI CUBE_Logo.png",

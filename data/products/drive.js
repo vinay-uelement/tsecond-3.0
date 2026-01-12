@@ -1,5 +1,5 @@
 export const driveProducts = {
-  "BRYCK Block": {
+  "drive-bryck-block": {
     category: "Drive",
     to: "/products/drive?tab=drive-bryck-block",
     image: "/products/block-image.webp",
@@ -148,7 +148,7 @@ export const driveProducts = {
     deploymentReadyPlatforms: [],
   },
 
-  "AI Drive": {
+  "drive-bryck-ai-block": {
     category: "Drive",
     to: "/products/drive?tab=drive-bryck-ai-block",
     image: "/products/ai-drive-front.webp",

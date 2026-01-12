@@ -1,5 +1,5 @@
 export const edgeStorageProducts = {
-  "BRYCK Block": {
+  "bryck-block": {
     category: "Edge Storage",
     to: "/products/edge-storage?tab=bryck-block",
     image: "/products/block-image.webp",
@@ -149,10 +149,10 @@ export const edgeStorageProducts = {
     deploymentReadyPlatforms: [],
   },
 
-  "BRYCK Mini": {
+  "bryck-mini": {
     category: "Edge Storage",
     to: "/products/edge-storage?tab=bryck-mini",
-    image: "/products/BRYCK-Mini.webp",
+    image: "/products/BRYCK-Mini1.webp",
     logoimage: "/products/white_logo/BRYCK Mini_Logo.png",
     isCube: false,
     datasheet: "/Tsecond_BRYCK-Mini2_datasheet.pdf",
@@ -302,7 +302,7 @@ export const edgeStorageProducts = {
     deploymentReadyPlatforms: [],
   },
 
-  "BRYCK CUBE": {
+  "bryck-cube": {
     category: "Edge Storage",
     to: "/products/edge-storage?tab=bryck-cube",
     image: "/products/white_logo/BRYCK CUBE_Logo.png",
