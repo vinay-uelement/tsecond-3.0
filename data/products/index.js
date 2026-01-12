@@ -1,11 +1,11 @@
-import { edgeAiCategory } from "./edge-ai";
-import { edgeStorageCategory } from "./edge-storage";
-import { dataCenterCategory } from "./data-center";
-import { driveCategory } from "./drive";
+import { edgeAiProducts } from "./edge-ai";
+import { edgeStorageProducts } from "./edge-storage";
+import { dataCenterProducts } from "./data-center";
+import { driveProducts } from "./drive";
 
 export const productCategories = {
-  "edge-ai": edgeAiCategory,
-  "edge-storage": edgeStorageCategory,
-  "data-center": dataCenterCategory,
-  drive: driveCategory,
+  "edge-ai": edgeAiProducts,
+  "edge-storage": edgeStorageProducts,
+  "data-center": dataCenterProducts,
+  drive: driveProducts,
 };

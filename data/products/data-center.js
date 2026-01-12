@@ -1,7 +1,7 @@
-export const dataCenterCategory = {
+export const dataCenterProducts = {
   "DATA DART": {
     to: "/products/data-movement?tab=data-dart",
-    image: "/public/bryck.webp",
+    image: "/products/bryck.webp",
     description:
       "Data Transport As A Service. A secure, scalable solution to move petabytes of data seamlessly across cloud, edge and on-premise environments. Eliminates the last-mile bottleneck by providing fast, encrypted and monitored data migration.",
     accordionData: [
