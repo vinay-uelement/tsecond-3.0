@@ -14,7 +14,7 @@ import { defenceText } from "@/utils/localize";
 const PRODUCTS = [
   {
     id: 1,
-    title: "/products/white_logo/Data Dart_Logo.png",
+    title: "/products/white_logo/DATA DART_Logo.png",
     subtitle: "The fastest, efficient and cost-effective last-mile solution",
     shortDescription:
       "Data Dart delivers the flexibility to transport any capacity between edges, clouds and data centers.",
