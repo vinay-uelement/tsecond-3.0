@@ -508,3 +508,14 @@ body {
     font-size: 14px;
   }
 }
+
+.my-swiper .swiper-pagination-bullet {
+  background: white;
+  opacity: 0.5;
+}
+
+.my-swiper .swiper-pagination-bullet-active {
+  background: yellow;
+  /* selected color */
+  opacity: 1;
+}
