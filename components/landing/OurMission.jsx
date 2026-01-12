@@ -67,7 +67,7 @@ export default function OurMission() {
           {/* CTA Button */}
           <div className="mt-8">
             <button
-              className="gradient-bg-btn"
+              className="gradient-bg-btn w-[200px]"
               onClick={() => router.push("/contact#footer")}
             >
               Schedule a Demo
