@@ -1,10 +1,10 @@
 "use client";
-import Products from "@/components/ProductsPage/Products";
+import Products from "@/components/products/Products";
 
 export default function Page() {
-    return (
-        <main>
-            <Products />
-        </main>
-    );
+  return (
+    <main>
+      <Products />
+    </main>
+  );
 }

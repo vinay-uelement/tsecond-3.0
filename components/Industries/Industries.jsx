@@ -1,9 +1,9 @@
 "use client";
 import { useParams } from "next/navigation";
-import IndustriesContent from "@/components/Industries/IndustriesContent";
-import IndustriesIntro from "@/components/Industries/IndustriesIntro";
-import UseCases from "@/components/Industries/UseCases";
-import IndustriesHero from "@/components/Industries/IndustriesHero";
+import IndustriesContent from "@/components/industries/IndustriesContent";
+import IndustriesIntro from "@/components/industries/IndustriesIntro";
+import UseCases from "@/components/industries/UseCases";
+import IndustriesHero from "@/components/industries/IndustriesHero";
 import { defenceText } from "@/utils/localize";
 
 const Industries = () => {
@@ -90,7 +90,6 @@ const Industries = () => {
           ],
         },
       ],
-
     },
     {
       id: "enterprise",
@@ -328,7 +327,6 @@ const Industries = () => {
           ],
         },
       ],
-
     },
     {
       id: "aerospace",
@@ -491,14 +489,11 @@ const Industries = () => {
           ],
         },
       ],
-
     },
   ];
 
   const IndustriesIndex = Industries.findIndex((s) => s.id === id);
   const selectedIndustry = Industries[IndustriesIndex];
-
-
 
   const breadObj = {
     home: "/",
@@ -533,7 +528,9 @@ const Industries = () => {
         iswhitepaper={selectedIndustry.iswhitepaper}
       />
 
-      {selectedIndustry.useCases && <UseCases cases={selectedIndustry.useCases} />}
+      {selectedIndustry.useCases && (
+        <UseCases cases={selectedIndustry.useCases} />
+      )}
     </main>
   );
 };

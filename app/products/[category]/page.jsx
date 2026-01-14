@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import PageLoader from "@/components/global/PageLoder";
-import ProductDetail from "@/components/ProductsPage/ProductDetail";
+import ProductDetail from "@/components/products/ProductDetail";
 
 const productsData = {
   "ai-drive": {
