@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import HeroVideo from "./HeroVideo";
-import { defenceText } from "@/utils/localize";
+import { defenceText } from "@/utils/textProcessor";
 
 // Country mapping utilities
 const COUNTRY_CODE_MAP = {

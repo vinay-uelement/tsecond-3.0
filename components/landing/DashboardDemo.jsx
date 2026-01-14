@@ -8,7 +8,7 @@ import { Pagination, Autoplay } from "swiper/modules";
 import { IoPause, IoPlay } from "react-icons/io5";
 import "swiper/css";
 import "swiper/css/pagination";
-import { defenceText } from "@/utils/localize";
+import { defenceText } from "@/utils/textProcessor";
 
 // Product slides data
 const PRODUCTS = [

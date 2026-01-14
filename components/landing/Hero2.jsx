@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import HeroMedia from "./HeroMedia";
-import { defenceText } from "@/utils/localize";
+import { defenceText } from "@/utils/textProcessor";
 
 // Slideshow configuration with individual durations
 const SLIDESHOW_ITEMS = [
