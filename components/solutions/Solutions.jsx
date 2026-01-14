@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -8,7 +8,8 @@ import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Breadcrumb from "../global/Breadcrumb";
-import { defenceText } from "@/utils/textProcessor";
+import { solutionsData } from "@/data/solutions";
+import { processProductData } from "@/utils/textProcessor";
 
 // Utility function to create URL-friendly slugs
 const slugify = (str) =>
@@ -38,88 +39,13 @@ const SCROLL_CONFIG = {
   scrollDelay: 300,
 };
 
-// Use cases data
-const USE_CASES_DATA = [
-  {
-    imgTitle: "Distributed Command and Control",
-    img: "/solutions/distributedCommand.webp",
-    title: "Unified Command. Instant Decisions. Total Domain Control.",
-    text: "Our intelligent command platforms deliver distributed mission control with real-time communication and AI-driven decision support. Built to synchronize operations across air, land, sea and cyber domains, it ensures resilient and adaptive command structures. This application empowers leaders to act quickly, even in complex and contested environments.",
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle: "Autonomous Guidance and Navigation of Unmanned Systems",
-    img: "/solutions/autonomousGuidance.webp",
-    title: "Real-time Tactical Decision Support Systems",
-    text: "Enable field commanders with AI-assisted decision-making tools that process battlefield intelligence, troop movements and resource allocation in real-time. Our platform provides strategic recommendations and tactical options based on current operational conditions and mission objectives.",
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle: "Public Safety",
-    img: "/solutions/safeguardnational.webp",
-    title: "Joint Operations Command Integration",
-    text: "Coordinate complex multi-domain operations across land, sea, air, space and cyber domains with hyperconverged command interfaces. Our system ensures seamless communication and synchronized execution between different military branches and allied forces.",
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle: "Critical Infrastructure Protection",
-    img: "/solutions/criticalInfrastructure.webp",
-    title: "Emergency Response & Crisis Coordination",
-    text: "Centralized coordination for large-scale emergency operations, ensuring real-time situational awareness and seamless multi-agency response.",
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle: "Synthetic Simulation & Training in Multi-domain Environments",
-    img: "/solutions/syntheticSimulation.webp",
-    title: "Real-time Autonomous Management of Unmanned Systems",
-    text: "AI-powered autonomy for drones and ground robots with obstacle avoidance, mission routing and safe operation in GPS-denied environments",
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle:
-      "Multi-domain Sensor Data Collection, Analysis & Forecasting at the Edge",
-    img: "/solutions/multiDomain.webp",
-    title: "Advanced Drone Swarm Coordination",
-    text: "Intelligent multi-drone collaboration with coordinated mission execution, optimal coverage and collision-free performance.",
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle: "Intelligent Logistics",
-    img: "/solutions/contestedLogistics.webp",
-    title: "Autonomous Ground Vehicle Navigation",
-    text: "Deploy unmanned ground vehicles with advanced pathfinding and terrain analysis capabilities. Our AI-driven navigation systems adapt to changing environments, obstacles and mission parameters while maintaining operational security and stealth requirements.",
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle: "Real time threat Identification",
-    img: "/solutions/objectDetection.webp",
-    title: "Air-gapped Protection for Sensitive Information",
-    text: `Our AI-powered data protection ensures the security of classified and sensitive information through air-gapped systems. By combining real-time monitoring, advanced encryption and anomaly detection, we defend against evolving cyber threats. This application safeguards mission-critical operations and reinforces national ${defenceText()} strategies with zero network connectivity.`,
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle: "Field Parts Manufacturing",
-    img: "/solutions/fieldManufacturing.jpg",
-    title: "AI-Driven Precision for Mission-Critical Components",
-    text: "Enable on-site, real-time quality inspections via image analysis for defect detection, predictive maintenance through continuous sensor monitoring to prevent equipment failures during high-volume assembly, and supply chain optimization by fusing production and logistics data for just-in-time inventory ensuring rapid, reliable delivery of field-deployable defense parts in secure, disconnected environments.",
-    btn: "Book A Demo",
-  },
-  {
-    imgTitle: "Test and Evaluation Analytics",
-    img: "/solutions/testEvaluation.webp",
-    title: "Precision T&E Analytics for Defense Excellence",
-    text: "Process & analyze vast test datasets from sensors, simulations, and field trials to deliver instant performance insights, anomaly detection, and compliance verification for weapons systems, aircraft, and munitions, enabling faster certification cycles and reduced evaluation costs in demanding defense scenarios.",
-    btn: "Book A Demo",
-  },
-];
-
 // Hero Section Component
-const HeroSection = ({ breadObj }) => (
+const HeroSection = ({ hero, breadObj }) => (
   <div
     className="w-full relative transition-colors section-block-breadcrumb container-padding !text-white"
     style={{
       backgroundColor: "#050816",
-      backgroundImage: "url('/solutions/solutionHeroSectionimg.webp')",
+      backgroundImage: `url('${hero.backgroundImage}')`,
       backgroundSize: "cover",
       backgroundPosition: "center 80%",
       backgroundRepeat: "no-repeat",
@@ -135,19 +61,14 @@ const HeroSection = ({ breadObj }) => (
       className="relative z-10 text-center mt-6 w-fit mx-auto text-white px-6 md:p-20 p-10 rounded-[6px] border border-white/50"
       style={GLASSMORPHISM_STYLES}
     >
-      <h1 className="fl1 !text-white mb-4">
-        No Cloud Dependency. No Compromise.
-      </h1>
-      <p className="fl3 !text-white max-w-3xl mx-auto">
-        Empowering real-time intelligence at the Edge—secure, air-gapped and
-        built for the world's toughest environments.
-      </p>
+      <h1 className="fl1 !text-white mb-4">{hero.title}</h1>
+      <p className="fl3 !text-white max-w-3xl mx-auto">{hero.description}</p>
     </div>
   </div>
 );
 
 // Introduction Section Component
-const IntroSection = () => {
+const IntroSection = ({ intro }) => {
   const router = useRouter();
 
   return (
@@ -157,44 +78,31 @@ const IntroSection = () => {
           {/* Left: Content */}
           <div className="flex-1 flex flex-col justify-between">
             <p className="fl3 mb-6 leading-relaxed text-center lg:text-left">
-              Our advanced Edge AI and storage platforms are engineered for the
-              most demanding conditions disconnected, power-denied and
-              communication restricted.
+              {intro.description}
             </p>
 
             <p className="!text-gray-700 fl4 mb-8 leading-relaxed text-center lg:text-left">
-              From Rugged & compact devices to petabyte-scale systems:
+              {intro.subtitle}
             </p>
 
             {/* Feature Highlights */}
             <div className="flex flex-row items-center justify-center gap-2 md:gap-0 mb-8 overflow-hidden p-4 md:p-6 md:!pl-0">
-              <div className="flex-1 lg:text-left">
-                <p className="fl3-1 !font-poppins-semibold">
-                  Onboard AI inferencing for instant insights
-                </p>
-              </div>
-
-              <div className="w-px h-12 md:h-16 bg-gray-400  mx-2 md:mx-4" />
-
-              <div className="flex-1 text-center lg:text-left">
-                <p className="fl3-1 !font-poppins-semibold">
-                  Massive local storage for uninterrupted data capture
-                </p>
-              </div>
-
-              <div className="w-px h-12 md:h-16 bg-gray-400 mx-2 md:mx-4" />
-
-              <div className="flex-1 text-center lg:text-left">
-                <p className="fl3-1 !font-poppins-semibold">
-                  Seamless data mobility across domains
-                </p>
-              </div>
+              {intro.features.map((feature, index) => (
+                <div key={index} className="flex items-center flex-1">
+                  {index > 0 && (
+                    <div className="w-px h-12 md:h-16 bg-gray-400 mx-2 md:mx-4" />
+                  )}
+                  <div className="flex-1 text-center lg:text-left">
+                    <p className="fl3-1 !font-poppins-semibold">{feature}</p>
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="flex justify-center lg:justify-start text-center">
               <div className="card-btn">
-                <button onClick={() => router.push("/products")}>
-                  Know More
+                <button onClick={() => router.push(intro.ctaLink)}>
+                  {intro.ctaText}
                 </button>
               </div>
             </div>
@@ -204,7 +112,7 @@ const IntroSection = () => {
           <div className="flex-1 w-full">
             <div className="relative w-full aspect-[16/9] rounded-[10px] overflow-hidden bg-gray-200">
               <Image
-                src="/solutions/solutionIntro.webp"
+                src={intro.image}
                 alt="Edge AI Platform"
                 fill
                 className="object-cover"
@@ -228,11 +136,7 @@ const UseCaseSection = ({ useCase, index, router }) => {
   return (
     <div
       id={slugify(useCase.imgTitle)}
-      className={`py-8 ${
-        hasBackground
-          ? "bg-[#eeeeee] "
-          : "bg-white "
-      }`}
+      className={`py-8 ${hasBackground ? "bg-[#eeeeee]" : "bg-white"}`}
     >
       <div className="container-padding py-6 md:py-8 3xl:py-10">
         <div
@@ -268,10 +172,7 @@ const UseCaseSection = ({ useCase, index, router }) => {
             </div>
             <div className="flex justify-center lg:justify-start lg:mt-12">
               <div className="card-btn flex justify-center">
-                <button
-                  className=""
-                  onClick={() => router.push("/contact")}
-                >
+                <button onClick={() => router.push("/contact")}>
                   {useCase.btn}
                 </button>
               </div>
@@ -301,9 +202,7 @@ const FeaturedUseCaseCard = ({ useCase, router }) => (
     </div>
 
     <div className="py-6 flex-1 flex flex-col">
-      <h3 className="fl2 text-center text-black mb-3">
-        {useCase.imgTitle}
-      </h3>
+      <h3 className="fl2 text-center text-black mb-3">{useCase.imgTitle}</h3>
       <h4 className="fl3 mb-6 text-center">{useCase.title}</h4>
       <p className="text-gray-600 fl4 text-center mb-6 flex-1">
         {useCase.text}
@@ -311,12 +210,7 @@ const FeaturedUseCaseCard = ({ useCase, router }) => (
 
       <div className="flex justify-center">
         <div className="card-btn flex justify-center">
-          <button
-            className=" "
-            onClick={() => router.push("/contact")}
-          >
-            {useCase.btn}
-          </button>
+          <button onClick={() => router.push("/contact")}>{useCase.btn}</button>
         </div>
       </div>
     </div>
@@ -325,7 +219,7 @@ const FeaturedUseCaseCard = ({ useCase, router }) => (
 
 // Featured Use Cases Section (Swiper Carousel)
 const FeaturedUseCasesSection = ({ useCases, router }) => (
-  <div className="bg-white ">
+  <div className="bg-white">
     <div className="container-padding section-block-padding">
       <h2 className="fl1 text-center md:text-left text-black title-content-gap">
         Other Use Cases
@@ -365,13 +259,13 @@ const FeaturedUseCasesSection = ({ useCases, router }) => (
 // Main Solutions Component
 export default function Solutions() {
   const router = useRouter();
+  const [processedData, setProcessedData] = useState(null);
 
-  // Breadcrumb configuration
-  const breadObj = {
-    home: "/",
-    Solutions: "/solutions",
-    uses: "/solutions",
-  };
+  // Process the solutions data on client-side for defenceText
+  useEffect(() => {
+    const processed = processProductData(solutionsData);
+    setProcessedData(processed);
+  }, []);
 
   // Handle hash navigation on page load
   useEffect(() => {
@@ -392,18 +286,38 @@ export default function Solutions() {
     }, SCROLL_CONFIG.scrollDelay);
   }, []);
 
+  // Loading state
+  if (!processedData) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-xl">Loading...</p>
+      </div>
+    );
+  }
+
+  // Breadcrumb configuration
+  const breadObj = {
+    home: "/",
+    Solutions: "/solutions",
+    uses: "/solutions",
+  };
+
   // Organize use cases into sections
-  const firstTwoUseCases = USE_CASES_DATA.slice(0, 2);
-  const featuredUseCases = USE_CASES_DATA.slice(3, 6);
-  const remainingUseCases = [USE_CASES_DATA[2], ...USE_CASES_DATA.slice(6)];
+  const firstTwoUseCases = processedData.useCases.slice(0, 2);
+  const featuredUseCases = processedData.useCases.filter(
+    (uc) => uc.featured === true
+  );
+  const remainingUseCases = processedData.useCases.filter(
+    (uc, index) => index > 1 && uc.featured !== true
+  );
 
   return (
     <div className="bg-white min-h-screen scroll-pt-[140px]">
-      <HeroSection breadObj={breadObj} />
-      <IntroSection />
+      <HeroSection hero={processedData.hero} breadObj={breadObj} />
+      <IntroSection intro={processedData.intro} />
 
       {/* Use Cases Title */}
-      <div className="container-padding pb-4 bg-white ">
+      <div className="container-padding pb-4 bg-white">
         <h1 className="title text-center md:text-left text-black title-content-gap">
           Use Cases
         </h1>
