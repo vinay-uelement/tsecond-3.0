@@ -143,9 +143,7 @@ const ProductHighlights = ({ highlights }) => (
 
 // Product Slide Component
 const ProductSlide = ({ product, onKnowMore, onScheduleDemo }) => (
-  
   <div className="pb-8 mx-auto">
-    
     <div
       className="relative overflow-hidden rounded-[6px] border-[0.5px] border-white/60 min-h-[720px] md:min-h-[1040px] lg:min-h-[600px]"
       style={GLASSMORPHISM_CARD_STYLES}
@@ -153,22 +151,24 @@ const ProductSlide = ({ product, onKnowMore, onScheduleDemo }) => (
       {/* Inner gradient overlay */}
       <div className="absolute inset-0 pointer-events-none" />
       {/* Dark overlay */}
-        <div className="absolute inset-0 bg-[#0f1727]/50" />
+      <div className="absolute inset-0 bg-[#0f1727]/50" />
 
       <div className="relative z-10 flex flex-col md:flex-row items-stretch gap-8 md:gap-14 section-block-padding container-padding">
         {/* Left: Content */}
         <div className="flex-1 flex flex-col justify-between gap-6 md:gap-8 lg:w-1/2">
           {/* Logo */}
           <div className="w-full flex lg:block justify-center lg:justify-start">
-            <div className="relative h-10 md:h-12 w-40 md:w-52">
-              <Image
-                src={product.title}
-                alt={product.subtitle}
-                fill
-                className="object-contain md:object-left"
-                loading="lazy"
-                quality={85}
-              />
+            <div className=" h-10 md:h-12 w-full">
+              <div className="relative h-full w-full">
+                <Image
+                  src={product.title}
+                  alt={product.subtitle}
+                  fill
+                  loading="lazy"
+                  className="object-contain object-center md:object-left"
+                  sizes="(max-width: 768px) 90vw, 45vw"
+                />
+              </div>
             </div>
           </div>
 
@@ -259,7 +259,6 @@ export default function DashboardDemo() {
       id="dashboard"
     >
       <div className="relative container-padding section-block-padding">
-
         {/* Product Carousel */}
         <Swiper
           modules={[Pagination, Autoplay]}
@@ -301,7 +300,6 @@ export default function DashboardDemo() {
         >
           {PRODUCTS.map((product) => (
             <SwiperSlide key={product.id}>
-              
               <ProductSlide
                 product={product}
                 onKnowMore={handleKnowMore}
