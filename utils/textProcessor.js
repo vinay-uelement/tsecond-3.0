@@ -18,11 +18,17 @@ export const processDefenceText = (text) => {
 
   // Only process on client-side
   if (typeof window === "undefined") {
-    return text.replace(/\{\{DEFENCE_TEXT\}\}/g, "defense");
+    return text
+      .replace(/\{\{DEFENCE_TEXT_CAPITALIZE\}\}/g, "Defense") // ← ADD THIS
+      .replace(/\{\{DEFENCE_TEXT\}\}/g, "defense");
   }
 
   const defenceWord = defenceText();
-  return text.replace(/\{\{DEFENCE_TEXT\}\}/g, defenceWord);
+  const defenceWordCap = defenceText({ capitalize: true }); // ← ADD THIS
+
+  return text
+    .replace(/\{\{DEFENCE_TEXT_CAPITALIZE\}\}/g, defenceWordCap) // ← ADD THIS
+    .replace(/\{\{DEFENCE_TEXT\}\}/g, defenceWord);
 };
 
 // Process entire objects recursively
