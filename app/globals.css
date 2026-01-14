@@ -489,8 +489,8 @@ body {
   font-size: 16px;
   border-width: 1px;
   border-style: solid;
-  border-color: #ffffff;
-  color: #ffffff;
+  border-color: #232223;
+  color: #232223;
   border-radius: 6px;
   min-width: 180px;
   transition-property: all;
@@ -499,7 +499,7 @@ body {
 }
 
 .card-btn:hover {
-  background-color: #ffffff;
+  background-color: #232223;
   color: white;
 }
 
