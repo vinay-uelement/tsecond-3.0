@@ -1,4 +1,4 @@
-import Industries from "@/components/tempName/Industries";
+import Industries from "@/components/industries/Industries";
 
 export default function Page() {
   return <Industries />;
