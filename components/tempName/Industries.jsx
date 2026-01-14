@@ -1,9 +1,9 @@
 "use client";
 import { useParams } from "next/navigation";
-import IndustriesContent from "@/components/industries/IndustriesContent";
-import IndustriesIntro from "@/components/industries/IndustriesIntro";
-import UseCases from "@/components/industries/UseCases";
-import IndustriesHero from "@/components/industries/IndustriesHero";
+import IndustriesContent from "@/components/tempName/IndustriesContent";
+import IndustriesIntro from "@/components/tempName/IndustriesIntro";
+import UseCases from "@/components/tempName/UseCases";
+import IndustriesHero from "@/components/tempName/IndustriesHero";
 import { defenceText } from "@/utils/localize";
 
 const Industries = () => {
