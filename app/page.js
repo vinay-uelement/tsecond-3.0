@@ -7,7 +7,6 @@ import PioneerAI from "@/components/landing/PioneerAI";
 import Testimonials from "@/components/landing/Testimonials";
 import TrustedBy from "@/components/landing/TrustedBy";
 import VideoDemoSection from "@/components/landing/VideoDemoSection";
-import Image from "next/image";
 import { useEffect } from "react";
 
 export default function Home() {
