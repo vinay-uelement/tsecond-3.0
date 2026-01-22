@@ -3,12 +3,12 @@ import { Suspense } from "react";
 import Script from "next/script";
 import { Toaster } from "react-hot-toast";
 // import Footer from "@components/Footer/Footer";
-// import NavbarV3 from "@components/global/NavbarV3";
 import RecaptchaProvider from "./RecaptchaProvider";
 import ClientLayoutWrapper from "@/components/global/ClientLayoutWrapper";
 import ScrollToTop from "@/components/global/ScrollToTop";
 import LayoutPaddingController from "@/components/global/LayoutPaddingController";
 import CookieBanner from "@/components/global/CookieBanner";
+import Navbar from "@/components/global/Navbar";
 
 // Site configuration
 const DEFAULT_SITE_URL = "https://tsecond.ai";
@@ -250,7 +250,7 @@ export default function RootLayout({ children }) {
           <ClientLayoutWrapper>
             {/* Navigation */}
             <Suspense fallback={<div style={{ height: "64px" }} />}>
-              {/* <NavbarV3 /> */}
+              <Navbar/>
             </Suspense>
 
             {/* Scroll to Top Button */}
