@@ -84,7 +84,7 @@ const PRODUCTS = [
     highlights: ["Up to 256TB", "Up to 832 TOPS", "260W"],
   },
   {
-    src: "/products/Bryck-Ai-Cube.webp",
+    src: "/products/logo/Bryck-Ai-Cube.webp",
     modelSrc: "landing/Block-APU.glb",
     datasheet: "pdf/Tsecond_BRYCK-AI-CUBE_datasheet.pdf",
     img: "/products/logo/Bryck-Ai-Cube.webp",
@@ -112,35 +112,30 @@ function Model({ url }) {
 const View360Icon = ({ onClick }) => (
   <button
     onClick={onClick}
-    className="absolute bottom-4 right-4 bg-white/90 hover:bg-white rounded-full p-2 shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110 z-10"
+    className="absolute bottom-4 left0 md:right-4 hover:scale-110 z-10"
     aria-label="View in 360°"
   >
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="text-gray-700"
-    >
-      <path
-        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
-        fill="currentColor"
-      />
-      <path
-        d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"
-        fill="currentColor"
-      />
-      <circle cx="12" cy="12" r="2" fill="currentColor" />
-    </svg>
+    <Image
+      src="/landing/3dicon.png"
+      alt="360 View"
+      width={24}
+      height={24}
+      className="w-8 h-4"
+    />
   </button>
 );
 
 // Product Card Component
 const ProductCard = ({ product, index, isLoaded, router, onView360 }) => (
-  <div className="relative flex flex-col items-center rounded-[8px] overflow-hidden h-full">
+  <div
+    className="relative flex flex-col items-center rounded-[8px] overflow-hidden h-full"
+    style={{
+      background:
+        "linear-gradient(to bottom, #F6F6F6 0%, #F6F6F6 60%, #E9E9E9 60%, #E9E9E9 100%)",
+    }}
+  >
     {/* Top section - 60% with #F6F6F6 background */}
-    <div className="bg-[#F6F6F6] pt-6 px-6 pb-4 flex flex-col items-center w-full">
+    <div className=" pt-6 px-6 pb-4 flex flex-col items-center w-full">
       {/* Logo - Fixed height */}
       <div className="flex justify-center items-center mb-4 h-[48px]">
         {product.img ? (
@@ -212,7 +207,7 @@ const ProductCard = ({ product, index, isLoaded, router, onView360 }) => (
     </div>
 
     {/* Bottom section - 40% with #E9E9E9 background */}
-    <div className="bg-[#E9E9E9] py-6 px-6 flex flex-col items-center flex-1 w-full">
+    <div className="py-6 px-6 flex flex-col items-center flex-1 w-full">
       {/* Highlights - Horizontal Row with dotted borders - Fixed height */}
       <div className="flex flex-wrap justify-center gap-3 mb-6 w-full h-[80px] items-center">
         {product.highlights?.map((highlight, idx) => (
