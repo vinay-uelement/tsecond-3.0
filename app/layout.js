@@ -9,6 +9,7 @@ import ScrollToTop from "@/components/global/ScrollToTop";
 import LayoutPaddingController from "@/components/global/LayoutPaddingController";
 import CookieBanner from "@/components/global/CookieBanner";
 import Navbar from "@/components/global/Navbar";
+import LandingLoader from "@/components/global/LandingLoader";
 
 // Site configuration
 const DEFAULT_SITE_URL = "https://tsecond.ai";
@@ -249,6 +250,7 @@ export default function RootLayout({ children }) {
         <RecaptchaProvider>
           <ClientLayoutWrapper>
             {/* Navigation */}
+            <LandingLoader />
             <Suspense fallback={<div style={{ height: "64px" }} />}>
               <Navbar/>
             </Suspense>
