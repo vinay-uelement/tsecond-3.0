@@ -1,5 +1,5 @@
 "use client";
-import BryBlock from "@/components/landing/BryBlock";
+import BryBlock from "@/components/landing/BryBlock2";
 import DashboardDemo from "@/components/landing/DashboardDemo";
 import Hero from "@/components/landing/Hero3";
 import OurMission from "@/components/landing/OurMission";

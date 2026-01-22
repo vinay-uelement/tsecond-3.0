@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 export default function PageLoader({ isLanding = false }) {
-  const text = "AI . Data . Unbounded";
+  const text = "Edge. AI. Compute";
   const [visibleCount, setVisibleCount] = useState(0);
   const [startTyping, setStartTyping] = useState(false);
   const [showLoadingText, setShowLoadingText] = useState(false);
