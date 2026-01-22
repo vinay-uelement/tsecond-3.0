@@ -26,6 +26,11 @@ const HeroMedia = ({ type, src, isMobile, loaded, setLoaded }) => {
     }
   }, [src, setLoaded, type]);
 
+  // Helper to check if URL is external
+  const isExternalUrl = (url) => {
+    return url?.startsWith('http://') || url?.startsWith('https://');
+  };
+
   return (
     <>
       {/* Gradient Overlay */}
@@ -58,6 +63,8 @@ const HeroMedia = ({ type, src, isMobile, loaded, setLoaded }) => {
           }`}
           style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.5s ease" }}
           onLoad={() => setLoaded(true)}
+          // Disable optimization for external URLs to avoid errors
+          unoptimized={isExternalUrl(src)}
         />
       )}
     </>
