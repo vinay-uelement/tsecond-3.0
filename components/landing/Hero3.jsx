@@ -28,17 +28,13 @@ const normalizeCountry = (countryInput) => {
 // Static content configuration (your original content)
 const SHARED_CONTENT = {
   title: [
-    "World's first AI & Storage Infrastructure",
-    "Built for the Edge.",
-    "Delivering AI+Data Superiority.",
+    "Enabling the global warfighter with BRYCK",
     "Designed for Tactical Edge.",
-    "Petabyte-scale rugged Storage.",
     "Air-gapped AI Infrastructure.",
     "Ready for the Mission.",
   ],
   subtitle: [
-    "Driving Open Standards & Powering Innovation at the Edge.",
-    "Real-time AI Inferencing to accelerate decision advantage.",
+    "High-Throughput, Rugged Edge AI Storage with On-Device Inferencing",
     `Shaping the Future of ${defenceText()} Data.`,
     `Zero-trust security designed for ${defenceText()} operations.`,
   ],
@@ -173,7 +169,7 @@ export default function Hero3() {
   useEffect(() => {
     const interval = setInterval(() => {
       setSubtitleIndex(
-        (prev) => (prev + 1) % selectedCountryData.subtitle.length
+        (prev) => (prev + 1) % selectedCountryData.subtitle.length,
       );
     }, SUBTITLE_TRANSITION_DURATION);
 
@@ -276,7 +272,7 @@ export default function Hero3() {
         <div className="w-full flex flex-col-reverse lg:flex-row gap-3 items-center">
           <div className="z-10 mx-auto lg:mx-[unset] md:w-full w-full container-padding flex flex-col items-start justify-start lg:h-screen lg:justify-center text-white absolute bottom-18 lg:static left-0">
             <h1 className="md:text-[40px] text-[25px] w-full md:w-auto font-sora-bold">
-              AI. Data. Unbounded
+              Edge. AI. Compute
             </h1>
 
             <h1 className="md:text-[40px] text-[17px] font-sora-bold leading-relaxed tracking-wide mb-4 md:mb-10">
