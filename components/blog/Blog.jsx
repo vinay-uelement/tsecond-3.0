@@ -88,7 +88,7 @@ const HeroSection = ({ mainhero, breadObj }) => (
             </div>
 
             <div className="flex w-full justify-center lg:justify-start">
-              <button className="gradient-bg-btn mt-4 !min-w-[200px] !font-poppins text-[14px] sm:text-[16px] md:text-[18px]">
+              <button className="gradient-bg-btn mt-4 !min-w-[200px] text-[14px] sm:text-[16px] md:text-[18px]">
                 Know More
               </button>
             </div>

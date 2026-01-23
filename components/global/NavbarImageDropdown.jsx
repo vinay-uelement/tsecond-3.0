@@ -40,7 +40,7 @@ const NavbarImageDropdown = ({
 
       {/* Text Content */}
       <div className="flex-1 rounded-[10px] py-3">
-        <h5 className="mt-2 text-[#1c1c1c] font-poppins leading-tight">
+        <h5 className="mt-2 text-[#1c1c1c] font-inter-medium leading-tight">
           {title}
         </h5>
         <p className="text-[#1c1c1c] text-[12px] mt-3">{description}</p>

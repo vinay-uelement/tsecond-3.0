@@ -69,7 +69,7 @@ export default function LandingLoader() {
 
   return (
     <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[var(--background)] gap-4">
-      <h1 className="font-mont-bold font-bold text-[18px] sm:text-[50px] 3xl:text-[100px] gradient-text flex gap-2">
+      <h1 className="font-inter-semibold text-[18px] sm:text-[50px] 3xl:text-[100px] gradient-text flex gap-2">
         {LOADER_CONFIG.text.split("").map((char, index) => (
           <span
             key={`${char}-${index}`}

@@ -249,12 +249,12 @@ const ProductsMegaMenu = ({ categories, router }) => {
     <>
       {/* Header */}
       <div className="flex gap-4 items-center pt-6 pl-6">
-        <div className="text-[17px] 3xl:text-[18px] font-mont font-semibold">
+        <div className="text-[17px] 3xl:text-[18px] font-inter-semibold">
           Products
         </div>
         <div>|</div>
         <div
-          className="text-[16px] 3xl:text-[18px] hover:underline hover:underline-offset-2 cursor-pointer font-mont font-medium flex items-center gap-2"
+          className="text-[16px] 3xl:text-[18px] hover:underline hover:underline-offset-2 cursor-pointer font-inter-medium flex items-center gap-2"
           onClick={() => router.push("/products")}
         >
           View All Products <FiArrowRight />
@@ -323,7 +323,7 @@ const ProductCategoryColumn = ({
       {/* Main Category */}
       <Link
         href={`/products/${categoryId}`}
-        className="text-[17px] 3xl:text-[18px] font-semibold font-mont mb-2 py-1 border-b border-white/50 uppercase"
+        className="text-[17px] 3xl:text-[18px] font-inter-semibold mb-2 py-1 border-b border-white/50 uppercase"
       >
         {title}
       </Link>
@@ -334,7 +334,7 @@ const ProductCategoryColumn = ({
           href={`/products/${categoryId}?tab=${subItem.id}`}
           className="py-2 hover:bg-white/10 rounded-md px-2 block"
         >
-          <div className="text-[15px] 3xl:text-[16px] font-medium font-mont">
+          <div className="text-[15px] 3xl:text-[16px] font-inter-medium">
             {subItem.name}
           </div>
           {subItem.desc && (
@@ -351,14 +351,14 @@ const ProductCategoryColumn = ({
           {additionalSection.isExternal ? (
             <Link
               href="https://datadart.services/"
-              className="text-[17px] 3xl:text-[18px] font-mont font-semibold mt-4 mb-2 py-1 border-b border-white/50 uppercase"
+              className="text-[17px] 3xl:text-[18px] font-inter-semibold mt-4 mb-2 py-1 border-b border-white/50 uppercase"
             >
               {additionalSection.title}
             </Link>
           ) : (
             <Link
               href={`/products/${additionalSection.categoryId}`}
-              className="text-[17px] 3xl:text-[18px] font-mont font-semibold mt-4 mb-2 py-1 border-b border-white/50 uppercase"
+              className="text-[17px] 3xl:text-[18px] font-inter-semibold mt-4 mb-2 py-1 border-b border-white/50 uppercase"
             >
               {additionalSection.title}
             </Link>
@@ -373,7 +373,7 @@ const ProductCategoryColumn = ({
                 rel="noopener noreferrer"
                 className="py-2 hover:bg-white/10 rounded-md px-2 block"
               >
-                <div className="text-[15px] 3xl:text-[16px] font-mont font-medium">
+                <div className="text-[15px] 3xl:text-[16px] font-inter-medium">
                   {subItem.name}
                 </div>
                 {subItem.desc && (
@@ -388,7 +388,7 @@ const ProductCategoryColumn = ({
                 href={`/products/${additionalSection.categoryId}?tab=${subItem.id}`}
                 className="py-2 hover:bg-white/10 rounded-md px-2 block"
               >
-                <div className="text-[15px] 3xl:text-[16px] font-mont font-medium">
+                <div className="text-[15px] 3xl:text-[16px] font-inter-medium">
                   {subItem.name}
                 </div>
                 {subItem.desc && (
@@ -430,7 +430,7 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
       {/* Left Column */}
       <div className="w-2/3 flex-shrink-0 flex flex-col p-6 pb-0 pe-6">
         {/* Section Title */}
-        <div className="col-span-2 text-[17px] 3xl:text-[18px] font-mont font-semibold pb-2 border-b border-white/50 text-left">
+        <div className="col-span-2 text-[17px] 3xl:text-[18px] font-inter-semibold pb-2 border-b border-white/50 text-left">
           {menuData?.title}
         </div>
 
@@ -460,9 +460,9 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
                     href={subItem.external}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-md hover:bg-white/10 font-mont h-full w-full flex flex-col"
+                    className="p-3 rounded-md hover:bg-white/10 font-inter-light h-full w-full flex flex-col"
                   >
-                    <span className="text-[15px] 3xl:text-[16px] font-mont font-medium">
+                    <span className="text-[15px] 3xl:text-[16px] font-inter-medium">
                       {subItem.name}
                     </span>
                     {subItem.desc && (
@@ -475,9 +475,9 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
                   <Link
                     href={getItemHref(subItem)}
                     scroll={item.name === "Solutions"}
-                    className="p-3 rounded-md hover:bg-white/10 font-mont h-full w-full flex flex-col"
+                    className="p-3 rounded-md hover:bg-white/10 font-inter-light h-full w-full flex flex-col"
                   >
-                    <span className="text-[15px] 3xl:text-[16px] font-mont font-medium">
+                    <span className="text-[15px] 3xl:text-[16px] font-inter-medium">
                       {subItem.name}
                     </span>
                     {subItem.desc && (
@@ -604,7 +604,7 @@ const MobileProductsDropdown = ({ categories, onNavigate }) => {
   return (
     <>
       <div
-        className="pt-4 text-[16px] cursor-pointer font-poppins-semibold flex items-center gap-2 pl-4 pb-2"
+        className="pt-4 text-[16px] cursor-pointer font-inter-semibold flex items-center gap-2 pl-4 pb-2"
         onClick={() => onNavigate("/products")}
       >
         View All Products <FiArrowRight />

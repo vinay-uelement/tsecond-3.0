@@ -93,7 +93,7 @@ const IntroSection = ({ intro }) => {
                     <div className="w-px h-12 md:h-16 bg-gray-400 mx-2 md:mx-4" />
                   )}
                   <div className="flex-1 text-center lg:text-left">
-                    <p className="fl3-1 !font-poppins-semibold">{feature}</p>
+                    <p className="fl3-1 !font-inter-semibold">{feature}</p>
                   </div>
                 </div>
               ))}

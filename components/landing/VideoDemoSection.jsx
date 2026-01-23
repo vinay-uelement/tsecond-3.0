@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Select from "react-select";
 import { FiChevronDown } from "react-icons/fi";
+import { Minus, Plus } from "lucide-react";
 
 // Use cases data configuration
 const USE_CASES = [
@@ -152,12 +153,13 @@ const AccordionItem = ({ useCase, index, isActive, onSelect }) => (
       onClick={() => onSelect(index)}
       className="w-full flex justify-between items-center text-left"
     >
-      <span className="fl2 !text-white">{useCase.title}</span>
-      <FiChevronDown
-        className={`text-white text-xl transition-transform duration-300 ${
-          isActive ? "rotate-180" : "rotate-0"
-        }`}
-      />
+      <span className="fl2 !text-white mr-2">{useCase.title}</span>
+
+      {isActive ? (
+        <Minus className="text-white w-5 h-5 transition-all duration-300" />
+      ) : (
+        <Plus className="text-white w-5 h-5 transition-all duration-300" />
+      )}
     </button>
 
     {/* Accordion Content */}

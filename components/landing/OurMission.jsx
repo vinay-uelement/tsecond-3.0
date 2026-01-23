@@ -37,7 +37,7 @@ export default function OurMission() {
             Delivering real-time, secure intelligence at the tactical{" "}
             <br className="hidden md:block" /> edge through{" "}
             <span
-              className="font-poppins-semibold"
+              className="font-inter-semibold"
               style={HIGHLIGHTED_TEXT_STYLE}
             >
               hyperconverged
