@@ -183,23 +183,27 @@ const AccordionItem = ({ useCase, index, isActive, onSelect }) => (
 
 // Desktop View Component
 const DesktopView = ({ activeImage, activeIndex, onSelect }) => (
-  <div className="hidden lg:flex mx-auto gap-12 items-start">
-    {/* Left: Accordion Navigation */}
-    <div className="space-y-4 w-[40%]">
-      {USE_CASES.map((useCase, index) => (
-        <AccordionItem
-          key={useCase.id}
-          useCase={useCase}
-          index={index}
-          isActive={activeIndex === index}
-          onSelect={onSelect}
-        />
-      ))}
+  <div className="hidden lg:flex mx-auto gap-12 items-center">
+    {/* Left: Accordion Navigation - Full height with scroll */}
+    <div className="w-[40%] h-[620px] flex items-center justify-center">
+      <div className="w-full h-full overflow-y-auto pr-4 custom-scrollbar flex items-center">
+        <div className="space-y-4 w-full">
+          {USE_CASES.map((useCase, index) => (
+            <AccordionItem
+              key={useCase.id}
+              useCase={useCase}
+              index={index}
+              isActive={activeIndex === index}
+              onSelect={onSelect}
+            />
+          ))}
+        </div>
+      </div>
     </div>
 
     {/* Right: Image Display */}
     <div className="w-[60%]">
-      <div className="relative w-full min-h-[620px] rounded-[6px] overflow-hidden">
+      <div className="relative w-full h-[620px] rounded-[6px] overflow-hidden">
         <Image
           src={activeImage.src}
           alt={activeImage.title}
@@ -211,6 +215,7 @@ const DesktopView = ({ activeImage, activeIndex, onSelect }) => (
     </div>
   </div>
 );
+
 
 // Main Component
 export default function VideoDemoSection() {

@@ -56,7 +56,7 @@ const StepItem = ({ step, index, isLastStep = false }) => (
 
     {/* Title and Description */}
     <h3 className="fl3 mb-1">{step.title}</h3>
-    <p className="fl4 text-center max-w-[170px] md:h-[120px]">
+    <p className="fl4 text-center max-w-[170px] md:h-[100px]">
       {step.description}
     </p>
 
