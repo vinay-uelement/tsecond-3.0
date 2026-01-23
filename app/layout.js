@@ -8,7 +8,7 @@ import ClientLayoutWrapper from "@/components/global/ClientLayoutWrapper";
 import ScrollToTop from "@/components/global/ScrollToTop";
 import LayoutPaddingController from "@/components/global/LayoutPaddingController";
 import CookieBanner from "@/components/global/CookieBanner";
-import Navbar from "@/components/global/Navbar";
+import Navbar from "@/components/global/Navbar2";
 import LandingLoader from "@/components/global/LandingLoader";
 
 // Site configuration
