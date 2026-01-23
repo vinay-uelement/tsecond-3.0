@@ -131,11 +131,11 @@ const ProductCard = ({ product, index, isLoaded, router, onView360 }) => (
     className="relative flex flex-col items-center rounded-[8px] overflow-hidden h-full"
     style={{
       background:
-        "linear-gradient(to bottom, #F6F6F6 0%, #F6F6F6 60%, #E9E9E9 60%, #E9E9E9 100%)",
+        "linear-gradient(to bottom, #F6F6F6 0%, #F6F6F6 55%, #E9E9E9 55%, #E9E9E9 100%)",
     }}
   >
-    {/* Top section - 60% with #F6F6F6 background */}
-    <div className=" pt-6 px-6 pb-4 flex flex-col items-center w-full">
+    {/* Top section - 60% */}
+    <div className=" pt-6 px-6 pb-4 flex flex-col items-center w-full ">
       {/* Logo - Fixed height */}
       <div className="flex justify-center items-center mb-4 h-[48px]">
         {product.img ? (
@@ -165,7 +165,7 @@ const ProductCard = ({ product, index, isLoaded, router, onView360 }) => (
       </div>
 
       {/* Product Image - Fixed height */}
-      <div className="relative w-full h-[280px] flex items-center justify-center">
+      <div className="relative w-full h-[240px] flex items-center justify-center py-2">
         {/* Loading spinner */}
         {!isLoaded && (
           <div className="absolute inset-0 flex items-center justify-center bg-white/60 z-10 rounded-[8px]">
@@ -206,9 +206,9 @@ const ProductCard = ({ product, index, isLoaded, router, onView360 }) => (
       </div>
     </div>
 
-    {/* Bottom section - 40% with #E9E9E9 background */}
+    {/* Bottom section - 40%  */}
     <div className="py-6 px-6 flex flex-col items-center flex-1 w-full">
-      {/* Highlights - Horizontal Row with dotted borders - Fixed height */}
+      {/* Highlights */}
       <div className="flex flex-wrap justify-center gap-3 mb-6 w-full h-[80px] items-center">
         {product.highlights?.map((highlight, idx) => (
           <div
@@ -221,7 +221,7 @@ const ProductCard = ({ product, index, isLoaded, router, onView360 }) => (
       </div>
 
       {/* Action Buttons - Fixed height */}
-      <div className="flex flex-wrap gap-4 justify-center h-[48px] items-center">
+      <div className="flex flex-wrap gap-4 justify-center h-[58px] items-center my-4">
         <button
           className="gradient-bg-btn w-[160px] lg:w-[170px]"
           onClick={() => router.push(product.activelink)}

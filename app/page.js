@@ -39,7 +39,7 @@ export default function Home() {
           {/* <div className="bg-gradient-to-r from-[#53535300] via-[#1D377B99] to-[#113369] inset-0 absolute"></div> */}
           <Hero />
         </div>
-        <div className="container-padding">
+        <div className="container-padding section-block-top">
           <OurMission />
           <PioneerAI />
         </div>
