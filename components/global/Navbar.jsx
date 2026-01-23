@@ -805,8 +805,8 @@ export default function Navbar() {
             <Image
               src="/tsecond-logo.webp"
               alt="Tsecond Logo"
-              width={130}
-              height={50}
+              width={110}
+              height={30}
               className="object-contain block"
               loading="lazy"
               quality={75}

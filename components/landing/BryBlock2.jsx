@@ -213,34 +213,7 @@ const ProductCard = ({ product, index, isLoaded, router, onView360 }) => (
         {product.highlights?.map((highlight, idx) => (
           <div
             key={idx}
-            className="px-4 py-3 fl3 text-center min-w-[140px] lg:min-w-[150px]"
-            style={{
-              background: `
-      repeating-linear-gradient(
-        90deg,
-        rgba(0,0,0,0.3) 0 6px,
-        transparent 6px 14px
-      ) top / 100% 1px no-repeat,
-
-      repeating-linear-gradient(
-        90deg,
-        rgba(0,0,0,0.3) 0 6px,
-        transparent 6px 14px
-      ) bottom / 100% 1px no-repeat,
-
-      repeating-linear-gradient(
-        0deg,
-        rgba(0,0,0,0.3) 0 6px,
-        transparent 6px 14px
-      ) left / 1px 100% no-repeat,
-
-      repeating-linear-gradient(
-        0deg,
-        rgba(0,0,0,0.3) 0 6px,
-        transparent 6px 14px
-      ) right / 1px 100% no-repeat
-      `,
-            }}
+            className="px-4 py-3 fl3 text-center min-w-[140px] lg:min-w-[150px] border-[3px] border-dotted border-[#000000]/30"
           >
             {highlight}
           </div>
