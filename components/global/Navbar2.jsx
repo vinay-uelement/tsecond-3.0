@@ -16,8 +16,6 @@ import {
 import NavbarImageDropdown from "./NavbarImageDropdown";
 import { defenceText } from "@/utils/textProcessor";
 
-// ... [Keep all your existing constants until getDropdownData]
-
 const DEFAULT_IMAGE_DATA = {
   imageSrc: "/block-image.webp",
   title: "TSECOND IS THE TRUSTED FORCE BEHIND TOMORROW'S TECHNOLOGY.",
@@ -31,7 +29,6 @@ const SOLUTIONS_IMAGE_DATA = {
   description: `Empowering ${defenceText()}, enterprise and industrial missions through edge intelligence and real-time decision-making.`,
 };
 
-// Update the Company dropdown items with direct href
 const getDropdownData = () => ({
   Products: {
     title: "Our Products",
@@ -248,8 +245,6 @@ const NAV_ITEMS = [
   { name: "Solutions", href: "/solutions", disabled: true },
   { name: "Company", href: "/company", disabled: true },
 ];
-
-// ... [Keep DesktopNavItem, MegaMenu, ProductsMegaMenu, ProductCategoryColumn components]
 
 const DesktopNavItem = ({
   item,
@@ -481,7 +476,7 @@ const ProductCategoryColumn = ({
                   </div>
                 )}
               </Link>
-            ),
+            )
           )}
         </>
       )}
@@ -495,26 +490,53 @@ const ProductCategoryColumn = ({
   );
 };
 
-// Updated Generic Mega Menu - handles Company routing differently
+// Updated Generic Mega Menu - Company dropdown without image
 const GenericMegaMenu = ({ item, menuData, router }) => {
   const getItemHref = (subItem) => {
-    // If subItem has href property, use it directly
     if (subItem.href) return subItem.href;
 
-    // Special handling for Solutions
     if (item.name === "Solutions") {
       return subItem.id ? `/solutions#${subItem.id}` : `/solutions`;
     }
 
-    // For other items with IDs, build the path
     if (subItem.id) {
       return `/${item.name.replace(/\s+/g, "-").toLowerCase()}/${subItem.id}`;
     }
 
-    // Default fallback
     return `/${item.name.replace(/\s+/g, "-").toLowerCase()}`;
   };
 
+  // Company dropdown - no image column
+  if (item.name === "Company") {
+    return (
+      <div className="flex flex-col p-6 pb-4 min-w-[600px]">
+        <div className="text-[17px] 3xl:text-[18px] font-inter-semibold pb-2 border-b border-white/50 mb-4">
+          {menuData?.title}
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-6">
+          {menuData.items?.map((subItem, i) => (
+            <Link
+              key={subItem.name + i}
+              href={getItemHref(subItem)}
+              className="p-3 rounded-md hover:bg-white/10 font-inter-light flex flex-col"
+            >
+              <span className="text-[15px] 3xl:text-[16px] font-inter-medium">
+                {subItem.name}
+              </span>
+              {subItem.desc && (
+                <span className="text-[13px] 3xl:text-[14px] text-gray-300">
+                  {subItem.desc}
+                </span>
+              )}
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Other dropdowns with image
   return (
     <div className="flex min-w-[1100px]">
       <div className="w-2/3 flex-shrink-0 flex flex-col p-6 pb-0 pe-6">
@@ -587,8 +609,6 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
     </div>
   );
 };
-
-// ... [Keep Mobile components - MobileMenu, MobileNavItem, MobileProductsDropdown]
 
 const MobileMenu = ({ isOpen, onClose, navItems, dropdownData, router }) => {
   const [expandedItem, setExpandedItem] = useState(null);
@@ -817,13 +837,11 @@ const MobileGenericDropdown = ({ item, items, onNavigate }) => {
   );
 };
 
-// Main Navbar Component with Sign In button added
+// Main Navbar Component - Fixed (no scroll hide/show)
 export default function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [currentLang, setCurrentLang] = useState(null);
   const [hoveredItem, setHoveredItem] = useState(null);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
 
   const navRef = useRef(null);
   const router = useRouter();
@@ -832,37 +850,7 @@ export default function Navbar() {
 
   const dropdownData = getDropdownData();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY < 10) {
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        setIsVisible(false);
-        setHoveredItem(null);
-      } else if (currentScrollY < lastScrollY) {
-        setIsVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    let ticking = false;
-    const scrollListener = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", scrollListener, { passive: true });
-    return () => window.removeEventListener("scroll", scrollListener);
-  }, [lastScrollY]);
-
+  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (navRef.current && !navRef.current.contains(event.target)) {
@@ -873,9 +861,10 @@ export default function Navbar() {
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
+  // Initialize country/language from URL or localStorage
   useEffect(() => {
     const params = new URLSearchParams(
-      Array.from(searchParams?.entries ? searchParams.entries() : []),
+      Array.from(searchParams?.entries ? searchParams.entries() : [])
     );
     const langParam = params.get("lang");
 
@@ -909,16 +898,14 @@ export default function Navbar() {
     }
   }, [searchParams]);
 
+  // Close menus on route change
   useEffect(() => {
     setHoveredItem(null);
     setMobileMenu(false);
   }, [pathname]);
 
   return (
-    <nav
-      className={`h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50 bg-[var(--background)] text-[var(--foreground)] shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-all duration-300 !bg-[var(--default)] ease-in-out
-        ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
-    >
+    <nav className="h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50 bg-[var(--default)] text-[var(--foreground)] shadow-[0_2px_8px_rgba(0,0,0,0.12)]">
       <div className="h-full mx-auto flex justify-between items-center w-full relative">
         {/* Logo */}
         <div className="flex items-center">
