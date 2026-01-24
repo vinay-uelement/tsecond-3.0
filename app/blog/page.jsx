@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { blogData } from "@/data/blogs";
 import Blog from "@/components/blog/Blog";
-import PageLoader from "@/components/global/PageLoder";
+import PageLoader2 from "@/components/global/PageLoader2";
 
 
 // Site configuration
@@ -50,7 +50,7 @@ export const metadata = {
 export default function BlogPage() {
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors">
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<PageLoader2 />}>
         <Blog data={blogData} />
       </Suspense>
     </main>

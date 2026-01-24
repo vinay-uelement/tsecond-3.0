@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import PageLoader from "@/components/global/PageLoder";
 import ProductDetail from "@/components/products/ProductDetail";
+import PageLoader2 from "@/components/global/PageLoader2";
 
 const productsData = {
   "ai-drive": {
@@ -91,7 +91,7 @@ export default async function Page({ params, searchParams }) {
   //   console.log("SERVER tab:", tab);
 
   return (
-    <Suspense fallback={<PageLoader />}>
+    <Suspense fallback={<PageLoader2 />}>
       <ProductDetail category={category} tab={tab} />
     </Suspense>
   );

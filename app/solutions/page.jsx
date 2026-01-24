@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Solutions from "@/components/solutions/Solutions";
-import PageLoader from "@/components/global/PageLoder";
+import PageLoader2 from "@/components/global/PageLoader2";
 
 export const metadata = {
   title: "Defense & Intelligence Applications | Tsecond Use Cases",
@@ -37,7 +37,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <Suspense fallback={<PageLoader />}>
+    <Suspense fallback={<PageLoader2 />}>
       <Solutions />
     </Suspense>
   );

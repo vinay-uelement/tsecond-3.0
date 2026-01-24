@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import PageLoader from "./PageLoder";
+import PageLoader2 from "./PageLoader2";
 
 export default function ClientLayoutWrapper({ children }) {
   const [loading, setLoading] = useState(true);
@@ -20,7 +20,7 @@ export default function ClientLayoutWrapper({ children }) {
   }, [pathname]);
 
   if (loading) {
-    return <PageLoader />;
+    return <PageLoader2 />;
   }
 
   return <>{children}</>;

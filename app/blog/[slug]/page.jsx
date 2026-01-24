@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import PageLoader from "@/components/global/PageLoder";
 import { blogData } from "@/data/blogs";
 import BlogDetail from "@/components/blog/BlogDetails";
+import PageLoader2 from "@/components/global/PageLoader2";
 
 // Site configuration
 const SITE_URL = "https://tsecond.ai";
@@ -144,7 +144,7 @@ export default async function BlogDetailPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
       />
 
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<PageLoader2 />}>
         <BlogDetail post={post} />
       </Suspense>
     </main>
