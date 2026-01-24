@@ -950,8 +950,8 @@ export default function Navbar() {
         <div className="flex items-center gap-3 md:gap-6">
           {/* Sign In Button - Desktop */}
           <Link
-            href="/sign-in"
-            className="hidden xl:flex items-center gap-2 hover:opacity-80 transition-opacity"
+            href="#"
+            className="hidden xl:flex items-center gap-2 "
           >
             <FiUser size={18} />
             <span>Sign In</span>
