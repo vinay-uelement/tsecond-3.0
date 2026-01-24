@@ -25,6 +25,26 @@ const normalizeCountry = (countryInput) => {
   return "india";
 };
 
+// Fallback media configuration
+const FALLBACK_MEDIA = [
+  {
+    type: "video",
+    src: "/videos/tsecond-intro-desktop-v3.mp4",
+    mobileSrc: "/videos/tsecond-intro-mobile-v3.mp4",
+    duration: 12000,
+  },
+  {
+    type: "image",
+    src: "/industries/energynew.webp",
+    duration: 4000,
+  },
+  {
+    type: "image",
+    src: "/industries/media-banner.webp",
+    duration: 4000,
+  },
+];
+
 // Static content configuration (your original content)
 const SHARED_CONTENT = {
   title: [
@@ -98,18 +118,24 @@ export default function Hero3() {
         setHeroMedia(transformed);
 
         // Create slideshow configuration from API data
-        const items = transformed.map((item, index) => ({
-          type: item.type, // 'image' or 'video'
-          src: item.src,
-          index: index,
-          duration: item.type === "video" ? 12000 : 4000, // 12s for video, 4s for image
-        }));
-
-        setSlideshowItems(items);
+        if (transformed.length > 0) {
+          const items = transformed.map((item, index) => ({
+            type: item.type, // 'image' or 'video'
+            src: item.src,
+            mobileSrc: item.mobileSrc, // if available
+            index: index,
+            duration: item.type === "video" ? 12000 : 4000, // 12s for video, 4s for image
+          }));
+          setSlideshowItems(items);
+        } else {
+          // Use fallback media if API returns no data
+          console.log("No API data, using fallback media");
+          setSlideshowItems(FALLBACK_MEDIA);
+        }
       } catch (error) {
         console.error("Error loading hero media:", error);
-        // Fallback to empty array
-        setSlideshowItems([]);
+        // Use fallback media on error
+        setSlideshowItems(FALLBACK_MEDIA);
       } finally {
         setLoadingMedia(false);
       }
@@ -218,21 +244,12 @@ export default function Hero3() {
     );
   }
 
-  // No media state
-  if (slideshowItems.length === 0) {
-    return (
-      <div className="relative w-full h-[calc(100vh-var(--navbar-height))] bg-gray-900 flex items-center justify-center">
-        <p className="text-white">No media available</p>
-      </div>
-    );
-  }
-
   const currentSlideItem = slideshowItems[currentSlide];
 
   return (
     <div className="">
       <section className="relative w-full h-[calc(100vh-var(--navbar-height))] bg-cover bg-center transition-all duration-700 grid lg:block place-content-center">
-        {/* Desktop Media from API */}
+        {/* Desktop Media */}
         <HeroMedia
           type={currentSlideItem.type}
           src={currentSlideItem.src}
@@ -241,10 +258,10 @@ export default function Hero3() {
           setLoaded={setDesktopMediaLoaded}
         />
 
-        {/* Mobile Media from API (same as desktop for now) */}
+        {/* Mobile Media */}
         <HeroMedia
           type={currentSlideItem.type}
-          src={currentSlideItem.src}
+          src={currentSlideItem.mobileSrc || currentSlideItem.src}
           isMobile={true}
           loaded={mobileMediaLoaded}
           setLoaded={setMobileMediaLoaded}
