@@ -11,12 +11,13 @@ import {
   FiMinus,
   FiPlus,
   FiX,
+  FiUser,
 } from "react-icons/fi";
 import NavbarImageDropdown from "./NavbarImageDropdown";
 import { defenceText } from "@/utils/textProcessor";
 
-// [Keep all your existing constants: DEFAULT_IMAGE_DATA, SOLUTIONS_IMAGE_DATA, getDropdownData, NAV_ITEMS]
-// Default megamenu image data
+// ... [Keep all your existing constants until getDropdownData]
+
 const DEFAULT_IMAGE_DATA = {
   imageSrc: "/block-image.webp",
   title: "TSECOND IS THE TRUSTED FORCE BEHIND TOMORROW'S TECHNOLOGY.",
@@ -24,14 +25,13 @@ const DEFAULT_IMAGE_DATA = {
     "With innovation as our compass and integrity as our foundation, we engineer impact that lasts.",
 };
 
-// Solutions megamenu image data
 const SOLUTIONS_IMAGE_DATA = {
   imageSrc: "/tsec-nvidia-v3.webp",
   title: "SOLUTIONS BUILT FOR AUTONOMY, SECURITY and SPEED.",
   description: `Empowering ${defenceText()}, enterprise and industrial missions through edge intelligence and real-time decision-making.`,
 };
 
-// Navigation configuration
+// Update the Company dropdown items with direct href
 const getDropdownData = () => ({
   Products: {
     title: "Our Products",
@@ -214,21 +214,43 @@ const getDropdownData = () => ({
       },
     ],
   },
+  Company: {
+    title: "Company",
+    alignment: "left",
+    items: [
+      {
+        name: "About us",
+        href: "/about-us",
+        desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+      },
+      {
+        name: "Careers",
+        href: "/careers",
+        desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+      },
+      {
+        name: "Contact",
+        href: "/contact",
+        desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+      },
+      {
+        name: "Blog",
+        href: "/blog",
+        desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+      },
+    ],
+  },
 });
 
-// Main navigation items
 const NAV_ITEMS = [
   { name: "Products", href: "/products", disabled: true },
   { name: "Industries", href: "/industries", disabled: true },
   { name: "Solutions", href: "/solutions", disabled: true },
-  { name: "About us", href: "/about-us" },
-  { name: "Careers", href: "/careers" },
-  { name: "Contact", href: "/contact" },
-  { name: "Blog", href: "/blog", external: false },
+  { name: "Company", href: "/company", disabled: true },
 ];
 
-// [Keep all your existing components: DesktopNavItem, MegaMenu, ProductsMegaMenu, etc.]
-// Desktop Navigation Item Component
+// ... [Keep DesktopNavItem, MegaMenu, ProductsMegaMenu, ProductCategoryColumn components]
+
 const DesktopNavItem = ({
   item,
   pathname,
@@ -263,7 +285,6 @@ const DesktopNavItem = ({
           </span>
         )}
 
-        {/* Active indicator */}
         <span
           className={`absolute left-0 bottom-0 h-[4px] w-0 
                        border-b-[4.02px] border-transparent
@@ -285,7 +306,6 @@ const DesktopNavItem = ({
   );
 };
 
-// Mega Menu Component
 const MegaMenu = ({ item, isOpen, dropdownData, router }) => {
   const menuData = dropdownData[item.name];
 
@@ -313,14 +333,12 @@ const MegaMenu = ({ item, isOpen, dropdownData, router }) => {
   );
 };
 
-// Products Mega Menu Component
 const ProductsMegaMenu = ({ categories, router }) => {
   const getCategoryItems = (categoryName) =>
     categories.find((cat) => cat.category === categoryName)?.items || [];
 
   return (
     <>
-      {/* Header */}
       <div className="flex gap-4 items-center pt-6 pl-6">
         <div className="text-[17px] 3xl:text-[18px] font-inter-semibold">
           Products
@@ -336,7 +354,6 @@ const ProductsMegaMenu = ({ categories, router }) => {
       <div className="h-[1px] w-[71%] bg-white/50 mt-2 mx-6" />
 
       <div className="grid grid-cols-4 w-full min-w-[1200px]">
-        {/* Edge AI Column */}
         <ProductCategoryColumn
           title="Edge AI"
           categoryId="edge-ai"
@@ -344,7 +361,6 @@ const ProductsMegaMenu = ({ categories, router }) => {
           showProcureButton
         />
 
-        {/* Edge Storage + Drive Column */}
         <ProductCategoryColumn
           title="Edge Storage"
           categoryId="edge-storage"
@@ -357,7 +373,6 @@ const ProductsMegaMenu = ({ categories, router }) => {
           }}
         />
 
-        {/* Data Center + Data Movement Column */}
         <ProductCategoryColumn
           title="Data Center"
           categoryId="data-center"
@@ -371,14 +386,12 @@ const ProductsMegaMenu = ({ categories, router }) => {
           }}
         />
 
-        {/* Image Column */}
         <NavbarImageDropdown {...DEFAULT_IMAGE_DATA} marginClass="-mt-16" />
       </div>
     </>
   );
 };
 
-// Product Category Column Component
 const ProductCategoryColumn = ({
   title,
   categoryId,
@@ -393,7 +406,6 @@ const ProductCategoryColumn = ({
         <div className="absolute w-[1px] h-[90%] border-l border-white/50 left-0" />
       )}
 
-      {/* Main Category */}
       <Link
         href={`/products/${categoryId}`}
         className="text-[17px] 3xl:text-[18px] font-inter-semibold mb-2 py-1 border-b border-white/50 uppercase"
@@ -418,7 +430,6 @@ const ProductCategoryColumn = ({
         </Link>
       ))}
 
-      {/* Additional Section (e.g., Drive, Data Movement) */}
       {additionalSection && (
         <>
           {additionalSection.isExternal ? (
@@ -475,7 +486,6 @@ const ProductCategoryColumn = ({
         </>
       )}
 
-      {/* Procure Button */}
       {showProcureButton && (
         <Link href="/procure" className="md:ml-2 absolute bottom-8">
           <button className="gradient-bg-btn">How to Procure</button>
@@ -485,31 +495,34 @@ const ProductCategoryColumn = ({
   );
 };
 
-// Generic Mega Menu Component (for Industries, Solutions, etc.)
+// Updated Generic Mega Menu - handles Company routing differently
 const GenericMegaMenu = ({ item, menuData, router }) => {
   const getItemHref = (subItem) => {
+    // If subItem has href property, use it directly
     if (subItem.href) return subItem.href;
+
+    // Special handling for Solutions
     if (item.name === "Solutions") {
       return subItem.id ? `/solutions#${subItem.id}` : `/solutions`;
     }
+
+    // For other items with IDs, build the path
     if (subItem.id) {
       return `/${item.name.replace(/\s+/g, "-").toLowerCase()}/${subItem.id}`;
     }
+
+    // Default fallback
     return `/${item.name.replace(/\s+/g, "-").toLowerCase()}`;
   };
 
   return (
     <div className="flex min-w-[1100px]">
-      {/* Left Column */}
       <div className="w-2/3 flex-shrink-0 flex flex-col p-6 pb-0 pe-6">
-        {/* Section Title */}
         <div className="col-span-2 text-[17px] 3xl:text-[18px] font-inter-semibold pb-2 border-b border-white/50 text-left">
           {menuData?.title}
         </div>
 
-        {/* Items */}
         <div className="flex-1 relative py-2">
-          {/* Divider Line */}
           <div className="w-[1px] h-[90%] absolute left-1/2 -translate-x-1/2 border-r border-white/50 top-1/2 -translate-y-1/2" />
 
           <div className="grid grid-cols-2">
@@ -566,7 +579,6 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
         </div>
       </div>
 
-      {/* Right Column with Image */}
       <NavbarImageDropdown
         {...(item.name === "Solutions"
           ? { ...SOLUTIONS_IMAGE_DATA, link: "/solutions/partners" }
@@ -576,7 +588,8 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
   );
 };
 
-// Mobile Menu Component
+// ... [Keep Mobile components - MobileMenu, MobileNavItem, MobileProductsDropdown]
+
 const MobileMenu = ({ isOpen, onClose, navItems, dropdownData, router }) => {
   const [expandedItem, setExpandedItem] = useState(null);
 
@@ -618,7 +631,6 @@ const MobileMenu = ({ isOpen, onClose, navItems, dropdownData, router }) => {
   );
 };
 
-// Mobile Navigation Item Component
 const MobileNavItem = ({
   item,
   dropdownData,
@@ -639,7 +651,6 @@ const MobileNavItem = ({
 
   return (
     <div className="flex flex-col">
-      {/* Main Item */}
       <div
         onClick={handleClick}
         className="flex items-center justify-between py-2 border-b border-white/20 cursor-pointer"
@@ -657,7 +668,6 @@ const MobileNavItem = ({
         )}
       </div>
 
-      {/* Dropdown Content */}
       <div
         className={`overflow-hidden transition-all duration-300 ease-in-out ${
           isExpanded ? "max-h-[2000px] opacity-100" : "max-h-0 opacity-0"
@@ -680,7 +690,6 @@ const MobileNavItem = ({
   );
 };
 
-// Mobile Products Dropdown Component
 const MobileProductsDropdown = ({ categories, onNavigate }) => {
   return (
     <>
@@ -753,7 +762,6 @@ const MobileProductsDropdown = ({ categories, onNavigate }) => {
   );
 };
 
-// Mobile Generic Dropdown Component
 const MobileGenericDropdown = ({ item, items, onNavigate }) => {
   const getItemHref = (subItem) => {
     if (subItem.href) return subItem.href;
@@ -809,7 +817,7 @@ const MobileGenericDropdown = ({ item, items, onNavigate }) => {
   );
 };
 
-// Main Navbar Component
+// Main Navbar Component with Sign In button added
 export default function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [currentLang, setCurrentLang] = useState(null);
@@ -824,29 +832,22 @@ export default function Navbar() {
 
   const dropdownData = getDropdownData();
 
-  // Handle scroll behavior - show/hide navbar
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // At the very top, always show navbar
       if (currentScrollY < 10) {
         setIsVisible(true);
-      }
-      // Scrolling down - hide navbar
-      else if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      } else if (currentScrollY > lastScrollY && currentScrollY > 80) {
         setIsVisible(false);
-        setHoveredItem(null); // Close any open dropdowns
-      }
-      // Scrolling up - show navbar
-      else if (currentScrollY < lastScrollY) {
+        setHoveredItem(null);
+      } else if (currentScrollY < lastScrollY) {
         setIsVisible(true);
       }
 
       setLastScrollY(currentScrollY);
     };
 
-    // Throttle scroll events for better performance
     let ticking = false;
     const scrollListener = () => {
       if (!ticking) {
@@ -862,7 +863,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", scrollListener);
   }, [lastScrollY]);
 
-  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (navRef.current && !navRef.current.contains(event.target)) {
@@ -873,7 +873,6 @@ export default function Navbar() {
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
-  // Initialize country/language from URL or localStorage
   useEffect(() => {
     const params = new URLSearchParams(
       Array.from(searchParams?.entries ? searchParams.entries() : []),
@@ -910,7 +909,6 @@ export default function Navbar() {
     }
   }, [searchParams]);
 
-  // Close menus on route change
   useEffect(() => {
     setHoveredItem(null);
     setMobileMenu(false);
@@ -918,7 +916,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50 bg-[var(--background)] text-[var(--foreground)] shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-all duration-300 ease-in-out
+      className={`h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50 bg-[var(--background)] text-[var(--foreground)] shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-all duration-300 !bg-[var(--default)] ease-in-out
         ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
     >
       <div className="h-full mx-auto flex justify-between items-center w-full relative">
@@ -928,8 +926,8 @@ export default function Navbar() {
             <Image
               src="/tsecond-logo.webp"
               alt="Tsecond Logo"
-              width={110}
-              height={30}
+              width={100}
+              height={20}
               className="object-contain block"
               loading="lazy"
               quality={75}
@@ -957,6 +955,16 @@ export default function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-3 md:gap-6">
+          {/* Sign In Button - Desktop */}
+          <Link
+            href="/sign-in"
+            className="hidden xl:flex items-center gap-2 hover:opacity-80 transition-opacity"
+          >
+            <FiUser size={18} />
+            <span>Sign In</span>
+          </Link>
+
+          {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenu(true)}
             className="text-2xl xl:hidden"
