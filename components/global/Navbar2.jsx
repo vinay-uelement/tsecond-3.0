@@ -476,7 +476,7 @@ const ProductCategoryColumn = ({
                   </div>
                 )}
               </Link>
-            )
+            ),
           )}
         </>
       )}
@@ -864,7 +864,7 @@ export default function Navbar() {
   // Initialize country/language from URL or localStorage
   useEffect(() => {
     const params = new URLSearchParams(
-      Array.from(searchParams?.entries ? searchParams.entries() : [])
+      Array.from(searchParams?.entries ? searchParams.entries() : []),
     );
     const langParam = params.get("lang");
 
@@ -905,7 +905,13 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <nav className="h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50 bg-[var(--default)] text-[var(--foreground)] shadow-[0_2px_8px_rgba(0,0,0,0.12)]">
+    <nav
+      className="h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50 shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
+      style={{
+        background: "var(--navbar-bg)",
+        color: "var(--navbar-text)",
+      }}
+    >
       <div className="h-full mx-auto flex justify-between items-center w-full relative">
         {/* Logo */}
         <div className="flex items-center">

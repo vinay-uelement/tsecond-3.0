@@ -1,12 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #232323;
-  --muted: #555555;
-  --card: #f0f0f0;
+  /* Common variables */
   --navbar-height: 50px;
   --megamenu-bg: #55555585;
+  --product-tab: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --gradient-line: linear-gradient(
+    90deg,
+    transparent 70%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  --seprator-y: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+
+  /* Default Theme (Dark - #0f1727 bg with white text) */
+  --background: #0f1727;
+  --foreground: #ffffff;
+  --card: #1e2939;
+  --muted: #cccccc;
+  --navbar-bg: #0f1727;
+  --navbar-text: #ffffff;
+  --default: #0f1727;
+  --white-gray: #555555;
+  --gray-white: #ffffff;
+  --white-black: #232323;
+  --black-white: #ffffff;
+  --eee-gray: #2a3447;
+  --eee-black: #1a2332;
+  --card-bg: #1e2939;
+  --darkGray-white: #ffffff;
+  --ebeb-gray: #2a3447;
+  --threesixty-content-shadow: 4px 4px 12px #0a0f1a, -5px -5px 6px #1e2939;
+  --threesixty-button-shadow: 4px 4px 12px #0a0f1a, -4px -4px 6px #1e2939;
+  --threesixty-button-hover-shadow:
+    inset 4px 4px 12px #0a0f1a, inset -4px -4px 12px #1e2939;
+  --threesixty-selected-text: -webkit-linear-gradient(
+    135deg,
+    #667eea 0%,
+    #764ba2 100%
+  );
+  --toggle-boxshadow:
+    -8px -4px 8px 0px #1a2332, 8px 4px 12px 0px #0f1727,
+    4px 4px 4px 0px #0a0f1a inset, -4px -4px 4px 0px #1e2939 inset;
+  --indicator-boxshadow: -8px -4px 8px 0px #1e2939, 8px 4px 12px 0px #0f1727;
+  --indicator-background: #1e2939;
+  --shadow-neomorphism: 5px 5px 15px #0a0f1a, -5px -5px 15px #1e2939;
+  --shadow-neomorphism--white-bg:
+    5px 5px 6px #00000060, -5px -5px 6px #ffffff10;
+}
+
+/* Light Theme (White bg with black text) */
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #232323;
+  --card: #f0f0f0;
+  --muted: #555555;
+  --navbar-bg: #ffffff;
+  --navbar-text: #232323;
+  --default: #ffffff;
   --white-gray: #ffffff;
   --gray-white: #555555;
   --white-black: #ffffff;
@@ -14,15 +64,8 @@
   --eee-gray: #f4f4f4;
   --eee-black: #f4f4f4;
   --card-bg: #ffffff;
-  --default: #0f1727;
-  --product-tab: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   --darkGray-white: #1e2939;
-  --gradient-line: linear-gradient(
-    90deg,
-    transparent 70%,
-    rgba(255, 255, 255, 0.2) 100%
-  );
-  --seprator-y: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+  --ebeb-gray: #ebebeb;
   --threesixty-content-shadow: 4px 4px 12px #c5c5c5, -5px -5px 6px #ffffff;
   --threesixty-button-shadow: 4px 4px 12px #c5c5c5, -4px -4px 6px #ffffff;
   --threesixty-button-hover-shadow:
@@ -37,10 +80,91 @@
     4px 4px 4px 0px #d1d9e6 inset, -4px -4px 4px 0px #ffffff inset;
   --indicator-boxshadow: -8px -4px 8px 0px #ffffff, 8px 4px 12px 0px #d1d9e6;
   --indicator-background: #ecf0f3;
-  --ebeb-gray: #ebebeb;
   --shadow-neomorphism: 5px 5px 15px #cccccc, -5px -5px 15px #ffffff;
   --shadow-neomorphism--white-bg:
     5px 5px 6px #00000060, -5px -5px 6px #e7e7e710;
+}
+
+/* Dark Theme (0f1727 bg with white text) */
+[data-theme="dark"] {
+  --background: #0f1727;
+  --foreground: #ffffff;
+  --card: #1e2939;
+  --muted: #cccccc;
+  --navbar-bg: #0f1727;
+  --navbar-text: #ffffff;
+  --default: #0f1727;
+  --white-gray: #555555;
+  --gray-white: #ffffff;
+  --white-black: #232323;
+  --black-white: #ffffff;
+  --eee-gray: #2a3447;
+  --eee-black: #1a2332;
+  --card-bg: #1e2939;
+  --darkGray-white: #ffffff;
+  --ebeb-gray: #2a3447;
+  --threesixty-content-shadow: 4px 4px 12px #0a0f1a, -5px -5px 6px #1e2939;
+  --threesixty-button-shadow: 4px 4px 12px #0a0f1a, -4px -4px 6px #1e2939;
+  --threesixty-button-hover-shadow:
+    inset 4px 4px 12px #0a0f1a, inset -4px -4px 12px #1e2939;
+  --threesixty-selected-text: -webkit-linear-gradient(
+    135deg,
+    #667eea 0%,
+    #764ba2 100%
+  );
+  --toggle-boxshadow:
+    -8px -4px 8px 0px #1a2332, 8px 4px 12px 0px #0f1727,
+    4px 4px 4px 0px #0a0f1a inset, -4px -4px 4px 0px #1e2939 inset;
+  --indicator-boxshadow: -8px -4px 8px 0px #1e2939, 8px 4px 12px 0px #0f1727;
+  --indicator-background: #1e2939;
+  --shadow-neomorphism: 5px 5px 15px #0a0f1a, -5px -5px 15px #1e2939;
+  --shadow-neomorphism--white-bg:
+    5px 5px 6px #00000060, -5px -5px 6px #ffffff10;
+}
+
+/* Gradient Theme (Gradient bg with black text) */
+[data-theme="gradient"] {
+  --background: #ffffff
+  --foreground: #232323;
+  --card: rgba(255, 255, 255, 0.15);
+  --muted: #2a2a2a;
+  --navbar-bg: linear-gradient(90deg, #aa00f8 0%, #008dff 100%);
+  --navbar-text: #232323;
+  --default: linear-gradient(90deg, #aa00f8 0%, #008dff 100%);
+  --white-gray: #ffffff;
+  --gray-white: #232323;
+  --white-black: #ffffff;
+  --black-white: #232323;
+  --eee-gray: rgba(255, 255, 255, 0.1);
+  --eee-black: rgba(0, 0, 0, 0.1);
+  --card-bg: rgba(255, 255, 255, 0.2);
+  --darkGray-white: #232323;
+  --ebeb-gray: rgba(255, 255, 255, 0.15);
+  --threesixty-content-shadow:
+    4px 4px 12px rgba(0, 0, 0, 0.3), -5px -5px 6px rgba(255, 255, 255, 0.1);
+  --threesixty-button-shadow:
+    4px 4px 12px rgba(0, 0, 0, 0.3), -4px -4px 6px rgba(255, 255, 255, 0.1);
+  --threesixty-button-hover-shadow:
+    inset 4px 4px 12px rgba(0, 0, 0, 0.3),
+    inset -4px -4px 12px rgba(255, 255, 255, 0.1);
+  --threesixty-selected-text: -webkit-linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f0f0f0 100%
+  );
+  --toggle-boxshadow:
+    -8px -4px 8px 0px rgba(255, 255, 255, 0.1),
+    8px 4px 12px 0px rgba(0, 0, 0, 0.3),
+    4px 4px 4px 0px rgba(0, 0, 0, 0.2) inset,
+    -4px -4px 4px 0px rgba(255, 255, 255, 0.1) inset;
+  --indicator-boxshadow:
+    -8px -4px 8px 0px rgba(255, 255, 255, 0.1),
+    8px 4px 12px 0px rgba(0, 0, 0, 0.3);
+  --indicator-background: rgba(255, 255, 255, 0.2);
+  --shadow-neomorphism:
+    5px 5px 15px rgba(0, 0, 0, 0.3), -5px -5px 15px rgba(255, 255, 255, 0.1);
+  --shadow-neomorphism--white-bg:
+    5px 5px 6px rgba(0, 0, 0, 0.4), -5px -5px 6px rgba(255, 255, 255, 0.1);
 }
 
 @layer base {
