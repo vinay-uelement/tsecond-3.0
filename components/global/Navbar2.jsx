@@ -476,7 +476,7 @@ const ProductCategoryColumn = ({
                   </div>
                 )}
               </Link>
-            ),
+            )
           )}
         </>
       )}
@@ -490,7 +490,6 @@ const ProductCategoryColumn = ({
   );
 };
 
-// Updated Generic Mega Menu - Company dropdown without image
 const GenericMegaMenu = ({ item, menuData, router }) => {
   const getItemHref = (subItem) => {
     if (subItem.href) return subItem.href;
@@ -506,7 +505,6 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
     return `/${item.name.replace(/\s+/g, "-").toLowerCase()}`;
   };
 
-  // Company dropdown - no image column
   if (item.name === "Company") {
     return (
       <div className="flex flex-col p-6 pb-4 min-w-[600px]">
@@ -536,7 +534,6 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
     );
   }
 
-  // Other dropdowns with image
   return (
     <div className="flex min-w-[1100px]">
       <div className="w-2/3 flex-shrink-0 flex flex-col p-6 pb-0 pe-6">
@@ -837,7 +834,6 @@ const MobileGenericDropdown = ({ item, items, onNavigate }) => {
   );
 };
 
-// Main Navbar Component - Fixed (no scroll hide/show)
 export default function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [currentLang, setCurrentLang] = useState(null);
@@ -850,7 +846,6 @@ export default function Navbar() {
 
   const dropdownData = getDropdownData();
 
-  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (navRef.current && !navRef.current.contains(event.target)) {
@@ -861,10 +856,9 @@ export default function Navbar() {
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
-  // Initialize country/language from URL or localStorage
   useEffect(() => {
     const params = new URLSearchParams(
-      Array.from(searchParams?.entries ? searchParams.entries() : []),
+      Array.from(searchParams?.entries ? searchParams.entries() : [])
     );
     const langParam = params.get("lang");
 
@@ -898,7 +892,6 @@ export default function Navbar() {
     }
   }, [searchParams]);
 
-  // Close menus on route change
   useEffect(() => {
     setHoveredItem(null);
     setMobileMenu(false);
@@ -912,9 +905,9 @@ export default function Navbar() {
         color: "var(--navbar-text)",
       }}
     >
-      <div className="h-full mx-auto flex justify-between items-center w-full relative">
+      <div className="h-full mx-auto flex items-center w-full relative gap-6">
         {/* Logo */}
-        <div className="flex items-center">
+        <div className="flex items-center flex-shrink-0">
           <Link href="/">
             <Image
               src="/tsecond-logo.webp"
@@ -928,10 +921,13 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Desktop Navigation */}
+        {/* Vertical Separator Bar */}
+        <div className="hidden xl:block h-6 w-[1px] bg-current opacity-30 flex-shrink-0" />
+
+        {/* Desktop Navigation - Left Aligned */}
         <div
           ref={navRef}
-          className="hidden xl:flex items-center space-x-10 h-full"
+          className="hidden xl:flex items-center gap-8 h-full flex-1"
         >
           {NAV_ITEMS.map((item) => (
             <DesktopNavItem
@@ -946,13 +942,10 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Right Controls */}
-        <div className="flex items-center gap-3 md:gap-6">
+        {/* Right Controls - Pushed to the end */}
+        <div className="flex items-center gap-3 md:gap-6 ml-auto">
           {/* Sign In Button - Desktop */}
-          <Link
-            href="#"
-            className="hidden xl:flex items-center gap-2 "
-          >
+          <Link href="#" className="hidden xl:flex items-center gap-2">
             <FiUser size={18} />
             <span>Sign In</span>
           </Link>

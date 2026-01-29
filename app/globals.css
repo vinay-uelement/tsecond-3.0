@@ -48,7 +48,7 @@
     5px 5px 6px #00000060, -5px -5px 6px #ffffff10;
 }
 
-/* Light Theme (White bg with black text) */
+
 [data-theme="light"] {
   --background: #ffffff;
   --foreground: #232323;
@@ -85,7 +85,7 @@
     5px 5px 6px #00000060, -5px -5px 6px #e7e7e710;
 }
 
-/* Dark Theme (0f1727 bg with white text) */
+
 [data-theme="dark"] {
   --background: #0f1727;
   --foreground: #ffffff;
@@ -122,7 +122,7 @@
     5px 5px 6px #00000060, -5px -5px 6px #ffffff10;
 }
 
-/* Gradient Theme (Gradient bg with black text) */
+
 [data-theme="gradient"] {
   --background: #ffffff
   --foreground: #232323;
