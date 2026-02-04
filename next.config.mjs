@@ -3,18 +3,18 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'tsecond.ai',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "tsecond.ai",
+        pathname: "/**",
       },
       {
-        protocol: 'http',
-        hostname: 'localhost',
-        pathname: '/**',
+        protocol: "http",
+        hostname: "localhost",
+        pathname: "/**",
       },
     ],
     // Alternative: using domains (simpler)
-    domains: ['tsecond.ai', 'localhost'],
+    domains: ["tsecond.ai", "localhost", "tsecond-staging.vercel.app"],
   },
 };
 

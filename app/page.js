@@ -6,7 +6,7 @@ import OurMission from "@/components/landing/OurMission";
 import PioneerAI from "@/components/landing/PioneerAI";
 import Testimonials from "@/components/landing/Testimonials2";
 import TrustedBy from "@/components/landing/TrustedBy";
-import VideoDemoSection from "@/components/landing/VideoDemoSection";
+import VideoDemoSection from "@/components/landing/VideoDemoSection2";
 import { useEffect } from "react";
 
 export default function Home() {
