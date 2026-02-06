@@ -1,6 +1,6 @@
 "use client";
 import BryBlock from "@/components/landing/BryBlock2";
-import DashboardDemo from "@/components/landing/DashboardDemo";
+import DashboardDemo from "@/components/landing/DashboardDemo2";
 import Hero from "@/components/landing/Hero3";
 import OurMission from "@/components/landing/OurMission";
 import PioneerAI from "@/components/landing/PioneerAI";
