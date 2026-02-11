@@ -265,7 +265,7 @@ const DeploymentPlatforms = ({ platforms }) => {
             className="!h-auto p-4 pr-0 pb-6"
             style={{ width: SWIPER_CONFIG.slideWidth }}
           >
-            <div className="bg-[var(--card-bg)] shadow-global p-6 rounded-[12px] flex flex-col items-center h-full">
+            <div className=" shadow-global p-6 rounded-[12px] flex flex-col items-center h-full">
               <h1 className="fl3 text-center flex items-center justify-center">
                 {data.title}
               </h1>
@@ -285,7 +285,7 @@ const TechnicalSpecifications = ({ specifications }) => {
   if (!specifications) return null;
 
   return (
-    <section className="w-full container-padding min-h-[450px] bg-[var(--default)] pb-10 md:pb-16 3xl:pb-20">
+    <section className="w-full container-padding min-h-[450px] bg-[var(--default)] py-10 md:pb-16 3xl:pb-20">
       <h4 className="fl1 !text-white mb-4 md:mb-6 3xl:mb-8">
         Technical Specifications
       </h4>
@@ -391,7 +391,7 @@ export default function ProductDetail({ category, tab }) {
   return (
     <div className="flex flex-col">
       {/* Breadcrumb & Hero Section */}
-      <div className="flex flex-col w-full relative p-2 md:p-4 3xl:p-6 hero-gradient ">
+      <div className="flex flex-col w-full relative p-2 md:p-4 3xl:p-6 bg-[linear-gradient(175deg,#033068_0%,#7a4a9a_45%,#c09fd8_60%,#ffffff_75%)]">
         <div className="absolute md:top-8 3xl:top-10 left-1/2 -translate-x-1/2 z-20">
           <Breadcrumb breadObj={breadObj} />
         </div>
@@ -407,14 +407,14 @@ export default function ProductDetail({ category, tab }) {
           <p className="fl2 title-content-gap text-center md:w-[75%] w-full">
             {processedProduct?.hero?.desc2}
           </p>
-          <p className="text-[var(--black-white)] fl4 md:w-[75%] w-full bg-[#FBFBFB] text-center p-8 rounded-[8px]">
+          <p className="text-[var(--black-white)] fl4 md:w-[75%] w-full bg-[#F4F4F4] text-center p-8 rounded-[8px]">
             {processedProduct?.hero?.desc3}
           </p>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="container-padding pb-10 md:pb-16 3xl:pb-20">
+      <div className="container-padding pb-10 md:pb-16 3xl:pb-20 bg-white">
         <ExpandableSection
           items={processedProduct?.sectionTwo}
           openIndex={openSectionTwo}
@@ -430,7 +430,7 @@ export default function ProductDetail({ category, tab }) {
       />
 
       {/* Technical Specifications & Datasheet */}
-      <div className="container-padding">
+      <div className="container-padding bg-[linear-gradient(180deg,#ffffff_0%,#0f1727_40%)]">
         <TechnicalSpecifications
           specifications={processedProduct?.accordionData}
         />
