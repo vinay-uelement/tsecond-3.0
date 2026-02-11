@@ -212,7 +212,7 @@ const Products = () => {
                         <div className="absolute left-1/2 -translate-x-1/2 w-[85%] h-10 bg-[#4C4B4B2E] rounded-t-md" />
                     </div>
 
-                    <section className=" relative z-10 ">
+                    <section className=" relative z-10 rounded-t-md overflow-hidden">
                         {categories.map((category) => (
                             <CategorySection
                                 key={category}

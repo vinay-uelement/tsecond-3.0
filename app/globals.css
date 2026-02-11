@@ -13,6 +13,7 @@
   --seprator-y: linear-gradient(to right, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
 
   /* Default Theme (Dark - #0f1727 bg with white text) */
+  --color:#ffffff;
   --background: #0f1727;
   --foreground: #ffffff;
   --card: #1e2939;
@@ -50,6 +51,7 @@
 
 
 [data-theme="light"] {
+  --color: #000;
   --background: #ffffff;
   --foreground: #232323;
   --card: #f0f0f0;
@@ -87,6 +89,7 @@
 
 
 [data-theme="dark"] {
+  --color:#ffffff;
   --background: #0f1727;
   --foreground: #ffffff;
   --card: #1e2939;
@@ -255,6 +258,7 @@
   body {
     font-family: "InterMedium", sans-serif;
     background-color: var(--background);
+    color: var(--color);
     overflow-x: hidden;
   }
 
@@ -598,8 +602,8 @@ body {
   font-size: 16px;
   border-width: 1px;
   border-style: solid;
-  border-color: #232223;
-  color: #232223;
+  border-color: var(--color);
+  color: var(--color);
   border-radius: 6px;
   min-width: 180px;
   transition-property: all;
