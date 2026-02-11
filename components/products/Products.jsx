@@ -198,7 +198,7 @@ const Products = () => {
         .filter(Boolean);
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen hero-gradient">
             {/* Hero Section */}
             
             <HeroSection products={heroProducts} />
@@ -260,7 +260,7 @@ const HeroSection = ({ products = [] }) => {
     };
 
     return (
-        <div className="w-full mb-16 hero-gradient relative transition-colors container-padding ">
+        <div className="w-full relative transition-colors container-padding ">
             <div className="px-6 pt-2">
                 <Swiper
                     modules={[Pagination, Autoplay]}
