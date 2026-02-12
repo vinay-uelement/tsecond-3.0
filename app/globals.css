@@ -277,6 +277,11 @@
     overflow-x: hidden;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--navbar-height)
+  }
+
   button {
     cursor: pointer;
   }
