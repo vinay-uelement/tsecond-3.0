@@ -391,7 +391,7 @@ export default function ProductDetail({ category, tab }) {
   return (
     <div className="flex flex-col">
       {/* Breadcrumb & Hero Section */}
-      <div className="flex flex-col w-full relative p-2 md:p-4 3xl:p-6 bg-[linear-gradient(175deg,#033068_0%,#7a4a9a_45%,#c09fd8_60%,#ffffff_75%)]">
+      <div className="flex flex-col w-full relative p-2 md:p-4 3xl:p-6 bg-secondary-gredient">
         <div className="absolute md:top-8 3xl:top-10 left-1/2 -translate-x-1/2 z-20">
           <Breadcrumb breadObj={breadObj} />
         </div>
@@ -430,7 +430,7 @@ export default function ProductDetail({ category, tab }) {
       />
 
       {/* Technical Specifications & Datasheet */}
-      <div className="container-padding bg-[linear-gradient(180deg,#ffffff_0%,#0f1727_40%)]">
+      <div className="container-padding bg-tertiary-gredient">
         <TechnicalSpecifications
           specifications={processedProduct?.accordionData}
         />

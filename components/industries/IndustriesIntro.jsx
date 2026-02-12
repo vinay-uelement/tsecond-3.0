@@ -16,10 +16,11 @@ const IndustriesIntro = ({
   };
 
   return (
-    <div className="container-padding section-block-padding">
+   <div>
       <div className="mx-auto">
         {/* Hero Section */}
-        <div className="flex flex-col lg:flex-row gap-8 mb-12">
+        <div className="container-padding section-block-padding bg-secondary-gredient">
+        <div className="flex flex-col lg:flex-row gap-8 mb-12 text-black">
           {/* Image - 50% width */}
           <div className="relative w-full lg:w-1/2 md:h-auto rounded-[12px]">
             <img
@@ -42,15 +43,17 @@ const IndustriesIntro = ({
             </p>
           </div>
         </div>
+        </div>
 
         {/* Accordion Section */}
-        <div className="space-y-0">
+        <div className="container-padding section-block-padding pt-0! bg-white">
+        <div className="space-y-0 text-black">
           {features &&
             features.length > 0 &&
             features.map((feature, index) => (
               <div
                 key={index}
-                className="border-b border-[#23232330] dark:border-[#ffffff30]"
+                className="border-b border-white dark:border-[#232223BD]"
               >
                 <button
                   onClick={() => toggle(index)}
@@ -78,6 +81,7 @@ const IndustriesIntro = ({
                 </div>
               </div>
             ))}
+        </div>
         </div>
       </div>
     </div>

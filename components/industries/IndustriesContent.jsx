@@ -13,18 +13,18 @@ export default function IndustriesContent({
   const router = useRouter();
   
   return (
-    <section className="bg-[#F0F0F0] section-block-padding container-padding">
-      <div className="w-full items-stretch flex md:flex-row flex-col-reverse gap-8 md:gap-16">
+    <section className="bg-tertiary-gredient section-block-padding container-padding pt-0">
+      <div className="w-full items-stretch flex md:flex-row flex-col-reverse gap-8 md:gap-16 bg-(--default) p-6">
         {/* Left: image card */}
         <div className="flex flex-col justify-center h-full md:w-1/2 w-full">
           <div className="title-content-gap">
-            <h2 className="fl1 mb-4 md:text-left text-center ">
+            <h2 className="fl1 text-white! mb-4 md:text-left text-center ">
               {sectionHeading}
             </h2>
-            <h3 className="fl3 md:text-left text-center">{title}</h3>
+            <h3 className="fl3 text-white! md:text-left text-center">{title}</h3>
           </div>
 
-          <p className="fl4 leading-relaxed flex-1 md:w-[80%] w-full  md:text-left text-center ">
+          <p className="fl4 text-white! leading-relaxed flex-1 md:w-[80%] w-full  md:text-left text-center ">
             {description}
           </p>
 

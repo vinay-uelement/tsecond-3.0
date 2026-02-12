@@ -47,8 +47,23 @@
   --shadow-neomorphism: 5px 5px 15px #0a0f1a, -5px -5px 15px #1e2939;
   --shadow-neomorphism--white-bg:
     5px 5px 6px #00000060, -5px -5px 6px #ffffff10;
-}
 
+  /* gredient */
+  --secondary-gredient: linear-gradient(
+    175deg,
+    #033068 0%,
+    #7a4a9a 45%,
+    #c09fd8 60%,
+    #ffffff 75%
+  );
+  
+  --tertiary-gredient: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 20%,
+    #0f1727 40%
+  );
+}
 
 [data-theme="light"] {
   --color: #000;
@@ -314,6 +329,14 @@
 
 /* Utilities */
 @layer utilities {
+  .bg-secondary-gredient {
+    background: var(--secondary-gredient);
+  }
+
+  .bg-tertiary-gredient {
+    background: var(--tertiary-gredient);
+  }
+
   .container-padding {
     @apply px-4 md:px-10 2xl:px-12 3xl:px-16;
   }
