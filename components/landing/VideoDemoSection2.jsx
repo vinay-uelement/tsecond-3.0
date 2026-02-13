@@ -233,7 +233,7 @@ export default function VideoDemoSection2() {
     
     const fetchShowcaseSlides = async () => {
       try {
-        const apiData = await showcaseService.getShowcaseSlides(TENANT_ID);
+        const apiData = await showcaseService.getShowcaseSlides();
         
         if (apiData.length > 0) {
           // Transform API data to component format

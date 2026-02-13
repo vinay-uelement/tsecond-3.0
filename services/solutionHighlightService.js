@@ -1,6 +1,6 @@
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
-const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID || "your-tenant-id";
+const TENANT_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG || "admin-1765795496951";
 
 /**
  * Fetch active solution highlights from the API
@@ -12,9 +12,9 @@ export async function getActiveSolutionHighlights() {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
-        "X-Tenant-Id": TENANT_ID,
+        "X-Tenant-Slug": TENANT_SLUG, // ✅ Use slug instead of ID
       },
-      cache: "no-store", // Always fetch fresh data
+      cache: "no-store",
     });
 
     if (!response.ok) {
@@ -28,7 +28,7 @@ export async function getActiveSolutionHighlights() {
     return data;
   } catch (error) {
     console.error("❌ Error fetching solution highlights:", error);
-    return []; // Return empty array on error
+    return [];
   }
 }
 
