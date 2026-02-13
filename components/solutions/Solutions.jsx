@@ -171,7 +171,7 @@ const UseCaseSection = ({ useCase, index, router }) => {
               </p>
             </div>
             <div className="flex justify-center lg:justify-start lg:mt-12">
-              <div className="card-btn flex justify-center">
+              <div className="card-btn text-black! border-black! hover:text-white! flex justify-center">
                 <button onClick={() => router.push("/contact")}>
                   {useCase.btn}
                 </button>
@@ -188,7 +188,7 @@ const UseCaseSection = ({ useCase, index, router }) => {
 const FeaturedUseCaseCard = ({ useCase, router }) => (
   <div
     id={slugify(useCase.imgTitle)}
-    className="bg-[var(--card-bg)] rounded-[10px] overflow-hidden shadow-global p-4 md:p-6 flex flex-col h-full min-h-[400px] md:min-h-[630px]"
+    className="bg-white rounded-[10px] overflow-hidden shadow-global p-4 md:p-6 flex flex-col h-full min-h-[400px] md:min-h-[630px]"
   >
     <div className="relative h-64 w-full flex-shrink-0">
       <Image
@@ -202,14 +202,14 @@ const FeaturedUseCaseCard = ({ useCase, router }) => (
     </div>
 
     <div className="py-6 flex-1 flex flex-col">
-      <h3 className="fl2 text-center text-black mb-3">{useCase.imgTitle}</h3>
-      <h4 className="fl3 mb-6 text-center">{useCase.title}</h4>
-      <p className="text-gray-600 fl4 text-center mb-6 flex-1">
+      <h3 className="fl2 text-center  mb-3">{useCase.imgTitle}</h3>
+      <h4 className="fl3  mb-6 text-center">{useCase.title}</h4>
+      <p className=" fl4 text-center mb-6 flex-1">
         {useCase.text}
       </p>
 
       <div className="flex justify-center">
-        <div className="card-btn flex justify-center">
+        <div className="card-btn text-black! border-black! hover:text-white! flex justify-center">
           <button onClick={() => router.push("/contact")}>{useCase.btn}</button>
         </div>
       </div>
@@ -219,8 +219,8 @@ const FeaturedUseCaseCard = ({ useCase, router }) => (
 
 // Featured Use Cases Section (Swiper Carousel)
 const FeaturedUseCasesSection = ({ useCases, router }) => (
-  <div className="bg-white">
-    <div className="container-padding section-block-padding">
+  <div className="bg-[#eeeeee]">
+    <div className="container-padding pt-10">
       <h2 className="fl1 text-center md:text-left text-black title-content-gap">
         Other Use Cases
       </h2>
@@ -267,24 +267,6 @@ export default function Solutions() {
     setProcessedData(processed);
   }, []);
 
-  // Handle hash navigation on page load
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (!hash) return;
-
-    const id = hash.replace("#", "");
-
-    setTimeout(() => {
-      const element = document.getElementById(id);
-      if (!element) return;
-
-      const yOffset = -(SCROLL_CONFIG.navbarHeight + SCROLL_CONFIG.extraOffset);
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }, SCROLL_CONFIG.scrollDelay);
-  }, []);
 
   // Loading state
   if (!processedData) {
@@ -316,13 +298,14 @@ export default function Solutions() {
       <HeroSection hero={processedData.hero} breadObj={breadObj} />
       <IntroSection intro={processedData.intro} />
 
+    <div className="bg-[#eeeeee]">
+      
       {/* Use Cases Title */}
-      <div className="container-padding pb-4 bg-white">
-        <h1 className="title text-center md:text-left text-black title-content-gap">
+      <div className="container-padding pt-10">
+        <h1 className="fl1 text-center md:text-left text-black">
           Use Cases
         </h1>
       </div>
-
       {/* First Two Use Cases */}
       {firstTwoUseCases.map((useCase, index) => (
         <UseCaseSection
@@ -332,7 +315,7 @@ export default function Solutions() {
           router={router}
         />
       ))}
-
+      </div>
       {/* Featured Use Cases Carousel */}
       <FeaturedUseCasesSection useCases={featuredUseCases} router={router} />
 
