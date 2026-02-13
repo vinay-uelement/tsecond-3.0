@@ -1,32 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { toast } from "react-hot-toast";
 import PhoneInput from "react-phone-input-2";
 import Select from "react-select";
 import { FaLocationDot, FaUser, FaBriefcase } from "react-icons/fa6";
 import "react-phone-input-2/lib/style.css";
-import { careersData } from "@/data/careers";
 import Breadcrumb from "../global/Breadcrumb";
-import { buildApiUrl, getInternalSecret } from "@/utils/runtimeEnv";
+import { buildCareerApplicationUrl } from "@/services/publicCareersService";
 import useSafeGoogleReCaptcha from "@/utils/useSafeGoogleReCaptcha";
-
-// Form field mapping for API
-const API_FIELD_MAP = {
-  name: "full_name",
-  phone: "phone",
-  email: "email",
-  workPermit: "has_work_permit",
-  jobRole: "job_role",
-  city: "city",
-  state: "state",
-  country: "country",
-  linkedinProfile: "linkedin_profile",
-  heardAbout: "heard_about",
-  message: "message",
-  cv: "cv_file",
-};
 
 // File upload constraints
 const FILE_CONSTRAINTS = {
@@ -59,6 +42,13 @@ const GLASSMORPHISM_STYLES = {
   backdropFilter: "blur(12px)",
   WebkitBackdropFilter: "blur(12px)",
   boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+};
+
+const getApiErrorMessage = (payload, fallback) => {
+  if (!payload || typeof payload !== "object") return fallback;
+  if (typeof payload.error === "string" && payload.error.trim()) return payload.error;
+  if (typeof payload.message === "string" && payload.message.trim()) return payload.message;
+  return fallback;
 };
 
 // Field validation function
@@ -467,42 +457,59 @@ const ApplicationForm = ({ jobData, theme }) => {
         return;
       }
 
-      const token = await executeRecaptcha("submit");
+      await executeRecaptcha("submit");
 
-      const submitData = new FormData();
+      const currentLocation = [formData.city, formData.state, formData.country]
+        .map((value) => (typeof value === "string" ? value.trim() : ""))
+        .filter(Boolean)
+        .join(", ");
 
-      if (formData.cv) {
-        submitData.append("cv", formData.cv);
+      const submitPayload = {
+        fullName: formData.name?.trim(),
+        email: formData.email?.trim(),
+        consentToDataProcessing: true,
+      };
+
+      if (formData.phone) submitPayload.phone = formData.phone;
+      if (formData.message?.trim()) submitPayload.coverLetter = formData.message.trim();
+      if (formData.linkedinProfile?.trim()) {
+        submitPayload.linkedinUrl = formData.linkedinProfile.trim();
       }
+      if (currentLocation) submitPayload.currentLocation = currentLocation;
+      // Mainstay public apply endpoint currently expects JSON; file binary is intentionally excluded.
 
-      Object.keys(formData).forEach((key) => {
-        if (key !== "cv") {
-          const apiKey = API_FIELD_MAP[key] || key;
-          if (
-            formData[key] !== null &&
-            formData[key] !== undefined &&
-            formData[key] !== ""
-          ) {
-            submitData.append(apiKey, formData[key]);
-          }
-        }
-      });
-
-      submitData.append("g-recaptcha-response", token);
-
-      const headers = {};
-      const internalSecret = getInternalSecret();
-      if (internalSecret) {
-        headers["X-Internal-Secret"] = internalSecret;
-      }
-
-      const response = await fetch(buildApiUrl("/api/job-applications"), {
+      const response = await fetch(buildCareerApplicationUrl(jobData.id), {
         method: "POST",
-        headers,
-        body: submitData,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(submitPayload),
       });
 
-      if (!response.ok) throw new Error("Server error");
+      let responsePayload = null;
+      let responseText = "";
+      try {
+        responseText = await response.text();
+        responsePayload = responseText ? JSON.parse(responseText) : null;
+      } catch (_) {
+        responsePayload = null;
+      }
+
+      if (response.status !== 201) {
+        const fallbackMessage =
+          response.status === 400
+            ? "Application submission failed. Please check your details and try again."
+            : "Error submitting application. Please try again.";
+        throw new Error(
+          getApiErrorMessage(
+            responsePayload,
+            typeof responseText === "string" && responseText.trim()
+              ? responseText.trim()
+              : fallbackMessage
+          )
+        );
+      }
 
       toast.success("Application submitted successfully!", {
         id: loadingToast,
@@ -526,7 +533,7 @@ const ApplicationForm = ({ jobData, theme }) => {
       setErrors({});
     } catch (error) {
       console.error("Submission error:", error);
-      toast.error("Error submitting application. Please try again.", {
+      toast.error(error?.message || "Error submitting application. Please try again.", {
         id: loadingToast,
       });
     } finally {
@@ -872,26 +879,11 @@ const ApplicationForm = ({ jobData, theme }) => {
 };
 
 // Main CareerDetails Component
-export default function CareerDetails() {
-  console.log("here");
-  const router = useRouter();
+export default function CareerDetails({ jobData }) {
   const searchParams = useSearchParams();
 
-  const jobId = parseInt(searchParams.get("id"));
   const fromPage = (parseInt(searchParams.get("page")) || 1) - 1;
-
-  const [jobData, setJobData] = useState(null);
   const [theme, setTheme] = useState("light");
-
-  // Load job data
-  useEffect(() => {
-    const job = careersData.find((j) => j.id === jobId);
-    if (job) {
-      setJobData(job);
-    } else {
-      router.push(`/careers?page=${fromPage + 1}`);
-    }
-  }, [jobId, fromPage, router]);
 
   // Theme handling
   useEffect(() => {
