@@ -1,21 +1,15 @@
 import { Suspense } from "react";
+import { cache } from "react";
 import { notFound } from "next/navigation";
-import { careersData } from "@/data/careers";
 import PageLoader2 from "@/components/global/PageLoader2";
 import CareerDetails from "@/components/careers/CareerDetails";
+import { fetchPublicCareerById } from "@/services/publicCareersService";
 
 // Site configuration
 const SITE_URL = "https://tsecond.ai";
 const OG_IMAGE = `${SITE_URL}/contactOPT/tsecond-office-1.webp`;
 
-// Get job by ID from careersData array
-function getJobById(id) {
-  const idx = Number.isFinite(id) ? id : NaN;
-  if (Number.isNaN(idx) || idx < 0 || idx >= careersData.length) {
-    return null;
-  }
-  return careersData[idx];
-}
+const getJobById = cache(async (id) => fetchPublicCareerById(id));
 
 // Build JSON-LD structured data for the job posting
 function buildJobPostingSchema(job, url) {
@@ -55,8 +49,8 @@ function buildJobPostingSchema(job, url) {
 // Generate metadata for SEO
 export async function generateMetadata({ searchParams }) {
   const params = await searchParams; // unwraping the promise
-  const id = parseInt(params?.id);
-  const job = getJobById(id);
+  const id = params?.id ? String(params.id) : "";
+  const job = await getJobById(id);
 
   if (!job) {
     return {
@@ -96,8 +90,8 @@ export async function generateMetadata({ searchParams }) {
 // Career Details Page Component
 export default async function CareerDetailsPage({ searchParams }) {
   const params = await searchParams;
-  const id = parseInt(params?.id);
-  const job = getJobById(id);
+  const id = params?.id ? String(params.id) : "";
+  const job = await getJobById(id);
 
   if (!job) {
     return notFound();
@@ -114,9 +108,8 @@ export default async function CareerDetailsPage({ searchParams }) {
       />
 
       <Suspense fallback={<PageLoader2 />}>
-        <CareerDetails />
+        <CareerDetails jobData={job} />
       </Suspense>
     </main>
   );
 }
-

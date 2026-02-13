@@ -5,8 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Select from "react-select";
 import ReactPaginate from "react-paginate";
 import { FaLocationDot, FaUser } from "react-icons/fa6";
-import { careersData } from "@/data/careers";
 import Breadcrumb from "../global/Breadcrumb";
+import { fetchPublicCareers } from "@/services/publicCareersService";
 
 // Filter options configuration
 const FILTER_OPTIONS = {
@@ -256,6 +256,9 @@ const JobsListSection = ({
   pageCount,
   onPageChange,
   router,
+  isLoading,
+  error,
+  onRetry,
 }) => (
   <div className="bg-[#EEE] section-block-padding" id="job-section">
     <div className="container-padding">
@@ -268,7 +271,21 @@ const JobsListSection = ({
 
       {/* Jobs Grid */}
       <div className="grid lg:grid-cols-2 gap-6">
-        {paginatedJobs.length > 0 ? (
+        {isLoading ? (
+          <div className="col-span-full text-center text-gray-500 py-10">
+            Loading open positions...
+          </div>
+        ) : error ? (
+          <div className="col-span-full bg-white rounded-[10px] p-8 text-center">
+            <p className="text-red-600 mb-4">
+              Unable to load careers from Mainstay right now.
+            </p>
+            <p className="text-gray-600 mb-6">{error}</p>
+            <button onClick={onRetry} className="gradient-bg-btn">
+              Retry
+            </button>
+          </div>
+        ) : paginatedJobs.length > 0 ? (
           paginatedJobs.map((job) => (
             <JobCard
               key={job.id}
@@ -316,6 +333,9 @@ export default function Careers() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(pageFromURL - 1);
+  const [jobs, setJobs] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
   const [filters, setFilters] = useState({
     Location: null,
     Department: null,
@@ -333,6 +353,33 @@ export default function Careers() {
   useEffect(() => {
     setCurrentPage(pageFromURL - 1);
   }, [pageFromURL]);
+
+  // Load jobs from Mainstay public careers endpoint
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadJobs = async () => {
+      try {
+        setIsLoading(true);
+        setError("");
+        const careers = await fetchPublicCareers({ signal: controller.signal });
+        setJobs(careers);
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        console.error("Failed to fetch careers:", err);
+        setError(err instanceof Error ? err.message : "Unknown error");
+        setJobs([]);
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadJobs();
+
+    return () => controller.abort();
+  }, []);
 
   // Set location filter based on stored country code
   useEffect(() => {
@@ -361,7 +408,7 @@ export default function Careers() {
 
   // Filter jobs based on search and filters
   const filteredJobs = useMemo(() => {
-    return careersData.filter((job) => {
+    return jobs.filter((job) => {
       const matchesSearch = job.title
         .toLowerCase()
         .includes(searchTerm.toLowerCase());
@@ -390,7 +437,7 @@ export default function Careers() {
         matchesWorkType
       );
     });
-  }, [searchTerm, filters]);
+  }, [searchTerm, filters, jobs]);
 
   // Pagination logic
   const pageCount = Math.ceil(
@@ -401,6 +448,16 @@ export default function Careers() {
     currentPage * PAGINATION_CONFIG.itemsPerPage +
       PAGINATION_CONFIG.itemsPerPage
   );
+
+  useEffect(() => {
+    if (pageCount === 0) {
+      setCurrentPage(0);
+      return;
+    }
+    if (currentPage > pageCount - 1) {
+      setCurrentPage(pageCount - 1);
+    }
+  }, [pageCount, currentPage]);
 
   // Handle page change
   const handlePageClick = (event) => {
@@ -426,6 +483,21 @@ export default function Careers() {
     setFilters((prev) => ({ ...prev, [filterName]: value }));
   };
 
+  const handleRetry = async () => {
+    try {
+      setIsLoading(true);
+      setError("");
+      const careers = await fetchPublicCareers();
+      setJobs(careers);
+    } catch (err) {
+      console.error("Retry failed:", err);
+      setError(err instanceof Error ? err.message : "Unknown error");
+      setJobs([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="bg-gray-100 min-h-screen">
       <HeroSection breadObj={breadObj} />
@@ -443,6 +515,9 @@ export default function Careers() {
         pageCount={pageCount}
         onPageChange={handlePageClick}
         router={router}
+        isLoading={isLoading}
+        error={error}
+        onRetry={handleRetry}
       />
     </div>
   );
