@@ -288,11 +288,11 @@ export default function Hero3() {
         {/* Hero Content - Your Original Static Content */}
         <div className="w-full flex flex-col-reverse lg:flex-row gap-3 items-center">
           <div className="z-10 mx-auto lg:mx-[unset] md:w-full w-full container-padding flex flex-col items-start justify-start lg:h-screen lg:justify-center text-white absolute bottom-18 lg:static left-0">
-            <h1 className="md:text-[40px] text-[25px] w-full md:w-auto font-sora-bold">
-              Edge. AI. Compute
+            <h1 className="md:text-[40px] text-[25px] w-full md:w-auto font-inter-semibold ">
+              Edge. AI. Compute.
             </h1>
 
-            <h1 className="md:text-[40px] text-[17px] font-sora-bold leading-relaxed tracking-wide mb-4 md:mb-10">
+            <h1 className="md:text-[40px] text-[17px] font-inter-semibold leading-relaxed tracking-wide mb-4 md:mb-10">
               <span className="whitespace-pre-line">
                 {displayedText}
                 {showCursor && (
@@ -327,7 +327,7 @@ export default function Hero3() {
               </div>
               <div className="gradient-btn-wrapper ">
                 <button
-                  className="gradient-btn w-[200px]"
+                  className="gradient-bg-btn w-[200px]"
                   onClick={() => router.push("/contact#footer")}
                 >
                   Schedule a Demo

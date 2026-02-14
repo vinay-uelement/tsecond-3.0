@@ -511,7 +511,9 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
         <div className="text-[17px] 3xl:text-[18px] font-inter-semibold pb-2 border-b border-white/50 mb-4">
           {menuData?.title}
         </div>
-
+        
+        <div className="flex-1 relative py-2">
+        <div className="w-[1px] h-[90%] absolute left-1/2 -translate-x-1/2 border-r border-white/50 top-1/2 -translate-y-1/2" />
         <div className="grid grid-cols-2 gap-x-6">
           {menuData.items?.map((subItem, i) => (
             <Link
@@ -529,6 +531,7 @@ const GenericMegaMenu = ({ item, menuData, router }) => {
               )}
             </Link>
           ))}
+        </div>
         </div>
       </div>
     );
@@ -899,7 +902,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className="h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50 shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
+      className="h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50"
       style={{
         background: "var(--navbar-bg)",
         color: "var(--navbar-text)",
