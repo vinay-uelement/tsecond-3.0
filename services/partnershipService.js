@@ -1,16 +1,17 @@
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+const TENANT_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG || "admin-1765795496951";
 
 export const partnershipService = {
-  async getActivePartnerships(tenantId) {
+  async getActivePartnerships() {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/partnerships?tenant_id=${tenantId}`,
+        `${API_BASE_URL}/partnerships/active`,
         {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            "X-Tenant-Id": tenantId,
+            "X-Tenant-Slug": TENANT_SLUG, // ✅ Use slug instead of ID
           },
           signal: AbortSignal.timeout(10000),
         }
@@ -26,32 +27,6 @@ export const partnershipService = {
       return Array.isArray(data) ? data : [];
     } catch (error) {
       console.error("Error fetching partnerships:", error);
-      return [];
-    }
-  },
-
-  async getAllPartnerships(tenantId) {
-    try {
-      const response = await fetch(
-        `${API_BASE_URL}/partnerships?tenant_id=${tenantId}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Tenant-Id": tenantId,
-          },
-          signal: AbortSignal.timeout(10000),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      return Array.isArray(data) ? data : [];
-    } catch (error) {
-      console.error("Error fetching all partnerships:", error);
       return [];
     }
   },

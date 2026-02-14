@@ -1,5 +1,5 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID || "your-tenant-id";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+const TENANT_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG || "admin-1765795496951"; // ✅ Use slug, not ID
 
 /**
  * Fetch active testimonials from the API
@@ -8,14 +8,14 @@ const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID || "your-tenant-id";
 export async function getActiveTestimonials() {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/testimonials?tenant_id=${TENANT_ID}`,
+      `${API_BASE_URL}/testimonials/active`, // ✅ No query params needed
       {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          "X-Tenant-Id": TENANT_ID,
+          "X-Tenant-Slug": TENANT_SLUG, // ✅ Use slug instead of ID
         },
-        cache: "no-store", // Always fetch fresh data
+        cache: "no-store",
       },
     );
 
@@ -28,7 +28,7 @@ export async function getActiveTestimonials() {
     return data;
   } catch (error) {
     console.error("❌ Error fetching testimonials:", error);
-    return []; // Return empty array on error
+    return [];
   }
 }
 
