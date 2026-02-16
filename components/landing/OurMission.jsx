@@ -2,17 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-const GRADIENT_TEXT_STYLE = {
-  background: "linear-gradient(92.9deg, #aa00f8 -5.94%, #2080f9 102.61%)",
-  WebkitBackgroundClip: "text",
-  WebkitTextFillColor: "transparent",
-  backgroundClip: "text",
-};
 
-const HIGHLIGHTED_TEXT_STYLE = {
-  WebkitTextFillColor: "black",
-  background: "none",
-};
 
 export default function OurMission() {
   const router = useRouter();
@@ -22,23 +12,21 @@ export default function OurMission() {
       <div className="relative mx-auto">
         {/* Stacked card effect */}
         <div className="absolute -top-10 left-0 w-full h-12 pointer-events-none">
-          <div className="absolute left-1/2 -translate-x-1/2 w-[95%] h-10 bg-[#F0F0F061] rounded-t-md translate-y-6" />
-          <div className="absolute left-1/2 -translate-x-1/2 w-[90%] h-10 bg-[#E1E1E133] rounded-t-md translate-y-3" />
-          <div className="absolute left-1/2 -translate-x-1/2 w-[85%] h-10 bg-[#E9E9E92E] rounded-t-md" />
-        </div>
+                        <div className="absolute left-1/2 -translate-x-1/2 w-[95%] h-10 bg-surfaceAlt opacity-75 z-2 rounded-t-md translate-y-6" />
+                        <div className="absolute left-1/2 -translate-x-1/2 w-[90%] h-10 bg-surfaceAlt opacity-50 rounded-t-md translate-y-3" />
+                        <div className="absolute left-1/2 -translate-x-1/2 w-[85%] h-10 bg-surfaceAlt opacity-25 rounded-t-md" />
+                    </div>
 
         {/* Main content card */}
-        <div className="relative z-10 bg-white rounded-[6px] px-6 md:px-16 py-16 text-center">
+        <div className="relative z-10 bg-surfaceAlt rounded-t-[6px] px-6 md:px-16 py-16 text-center">
           {/* Main heading */}
           <h1
-            className="fl2 leading-[1.7] text-center break-words mb-6 md:w-[80%] w-[90%] mx-auto"
-            style={GRADIENT_TEXT_STYLE}
+            className="fl2 leading-[1.7] text-center break-words mb-6 md:w-[80%] w-[90%] mx-auto bg-[linear-gradient(92.9deg,#aa00f8_-5.94%,#2080f9_102.61%)] bg-clip-text text-transparent"
           >
             Delivering real-time, secure intelligence at the tactical{" "}
             <br className="hidden md:block" /> edge through{" "}
             <span
-              className="font-inter-semibold"
-              style={HIGHLIGHTED_TEXT_STYLE}
+              className="font-inter-semibold text-secondary!"
             >
               hyperconverged
             </span>{" "}
@@ -53,7 +41,7 @@ export default function OurMission() {
             </div>
 
             {/* Subheading */}
-            <h2 className="fl3 mb-4 text-center text-[#232323] w-full">
+            <h2 className="fl3 mb-4 text-center text-secondary w-full">
               Engineered for mission-critical operations in disconnected, power
               and communication denied environments
             </h2>

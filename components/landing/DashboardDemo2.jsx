@@ -81,7 +81,6 @@ const GLASSMORPHISM_CARD_STYLES = {
   background: "rgba(255, 255, 255, 0.1)",
   backdropFilter: "blur(12px)",
   WebkitBackdropFilter: "blur(12px)",
-  boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
 };
 
 // Product Image Component (Desktop)
@@ -112,7 +111,7 @@ const ProductImageDesktop = ({ src, alt }) => (
 const ProductImageMobile = ({ src, alt }) => (
   <div className="flex-1 flex lg:hidden items-center justify-center w-full md:h-[55vh]">
     <div className="w-full">
-      <div className="relative overflow-hidden rounded-[8px] border-[0.5px] border-white/60 bg-[rgba(212,212,212,0.08)] backdrop-blur-[40px] shadow-[0_14px_35px_rgba(0,0,0,0.8)] p-2 w-full">
+      <div className="relative overflow-hidden rounded-[8px] border-[0.5px] border-white/60 bg-[rgba(212,212,212,0.08)] backdrop-blur-[40px] p-2 w-full">
         <Image
           src={src}
           alt={alt}

@@ -151,18 +151,18 @@ const MobileView = ({ activeImage, activeIndex, onSelect, useCases }) => (
 
 // Desktop Accordion Item Component
 const AccordionItem = ({ useCase, index, isActive, onSelect }) => (
-  <div className="border-b border-[#FBFDFF45] pb-4">
+  <div className="border-b border-primary pb-4">
     {/* Accordion Header */}
     <button
       onClick={() => onSelect(index)}
       className="w-full flex justify-between items-center text-left"
     >
-      <span className="fl2 !text-white mr-2">{useCase.title}</span>
+      <span className="fl2 mr-2">{useCase.title}</span>
 
       {isActive ? (
-        <Minus className="text-white w-5 h-5 transition-all duration-300" />
+        <Minus className=" w-5 h-5 transition-all duration-300" />
       ) : (
-        <Plus className="text-white w-5 h-5 transition-all duration-300" />
+        <Plus className=" w-5 h-5 transition-all duration-300" />
       )}
     </button>
 
@@ -172,11 +172,11 @@ const AccordionItem = ({ useCase, index, isActive, onSelect }) => (
         isActive ? "max-h-[500px] mt-4" : "max-h-0"
       }`}
     >
-      <p className="!text-white mb-4 fl3">{useCase.text}</p>
+      <p className=" mb-4 fl3">{useCase.text}</p>
 
       <ul className="list-disc pl-5 space-y-2">
         {useCase.bulletPoints.map((point, i) => (
-          <li key={i} className="!text-white fl4">
+          <li key={i} className="fl4">
             {point}
           </li>
         ))}
@@ -289,14 +289,14 @@ export default function VideoDemoSection2() {
 
   if (isLoading) {
     return (
-      <section className="w-full bg-[var(--default)] container-padding section-block-padding">
+      <section className="w-full container-padding section-block-padding">
         <div className="text-center text-white py-12">Loading use cases...</div>
       </section>
     );
   }
 
   return (
-    <section className="w-full bg-[var(--default)] container-padding section-block-padding">
+    <section className="w-full container-padding section-block-padding">
       <MobileView
         activeImage={activeImage}
         activeIndex={activeIndex}
