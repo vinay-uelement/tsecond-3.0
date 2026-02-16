@@ -169,7 +169,7 @@ export default function AboutUs() {
       <CertificatesAndAwards />
 
       {/* Testimonials */}
-      <section>
+      <section className="section-block-bottom">
         <TrustedBy />
       </section>
     </div>

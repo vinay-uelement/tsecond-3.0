@@ -12,6 +12,7 @@ import Navbar from "@/components/global/Navbar2";
 import LandingLoader from "@/components/global/LandingLoader";
 import { ThemeProvider } from "@/components/global/ThemeProvider";
 import { CountryProvider } from "@/utils/CountryContext";
+import Footer from "@/components/global/Footer";
 
 // Site configuration
 const DEFAULT_SITE_URL = "https://tsecond.ai";
@@ -269,6 +270,10 @@ export default function RootLayout({ children }) {
 
                 {/* Footer */}
                 <Suspense fallback={null}>{/* <Footer /> */}</Suspense>
+
+                <Suspense fallback={null}>
+                  <Footer />
+                </Suspense>
 
                 {/* Cookie Consent Banner */}
                 <CookieBanner />
