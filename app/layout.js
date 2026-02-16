@@ -11,6 +11,8 @@ import CookieBanner from "@/components/global/CookieBanner";
 import Navbar from "@/components/global/Navbar2";
 import LandingLoader from "@/components/global/LandingLoader";
 import { ThemeProvider } from "@/components/global/ThemeProvider";
+import { CountryProvider } from "@/utils/CountryContext";
+import Footer from "@/components/global/Footer";
 
 // Site configuration
 const DEFAULT_SITE_URL = "https://tsecond.ai";
@@ -249,42 +251,48 @@ export default function RootLayout({ children }) {
 
       <body>
         <RecaptchaProvider>
-          <ClientLayoutWrapper>
-            <ThemeProvider>
-              {/* Navigation */}
-              <LandingLoader />
-              <Suspense fallback={<div style={{ height: "64px" }} />}>
-                <Navbar />
-              </Suspense>
+          <CountryProvider>
+            <ClientLayoutWrapper>
+              <ThemeProvider>
+                {/* Navigation */}
+                <LandingLoader />
+                <Suspense fallback={<div style={{ height: "64px" }} />}>
+                  <Navbar />
+                </Suspense>
 
-              {/* Scroll to Top Button */}
-              <Suspense fallback={null}>
-                <ScrollToTop />
-              </Suspense>
+                {/* Scroll to Top Button */}
+                <Suspense fallback={null}>
+                  <ScrollToTop />
+                </Suspense>
 
-              {/* Main Content */}
-              <LayoutPaddingController>{children}</LayoutPaddingController>
+                {/* Main Content */}
+                <LayoutPaddingController>{children}</LayoutPaddingController>
 
-              {/* Footer */}
-              <Suspense fallback={null}>{/* <Footer /> */}</Suspense>
+                {/* Footer */}
+                <Suspense fallback={null}>{/* <Footer /> */}</Suspense>
 
-              {/* Cookie Consent Banner */}
-              <CookieBanner />
+                <Suspense fallback={null}>
+                  <Footer />
+                </Suspense>
 
-              {/* Toast Notifications */}
-              <Toaster
-                position="top-right"
-                toastOptions={{
-                  duration: 3000,
-                  style: {
-                    background: "#333",
-                    color: "#fff",
-                    borderRadius: "8px",
-                  },
-                }}
-              />
-            </ThemeProvider>
-          </ClientLayoutWrapper>
+                {/* Cookie Consent Banner */}
+                <CookieBanner />
+
+                {/* Toast Notifications */}
+                <Toaster
+                  position="top-right"
+                  toastOptions={{
+                    duration: 3000,
+                    style: {
+                      background: "#333",
+                      color: "#fff",
+                      borderRadius: "8px",
+                    },
+                  }}
+                />
+              </ThemeProvider>
+            </ClientLayoutWrapper>
+          </CountryProvider>
         </RecaptchaProvider>
 
         {/* Runtime Environment Variables */}
