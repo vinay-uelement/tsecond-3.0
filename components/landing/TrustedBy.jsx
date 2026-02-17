@@ -92,10 +92,10 @@ export default function TrustedBy() {
 
   return (
     <section
-      className="w-full container-padding transition-colors duration-300"
+      className="w-full container-padding transition-colors bg-surfaceAlt duration-300"
       id="partners"
     >
-      <div className="w-full py-10 px-4 rounded-md bg-[#0f1727]">
+      <div className="w-full py-10 px-4 rounded-md">
         {/* Section Heading */}
         <h1 className="text-left text-white fl1 mb-6 md:mb-8 3xl:mb-10">
           Partnerships & Associations

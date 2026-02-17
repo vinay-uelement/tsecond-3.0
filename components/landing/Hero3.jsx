@@ -248,7 +248,7 @@ export default function Hero3() {
 
   return (
     <div className="">
-      <section className="relative w-full h-[calc(100vh-var(--navbar-height))] bg-cover bg-center transition-all duration-700 grid lg:block place-content-center">
+      <section className="relative w-full h-[calc(100vh-12px-var(--navbar-height))] bg-cover bg-center transition-all duration-700 grid lg:block place-content-center">
         {/* Desktop Media */}
         <HeroMedia
           type={currentSlideItem.type}

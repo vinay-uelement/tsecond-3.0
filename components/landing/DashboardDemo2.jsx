@@ -302,7 +302,7 @@ export default function DashboardDemo2() {
 
   return (
     <section
-      className="w-full relative pt-12 pb-2 px-4 bg-[var(--default)]"
+      className="w-full relative pt-12 pb-2 px-4 bg-surfaceAlt"
       id="dashboard"
     >
       <div className="relative container-padding section-block-padding">

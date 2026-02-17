@@ -902,7 +902,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className="h-[var(--navbar-height)] container-padding flex items-center fixed w-full top-0 z-50"
+      className="h-[var(--navbar-height)]  container-padding flex items-center fixed w-full top-0 z-50"
       style={{
         background: "var(--navbar-bg)",
         color: "var(--navbar-text)",

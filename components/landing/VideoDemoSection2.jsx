@@ -151,7 +151,7 @@ const MobileView = ({ activeImage, activeIndex, onSelect, useCases }) => (
 
 // Desktop Accordion Item Component
 const AccordionItem = ({ useCase, index, isActive, onSelect }) => (
-  <div className="border-b border-primary pb-4">
+  <div className="border-b pb-4">
     {/* Accordion Header */}
     <button
       onClick={() => onSelect(index)}
@@ -187,7 +187,7 @@ const AccordionItem = ({ useCase, index, isActive, onSelect }) => (
 
 // Desktop View Component
 const DesktopView = ({ activeImage, activeIndex, onSelect, useCases }) => (
-  <div className="hidden lg:flex mx-auto gap-12 items-center">
+  <div className="hidden lg:flex mx-auto gap-12 items-center text-secondary">
     {/* Left: Accordion Navigation */}
     <div className="w-[40%] h-[620px] flex items-center justify-center">
       <div className="w-full h-full overflow-y-auto pr-4 custom-scrollbar flex items-center">
@@ -276,7 +276,7 @@ export default function VideoDemoSection2() {
   // Show fallback during SSR
   if (!isMounted) {
     return (
-      <section className="w-full bg-[var(--default)] container-padding section-block-padding">
+      <section className="w-full container-padding section-block-padding">
         <DesktopView
           activeImage={FALLBACK_USE_CASES[0]}
           activeIndex={0}
@@ -296,7 +296,7 @@ export default function VideoDemoSection2() {
   }
 
   return (
-    <section className="w-full container-padding section-block-padding">
+    <section className="w-full container-padding section-block-padding bg-surfaceAlt">
       <MobileView
         activeImage={activeImage}
         activeIndex={activeIndex}

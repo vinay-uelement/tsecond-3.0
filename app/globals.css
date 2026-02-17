@@ -473,6 +473,20 @@ body {
   color: transparent;
 }
 
+.glass {
+  @apply text-transparent bg-white/10 bg-clip-text;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  -webkit-text-stroke: 0.8px rgba(255,255,255,0.45);
+
+  /* realistic glass depth */
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.6),
+    0 4px 12px rgba(255,255,255,0.25);
+}
+
 .grecaptcha-badge {
   visibility: hidden;
 }
