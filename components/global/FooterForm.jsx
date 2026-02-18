@@ -257,7 +257,7 @@ export default function FooterForm() {
         </h1>
 
         <div className="bg-gray-700/20 backdrop-blur-[6px] border border-white/20 shadow-xl rounded-[10px] p-6 sm:p-8 z-10">
-          <h3 className="fl2 text-white text-center mb-6">
+          <h3 className="fl2 text-white! text-center mb-6">
             Stay Ahead at the Edge
           </h3>
 

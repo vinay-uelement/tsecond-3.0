@@ -61,12 +61,12 @@ const FooterLinkSection = ({ section }) => (
   <div>
     {section.href ? (
       <Link href={section.href}>
-        <h3 className="mb-3 fl3 text-white">{section.title}</h3>
+        <h3 className="mb-3 fl3 text-white!">{section.title}</h3>
       </Link>
     ) : (
-      <h3 className="mb-3 fl3 text-white">{section.title}</h3>
+      <h3 className="mb-3 fl3 text-white!">{section.title}</h3>
     )}
-    <ul className="text-gray-400 space-y-2 fl4">
+    <ul className="text-gray-400! space-y-2 fl4">
       {section.links.map((link, index) =>
         link.external ? (
           <li key={index} className="hover:text-white cursor-pointer">
