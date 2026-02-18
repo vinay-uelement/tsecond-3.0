@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 // Configuration
 const LOADER_CONFIG = {
-  text: "Edge. AI. Compute",
+  text: "Edge. AI. Compute.",
   startDelay: 100, // Delay before typing starts
   hideDelay: 3000, // Total display time
   typingSpeed: 100, // Speed per character (ms)
