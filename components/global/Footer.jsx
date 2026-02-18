@@ -47,7 +47,7 @@ export default function Footer() {
 
           {/* Company Description */}
           <div className="ml-2">
-            <p className="text-gray-300 md:mb-10 mb-6 leading-relaxed fl4">
+            <p className="md:mb-10 mb-6 leading-relaxed fl4 text-gray-300! ">
               Tsecond is a {defenceText()}-tech company specializing in
               mission-critical, low-SWaP Edge AI and storage infrastructure for
               tactical operations. Its hyperconverged BRYCK platform integrates
