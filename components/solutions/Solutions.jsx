@@ -8,17 +8,14 @@ import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Breadcrumb from "../global/Breadcrumb";
-import { solutionsData } from "@/data/solutions";
-import { processProductData } from "@/utils/textProcessor";
 
-// Utility function to create URL-friendly slugs
+// ── Utility ───────────────────────────────────────────────────
 const slugify = (str) =>
   str
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-// Glassmorphism card styles
 const GLASSMORPHISM_STYLES = {
   background: "rgba(255, 255, 255, 0.1)",
   backdropFilter: "blur(12px)",
@@ -26,20 +23,12 @@ const GLASSMORPHISM_STYLES = {
   boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
 };
 
-// Swiper configuration
 const SWIPER_CONFIG = {
   spaceBetween: 10,
   slideWidth: "min(435px, 90vw)",
 };
 
-// Scroll configuration for hash navigation
-const SCROLL_CONFIG = {
-  navbarHeight: 80,
-  extraOffset: 20,
-  scrollDelay: 300,
-};
-
-// Hero Section Component
+// ── Hero Section ──────────────────────────────────────────────
 const HeroSection = ({ hero, breadObj }) => (
   <div
     className="w-full relative transition-colors section-block-breadcrumb container-padding !text-white"
@@ -67,7 +56,7 @@ const HeroSection = ({ hero, breadObj }) => (
   </div>
 );
 
-// Introduction Section Component
+// ── Intro Section ─────────────────────────────────────────────
 const IntroSection = ({ intro }) => {
   const router = useRouter();
 
@@ -87,7 +76,7 @@ const IntroSection = ({ intro }) => {
 
             {/* Feature Highlights */}
             <div className="flex flex-row items-center justify-center gap-2 md:gap-0 mb-8 overflow-hidden p-4 md:p-6 md:!pl-0">
-              {intro.features.map((feature, index) => (
+              {intro.features.split(",").map((feature, index) => (
                 <div key={index} className="flex items-center flex-1">
                   {index > 0 && (
                     <div className="w-px h-12 md:h-16 bg-gray-400 mx-2 md:mx-4" />
@@ -128,7 +117,7 @@ const IntroSection = ({ intro }) => {
   );
 };
 
-// Individual Use Case Section Component
+// ── Individual Use Case Section ───────────────────────────────
 const UseCaseSection = ({ useCase, index, router }) => {
   const isEven = index % 2 === 0;
   const hasBackground = index % 2 === 0;
@@ -184,7 +173,7 @@ const UseCaseSection = ({ useCase, index, router }) => {
   );
 };
 
-// Featured Use Case Card Component
+// ── Featured Use Case Card ─────────────────────────────────────
 const FeaturedUseCaseCard = ({ useCase, router }) => (
   <div
     id={slugify(useCase.imgTitle)}
@@ -202,11 +191,9 @@ const FeaturedUseCaseCard = ({ useCase, router }) => (
     </div>
 
     <div className="py-6 flex-1 flex flex-col">
-      <h3 className="fl2 text-center  mb-3">{useCase.imgTitle}</h3>
-      <h4 className="fl3  mb-6 text-center">{useCase.title}</h4>
-      <p className=" fl4 text-center mb-6 flex-1">
-        {useCase.text}
-      </p>
+      <h3 className="fl2 text-center mb-3">{useCase.imgTitle}</h3>
+      <h4 className="fl3 mb-6 text-center">{useCase.title}</h4>
+      <p className="fl4 text-center mb-6 flex-1">{useCase.text}</p>
 
       <div className="flex justify-center">
         <div className="card-btn text-black! border-black! hover:text-white! flex justify-center">
@@ -217,7 +204,7 @@ const FeaturedUseCaseCard = ({ useCase, router }) => (
   </div>
 );
 
-// Featured Use Cases Section (Swiper Carousel)
+// ── Featured Use Cases Carousel ───────────────────────────────
 const FeaturedUseCasesSection = ({ useCases, router }) => (
   <div className="bg-[#eeeeee]">
     <div className="container-padding pt-10">
@@ -256,20 +243,41 @@ const FeaturedUseCasesSection = ({ useCases, router }) => (
   </div>
 );
 
-// Main Solutions Component
+// ── Main Component ────────────────────────────────────────────
 export default function Solutions() {
   const router = useRouter();
-  const [processedData, setProcessedData] = useState(null);
+  const [solutionData, setSolutionData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Process the solutions data on client-side for defenceText
   useEffect(() => {
-    const processed = processProductData(solutionsData);
-    setProcessedData(processed);
+    const fetchSolution = async () => {
+      try {
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/solutions/active`,
+          {
+            headers: {
+              "X-Tenant-Slug": process.env.NEXT_PUBLIC_TENANT_SLUG,
+            },
+          },
+        );
+
+        if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
+
+        const data = await res.json();
+        setSolutionData(data);
+      } catch (err) {
+        console.error("Solutions fetch error:", err);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSolution();
   }, []);
 
-
-  // Loading state
-  if (!processedData) {
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p className="text-xl">Loading...</p>
@@ -277,49 +285,52 @@ export default function Solutions() {
     );
   }
 
-  // Breadcrumb configuration
+  if (error || !solutionData) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-xl text-red-500">
+          {error || "No active solution found."}
+        </p>
+      </div>
+    );
+  }
+
+  // ✅ API returns use_cases (snake_case)
+  const { hero, intro, use_cases: useCases = [] } = solutionData;
+
   const breadObj = {
     home: "/",
     Solutions: "/solutions",
     uses: "/solutions",
   };
 
-  // Organize use cases into sections
-  const firstTwoUseCases = processedData.useCases.slice(0, 2);
-  const featuredUseCases = processedData.useCases.filter(
-    (uc) => uc.featured === true
-  );
-  const remainingUseCases = processedData.useCases.filter(
-    (uc, index) => index > 1 && uc.featured !== true
+  const firstTwoUseCases = useCases.slice(0, 2);
+  const featuredUseCases = useCases.filter((uc) => uc.featured === true);
+  const remainingUseCases = useCases.filter(
+    (uc, index) => index > 1 && uc.featured !== true,
   );
 
   return (
     <div className="bg-white min-h-screen scroll-pt-[140px]">
-      <HeroSection hero={processedData.hero} breadObj={breadObj} />
-      <IntroSection intro={processedData.intro} />
+      <HeroSection hero={hero} breadObj={breadObj} />
+      <IntroSection intro={intro} />
 
-    <div className="bg-[#eeeeee]">
-      
-      {/* Use Cases Title */}
-      <div className="container-padding pt-10">
-        <h1 className="fl1 text-center md:text-left text-black">
-          Use Cases
-        </h1>
+      <div className="bg-[#eeeeee]">
+        <div className="container-padding pt-10">
+          <h1 className="fl1 text-center md:text-left text-black">Use Cases</h1>
+        </div>
+        {firstTwoUseCases.map((useCase, index) => (
+          <UseCaseSection
+            key={index}
+            useCase={useCase}
+            index={index}
+            router={router}
+          />
+        ))}
       </div>
-      {/* First Two Use Cases */}
-      {firstTwoUseCases.map((useCase, index) => (
-        <UseCaseSection
-          key={index}
-          useCase={useCase}
-          index={index}
-          router={router}
-        />
-      ))}
-      </div>
-      {/* Featured Use Cases Carousel */}
+
       <FeaturedUseCasesSection useCases={featuredUseCases} router={router} />
 
-      {/* Remaining Use Cases */}
       {remainingUseCases.map((useCase, index) => (
         <UseCaseSection
           key={index + 2}
