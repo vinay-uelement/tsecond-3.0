@@ -40,7 +40,7 @@ export function transformProductData(apiData) {
       description: description,
       img: item.image || "/products/placeholder.webp",
       logoImg: item.logoimage || null,
-      link: item.to,
+      link: `/products/${item.category}?id=${item.id}`,
       id: item.id,
       isAi: item.isAi,
       isCube: item.isCube,

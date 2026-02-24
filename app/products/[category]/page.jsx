@@ -49,8 +49,8 @@ const defaultMeta = {
 };
 
 export async function generateMetadata({ searchParams }) {
-  const { tab } = await searchParams; // ✅ matches URL
-  const product = productsData[tab] || defaultMeta;
+  const { id } = await searchParams; // ✅ matches URL
+  const product = productsData[id] || defaultMeta;
 
   return {
     title: product.title,
@@ -85,14 +85,14 @@ export async function generateMetadata({ searchParams }) {
 
 export default async function Page({ params, searchParams }) {
   const { category } = await params;
-  const { tab } = await searchParams;
+  const { id } = await searchParams;
 
   //   console.log("SERVER category:", category);
-  //   console.log("SERVER tab:", tab);
+  //   console.log("SERVER id:", id);
 
   return (
     <Suspense fallback={<PageLoader2 />}>
-      <ProductDetail category={category} tab={tab} />
+      <ProductDetail category={category} id={id} />
     </Suspense>
   );
 }

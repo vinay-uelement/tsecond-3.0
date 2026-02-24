@@ -31,6 +31,21 @@ export async function getActiveProducts() {
   }
 }
 
+export async function getProductById(id) {
+  console.log("iddddddd", id);
+  const response = await fetch(`${API_BASE_URL}/products/${id}`, {
+    headers: {
+      "Content-Type": "application/json",
+      "X-Tenant-Slug": TENANT_SLUG,
+    },
+    cache: "no-store",
+  });
+  if (!response.ok)
+    throw new Error(`Product not found: ${response.statusText}`);
+  return response.json();
+}
+
 export const productService = {
   getActiveProducts,
+  getProductById,
 };

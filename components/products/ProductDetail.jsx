@@ -13,6 +13,7 @@ import { productCategories } from "@/data/products";
 import { processProductData } from "@/utils/textProcessor";
 import "swiper/css";
 import "swiper/css/pagination";
+import { productService } from "@/services/productService";
 
 // Glassmorphism card styles
 const GLASSMORPHISM_STYLES = {
@@ -30,20 +31,9 @@ const SWIPER_CONFIG = {
 };
 
 // Product Dropdown Selector Component
-const ProductDropdown = ({ products, activeKey, onSelect, logoImage }) => {
+const ProductDropdown = ({ products = [], onSelect, logoImage, activeId }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
-
-  const tabs = useMemo(
-    () =>
-      Object.entries(products).map(([key, value]) => ({
-        label: key,
-        title: value.category,
-        to: value.to,
-        value: key.toLowerCase().replace(/\s+/g, "-"),
-      })),
-    [products]
-  );
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -51,15 +41,9 @@ const ProductDropdown = ({ products, activeKey, onSelect, logoImage }) => {
         setIsOpen(false);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  const handleSelect = (tab) => {
-    setIsOpen(false);
-    onSelect(tab);
-  };
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -69,25 +53,28 @@ const ProductDropdown = ({ products, activeKey, onSelect, logoImage }) => {
       >
         <img
           src={logoImage}
-          alt={activeKey}
+          alt="product logo"
           className="lg:max-w-[200px] lg:h-[50px] max-w-[100px] w-auto h-[30px] object-contain"
         />
         <FaChevronDown
-          className={`transition-transform text-white ${
-            isOpen ? "rotate-180" : "rotate-0"
-          }`}
+          className={`transition-transform text-white ${isOpen ? "rotate-180" : "rotate-0"}`}
         />
       </div>
 
       {isOpen && (
         <div className="absolute right-0 mt-3 w-56 bg-white rounded-[8px] border border-gray-200 z-50">
-          {tabs.map((tab) => (
+          {products.map((p) => (
             <div
-              key={tab.value}
-              onClick={() => handleSelect(tab)}
-              className="px-4 py-3 text-lg hover:bg-gray-100 rounded-[8px] cursor-pointer"
+              key={p.id}
+              onClick={() => {
+                setIsOpen(false);
+                onSelect(p);
+              }}
+              className={`px-4 py-3 text-lg hover:bg-gray-100 rounded-[8px] cursor-pointer ${
+                p.id === activeId ? "font-semibold bg-gray-50" : ""
+              }`}
             >
-              {tab.label}
+              {p.name}
             </div>
           ))}
         </div>
@@ -153,10 +140,10 @@ const ProductHero = ({ product, category, onTabSelect }) => {
               product?.iscube
                 ? "lg:h-16 h-8 w-auto"
                 : product?.id === "t2fx"
-                ? "lg:h-[200px] h-[100px] lg:w-[600px] w-[200px]"
-                : product?.id === "airack"
-                ? "lg:!h-[300px] 3xl:!h-[400px] !h-[250px]"
-                : "lg:h-[300px] 3xl:h-[350px] h-[150px] sm:h-[225px]"
+                  ? "lg:h-[200px] h-[100px] lg:w-[600px] w-[200px]"
+                  : product?.id === "airack"
+                    ? "lg:!h-[300px] 3xl:!h-[400px] !h-[250px]"
+                    : "lg:h-[300px] 3xl:h-[350px] h-[150px] sm:h-[225px]"
             }
           `}
         />
@@ -178,35 +165,31 @@ const ProductHero = ({ product, category, onTabSelect }) => {
   );
 };
 
-// Expandable Section Component
+// ExpandableSection — fix .desc → .description
 const ExpandableSection = ({ items, openIndex, onToggle }) => {
   if (!items || items.length === 0) return null;
 
   return (
     <section className="w-full flex flex-col gap-4 md:gap-6">
       {items.map((item, index) => (
-        <div
-          key={index}
-          className="border-[#23222350] border-b"
-        >
+        <div key={index} className="border-[#23222350] border-b">
           <button
             onClick={() => onToggle(openIndex === index ? null : index)}
             className="fl2-1 text-[var(--black-white)] flex justify-between items-center w-full bg-white py-6 rounded-[10px]"
           >
             {item.title}
             {openIndex === index ? (
-              <Minus className="md:w-7 md:h-7 h-5 w-5 text-gray-500  ml-2 text-gradient-primary" />
+              <Minus className="md:w-7 md:h-7 h-5 w-5 text-gray-500 ml-2" />
             ) : (
-              <Plus className="md:w-7 md:h-7 h-5 w-5 text-gray-500  ml-2" />
+              <Plus className="md:w-7 md:h-7 h-5 w-5 text-gray-500 ml-2" />
             )}
           </button>
-
           <div
-            className={`overflow-hidden rounded-[10px] transition-all duration-500 ease-in-out bg-white  ${
-              openIndex === index ? "max-h-50" : "max-h-0"
-            }`}
+            className={`overflow-hidden rounded-[10px] transition-all duration-500 ease-in-out bg-white ${openIndex === index ? "max-h-[500px]" : "max-h-0"}`}
           >
-            <div className="mt-1 fl4 w-[90%] mb-3 md:mb-6">{item.desc}</div>
+            <div className="mt-1 fl4 w-[90%] mb-3 md:mb-6">
+              {item.description} {/* ✅ was item.desc */}
+            </div>
           </div>
         </div>
       ))}
@@ -214,7 +197,7 @@ const ExpandableSection = ({ items, openIndex, onToggle }) => {
   );
 };
 
-// Key Capabilities Component
+// KeyCapabilities — fix .desc → .description
 const KeyCapabilities = ({ capabilities }) => {
   if (!capabilities || capabilities.length === 0) return null;
 
@@ -226,21 +209,22 @@ const KeyCapabilities = ({ capabilities }) => {
       {capabilities.map((data, index) => (
         <div key={index}>
           <h1 className="fl2-1 text-[var(--black-white)]">{data.title}</h1>
-          <p className="text-[var(--black-white)] fl4">{data.desc}</p>
+          <p className="text-[var(--black-white)] fl4">
+            {data.description} {/* ✅ was data.desc */}
+          </p>
         </div>
       ))}
     </section>
   );
 };
 
-// Deployment Platforms Component
+// DeploymentPlatforms — fix .desc → .description
 const DeploymentPlatforms = ({ platforms }) => {
   if (!platforms || platforms.length === 0) return null;
 
   return (
     <section className="w-full flex flex-col p-4 gap-6 bg-[#fafafa] container-padding section-block-padding">
       <h6 className="fl1">Deployment-Ready Platforms</h6>
-
       <Swiper
         modules={[Pagination, Autoplay]}
         spaceBetween={SWIPER_CONFIG.spaceBetween}
@@ -252,11 +236,9 @@ const DeploymentPlatforms = ({ platforms }) => {
         pagination={{
           clickable: true,
           bulletClass: "swiper-pagination-bullet hero-bullet",
-          bulletActiveClass: "swiper-pagination-bullet-active hero-bullet-active",
+          bulletActiveClass:
+            "swiper-pagination-bullet-active hero-bullet-active",
         }}
-        touchEventsTarget="container"
-        simulateTouch={true}
-        allowTouchMove={true}
         className="overflow-hidden hero-swiper"
       >
         {platforms.map((data, idx) => (
@@ -265,12 +247,10 @@ const DeploymentPlatforms = ({ platforms }) => {
             className="!h-auto p-4 pr-0 pb-6"
             style={{ width: SWIPER_CONFIG.slideWidth }}
           >
-            <div className=" shadow-global p-6 rounded-[12px] flex flex-col items-center h-full">
-              <h1 className="fl3 text-center flex items-center justify-center">
-                {data.title}
-              </h1>
+            <div className="shadow-global p-6 rounded-[12px] flex flex-col items-center h-full">
+              <h1 className="fl3 text-center">{data.title}</h1>
               <p className="mt-1 fl4 text-center leading-relaxed">
-                {data.desc}
+                {data.description} {/* ✅ was data.desc */}
               </p>
             </div>
           </SwiperSlide>
@@ -280,27 +260,26 @@ const DeploymentPlatforms = ({ platforms }) => {
   );
 };
 
-// Technical Specifications Component
+// TechnicalSpecifications — fix .content → .description
 const TechnicalSpecifications = ({ specifications }) => {
-  if (!specifications) return null;
+  if (!specifications || specifications.length === 0) return null;
 
   return (
     <section className="w-full container-padding min-h-[450px] bg-[var(--default)] py-10 md:pb-16 3xl:pb-20">
       <h4 className="fl1 !text-white mb-4 md:mb-6 3xl:mb-8">
         Technical Specifications
       </h4>
-
       <div className="mt-8 w-full">
         {specifications.map((item, index) => (
           <div
             key={index}
             className="grid grid-cols-[45%_55%] py-4 !text-white border-b border-[#ffffff30]"
           >
-            <div className="fl3 pr-4 border-r border-[#ffffff30]  !text-white flex items-center">
+            <div className="fl3 pr-4 border-r border-[#ffffff30] !text-white flex items-center">
               {item.title}
             </div>
             <div className="!text-white fl4 md:pl-20 pl-6 flex items-center font-inter-light">
-              {item.content}
+              {item.description} {/* ✅ was item.content */}
             </div>
           </div>
         ))}
@@ -330,43 +309,48 @@ const DatasheetDownload = ({ datasheetUrl }) => {
 };
 
 // Main Component
-export default function ProductDetail({ category, tab }) {
+export default function ProductDetail({ category, id }) {
+  console.log("in prod details pgae");
   const router = useRouter();
-  const [processedProduct, setProcessedProduct] = useState(null);
+  const [product, setProduct] = useState(null);
+  const [categoryProducts, setCategoryProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [openSectionTwo, setOpenSectionTwo] = useState(0);
 
-  // Get category data
-  const categoryData = productCategories[category];
-
-  if (!categoryData) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-xl">Category not found</p>
-      </div>
-    );
-  }
-
-  const products = categoryData;
-
-  // Resolve active product
-  const activeKey = tab && products[tab] ? tab : Object.keys(products)[0];
-  const activeProduct = products[activeKey];
-
-  // Process the product data on client-side
   useEffect(() => {
-    if (activeProduct) {
-      const processed = processProductData(activeProduct);
-      setProcessedProduct(processed);
-    }
-  }, [activeProduct]);
+    if (!id) return;
 
-  // Build breadcrumb object
+    const load = async () => {
+      try {
+        setLoading(true);
+        // Fetch product by UUID + all active products for dropdown
+        const [apiProduct, allProducts] = await Promise.all([
+          productService.getProductById(id),
+          productService.getActiveProducts(),
+        ]);
+
+        setProduct(apiProduct);
+
+        // Filter same category for dropdown (API uses kebab: "edge-ai")
+        const sameCat = allProducts.filter(
+          (p) => p.category === apiProduct.category,
+        );
+        setCategoryProducts(sameCat);
+      } catch (err) {
+        console.error("Failed to load product:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    load();
+  }, [id]);
+
   const breadObj = useMemo(() => {
     const categoryName = category
       .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" ");
-
     return {
       home: "/",
       products: "/products",
@@ -374,67 +358,114 @@ export default function ProductDetail({ category, tab }) {
     };
   }, [category]);
 
-  // Tab change handler
-  const handleTabSelect = (tab) => {
-    router.push(tab.to);
+  const handleProductSelect = (p) => {
+    router.push(`/products/${p.category}?id=${p.id}`);
   };
 
-  // Loading state
-  if (!processedProduct) {
+  if (loading)
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p className="text-xl">Loading...</p>
       </div>
     );
-  }
+
+  if (!product)
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-xl">Product not found</p>
+      </div>
+    );
 
   return (
     <div className="flex flex-col">
-      {/* Breadcrumb & Hero Section */}
+      {/* Breadcrumb & Hero */}
       <div className="flex flex-col w-full relative p-2 md:p-4 3xl:p-6 bg-secondary-gredient">
         <div className="absolute md:top-8 3xl:top-10 left-1/2 -translate-x-1/2 z-20">
           <Breadcrumb breadObj={breadObj} />
         </div>
 
-        <ProductHero
-          product={processedProduct}
-          category={category}
-          onTabSelect={handleTabSelect}
-        />
+        {/* Hero Section */}
+        <section
+          className={`w-full text-center flex lg:flex-row ${
+            product?.isCube ? "items-center" : "items-start"
+          } container-padding flex-col gap-10 lg:gap-2 lg:p-10 p-4 rounded-[8px] border-[0.5px] border-white/60`}
+          style={GLASSMORPHISM_STYLES}
+        >
+          <div className="text-left lg:w-[55%] w-full">
+            <div className="flex w-fit items-center justify-between mx-auto lg:mx-0 border border-[#ffffff80] title-content-gap rounded-[4px] p-1 pl-6 pr-3 min-h-[64px]">
+              <h1 className="fl3 !text-white">
+                {category
+                  .split("-")
+                  .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                  .join(" ")}
+              </h1>
+              <div className="w-[2px] ml-6 mr-3 h-6 lg:h-12 bg-white opacity-40" />
+              <ProductDropdown
+                products={categoryProducts} // ✅ API array
+                activeId={product.id}
+                onSelect={handleProductSelect}
+                logoImage={product?.logoimage}
+              />
+            </div>
 
-        {/* Description Section */}
+            <div className="lg:mt-20">
+              <h1 className="fl2 text-center lg:text-left !text-white">
+                {product?.hero?.title}
+              </h1>
+              <p className="mt-5 !text-white text-center lg:text-left lg:w-[85%] fl3 w-full">
+                {product?.hero?.desc}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center py-3 lg:justify-center relative lg:w-[45%] w-full">
+            <img
+              loading="lazy"
+              src={product?.image}
+              alt={product?.name}
+              className="drop-shadow-md lg:h-[300px] 3xl:h-[350px] h-[150px] sm:h-[225px]"
+            />
+            {product?.isAi && (
+              <div className="absolute -top-2 right-6 md:right-10 -translate-x-1/2">
+                <Image
+                  loading="lazy"
+                  src="/landing/Ailogo.webp"
+                  alt="AI Logo"
+                  width={40}
+                  height={40}
+                  className="w-6 md:w-10 z-10"
+                />
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Description */}
         <div className="w-full flex flex-col items-center container-padding section-block-top">
           <p className="fl2 title-content-gap text-center md:w-[75%] w-full">
-            {processedProduct?.hero?.desc2}
+            {product?.hero?.desc2}
           </p>
           <p className="text-[var(--black-white)] fl4 md:w-[75%] w-full bg-[#F4F4F4] text-center p-8 rounded-[8px]">
-            {processedProduct?.hero?.desc3}
+            {product?.hero?.desc3}
           </p>
         </div>
       </div>
-
       {/* Main Content */}
       <div className="container-padding pb-10 md:pb-16 3xl:pb-20 bg-white">
         <ExpandableSection
-          items={processedProduct?.sectionTwo}
+          items={product?.sectionTwo} // ✅ API field name
           openIndex={openSectionTwo}
           onToggle={setOpenSectionTwo}
         />
-
-        <KeyCapabilities capabilities={processedProduct?.keycapabilities} />
+        <KeyCapabilities capabilities={product?.keyCapabilities} />{" "}
+        {/* ✅ API field name */}
       </div>
-
-      {/* Deployment Platforms */}
-      <DeploymentPlatforms
-        platforms={processedProduct?.deploymentReadyPlatforms}
-      />
-
-      {/* Technical Specifications & Datasheet */}
+      <DeploymentPlatforms platforms={product?.deploymentReadyPlatform} />{" "}
+      {/* ✅ API field name */}
       <div className="container-padding bg-tertiary-gredient">
-        <TechnicalSpecifications
-          specifications={processedProduct?.accordionData}
-        />
-        <DatasheetDownload datasheet={processedProduct?.datasheet} />
+        <TechnicalSpecifications specifications={product?.accordingData} />{" "}
+        {/* ✅ API field name */}
+        <DatasheetDownload datasheetUrl={product?.datasheet} />
       </div>
     </div>
   );
