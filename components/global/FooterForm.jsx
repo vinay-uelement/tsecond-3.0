@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import "react-phone-input-2/lib/style.css";
 import { buildApiUrl, getInternalSecret } from "@/utils/runtimeEnv";
 import useSafeGoogleReCaptcha from "@/utils/useSafeGoogleReCaptcha";
+import { contactService } from "@/services/contactService";
 
 // Product options
 const PRODUCT_OPTIONS = [
@@ -194,47 +195,11 @@ export default function FooterForm() {
 
       const token = await executeRecaptcha("submit");
 
-      // Map frontend keys to backend API keys
-      const apiFieldMap = {
-        name: "full_name",
-        company: "company_name",
-        email: "email",
-        phone: "phone",
-        product: "product_name",
-        message: "message",
-      };
-
-      const payload = {};
-      Object.keys(formData).forEach((key) => {
-        const apiKey = apiFieldMap[key] || key;
-        payload[apiKey] = formData[key];
+      // Direct call to backend — no more /api/contact Next.js route
+      await contactService.submitContact({
+        ...formData,
+        "g-recaptcha-response": token,
       });
-
-      payload["g-recaptcha-response"] = token;
-
-      const headers = {
-        "Content-Type": "application/json",
-      };
-
-      const internalSecret = getInternalSecret();
-      if (internalSecret) {
-        headers["X-Internal-Secret"] = internalSecret;
-      }
-
-      const res = await fetch(buildApiUrl("/api/contact"), {
-        method: "POST",
-        headers,
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const errorMessage = await res.text();
-        toast.error(errorMessage || "Submission failed. Please try again.", {
-          id: loadingToast,
-        });
-        setIsSubmitted(false);
-        return;
-      }
 
       toast.success("Form submitted successfully!", { id: loadingToast });
       setFormData(INITIAL_FORM_STATE);
@@ -242,7 +207,7 @@ export default function FooterForm() {
       setIsSubmitted(false);
     } catch (err) {
       console.error("Error:", err);
-      toast.error("Something went wrong. Please try again later.", {
+      toast.error(err.message || "Something went wrong. Please try again.", {
         id: loadingToast,
       });
       setIsSubmitted(false);
