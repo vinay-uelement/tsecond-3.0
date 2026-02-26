@@ -6,7 +6,7 @@ import Select from "react-select";
 import ReactPaginate from "react-paginate";
 import { FaLocationDot, FaUser } from "react-icons/fa6";
 import Breadcrumb from "../global/Breadcrumb";
-import { fetchCareers } from "@/services/careersService";
+import { fetchPublicCareers } from "@/services/publicCareersService";
 
 // Filter options configuration
 const FILTER_OPTIONS = {
@@ -15,15 +15,12 @@ const FILTER_OPTIONS = {
     { label: "India", value: "India" },
   ],
   JobType: [
-    { label: "Full Time", value: "full-time" }, // ✅ Match backend employmentType
-    { label: "Part Time", value: "part-time" },
-    { label: "Contract", value: "contract" },
-    { label: "Internship", value: "internship" },
+    { label: "Full Time", value: "Full Time" },
+    { label: "Internship", value: "Internship" },
   ],
   WorkType: [
     { label: "Office", value: "office" },
-    { label: "Hybrid", value: "hybrid" },
-    { label: "Remote", value: "remote" },
+    { label: "Hybrid", value: "Hybrid" },
   ],
   Department: [
     { label: "Sales", value: "Sales" },
@@ -93,6 +90,7 @@ const AboutSection = () => (
   <div className="bg-[#EEE] container-padding section-block-padding">
     <h3 className="title title-content-gap">About Tsecond</h3>
     <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-stretch">
+      {/* Image */}
       <div className="flex-1">
         <img
           src="/careers/abouttsecond1.png"
@@ -101,6 +99,7 @@ const AboutSection = () => (
         />
       </div>
 
+      {/* Content */}
       <div className="flex-1 flex flex-col justify-between bg-transparent p-2 pl-0 md:p-0">
         <h4 className="fl2 mb-4 lg:mb-10 md:-mt-2 text-left md:!text-left">
           Empowering organizations to act faster, think smarter and operate
@@ -123,7 +122,6 @@ const SearchFilters = ({
   onSearchChange,
   filters,
   onFilterChange,
-  onSearch, // ✅ Add this prop
 }) => (
   <div className="section-block-padding bg-white">
     <div className="container-padding">
@@ -143,22 +141,13 @@ const SearchFilters = ({
               placeholder="Search for jobs"
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
-              onKeyPress={(e) => {
-                if (e.key === 'Enter') onSearch(); // ✅ Add enter key support
-              }}
               className="border border-gray-300 rounded-[4px] px-4 md:py-[13px] py-[10px] md:pl-11 md:w-[500px] w-[270px] text-sm placeholder-gray-400 placeholder:md:text-[18px] placeholder:text-[14px] bg-[#EEE] focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-          <button 
-            onClick={onSearch} // ✅ Connect click handler
-            className="hidden md:block gradient-bg-btn !rounded-[4px] md:py-[13px]"
-          >
+          <button className="hidden md:block gradient-bg-btn !rounded-[4px] md:py-[13px]">
             Search
           </button>
-          <button 
-            onClick={onSearch} // ✅ Connect click handler
-            className="md:hidden block gradient-bg-btn !rounded-[4px] !py-[10px]"
-          >
+          <button className="md:hidden block gradient-bg-btn !rounded-[4px] !py-[10px]">
             <img
               src="/careers/searchwhite.svg"
               alt="Search"
@@ -235,7 +224,7 @@ const JobCard = ({ job, currentPage, router }) => (
             Location
           </strong>
           <span className="mx-2">-</span>
-          <span className="fl3-1 flex-1 pl-2">{job?.location || 'Not specified'}</span>
+          <span className="fl3-1 flex-1 pl-2">{job?.location}</span>
         </div>
       </div>
 
@@ -247,10 +236,7 @@ const JobCard = ({ job, currentPage, router }) => (
             Job Type
           </strong>
           <span className="mx-2">-</span>
-          {/* ✅ Fixed: Use employmentType from API */}
-          <span className="flex-1 pl-2 fl3-1">
-            {job?.employmentType || 'Not specified'}
-          </span>
+          <span className="flex-1 pl-2 fl3-1">{job?.jobType}</span>
         </div>
       </div>
     </div>
@@ -262,33 +248,6 @@ const JobCard = ({ job, currentPage, router }) => (
   </div>
 );
 
-// Loading Spinner Component
-const LoadingSpinner = () => (
-  <div className="flex flex-col items-center justify-center py-20">
-    <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600"></div>
-    <p className="mt-4 text-gray-600 fl3">Loading jobs...</p>
-  </div>
-);
-
-// Error Display Component
-const ErrorDisplay = ({ error, onRetry }) => (
-  <div className="flex flex-col items-center justify-center py-20">
-    <div className="text-red-500 mb-4">
-      <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    </div>
-    <h3 className="text-xl font-semibold text-gray-800 mb-2">Failed to Load Jobs</h3>
-    <p className="text-gray-600 mb-6">{error}</p>
-    <button 
-      onClick={onRetry}
-      className="gradient-bg-btn !rounded-[4px] px-6 py-3"
-    >
-      Try Again
-    </button>
-  </div>
-);
-
 // Jobs List Section Component
 const JobsListSection = ({
   filteredJobs,
@@ -297,64 +256,70 @@ const JobsListSection = ({
   pageCount,
   onPageChange,
   router,
-  loading,
+  isLoading,
   error,
   onRetry,
 }) => (
   <div className="bg-[#EEE] section-block-padding" id="job-section">
     <div className="container-padding">
-      {loading ? (
-        <LoadingSpinner />
-      ) : error ? (
-        <ErrorDisplay error={error} onRetry={onRetry} />
-      ) : (
-        <>
-          {/* Jobs Count */}
-          <div className="mb-6">
-            <div className="inline-block bg-white rounded-[10px] p-4 w-[220px] fl3-1 text-gray-500">
-              {filteredJobs.length} JOBS FOUND
-            </div>
-          </div>
+      {/* Jobs Count */}
+      <div className="mb-6">
+        <div className="inline-block bg-white rounded-[10px] p-4 w-[220px] fl3-1 text-gray-500">
+          {filteredJobs.length} JOBS FOUND
+        </div>
+      </div>
 
-          {/* Jobs Grid */}
-          <div className="grid lg:grid-cols-2 gap-6">
-            {paginatedJobs.length > 0 ? (
-              paginatedJobs.map((job) => (
-                <JobCard
-                  key={job.id}
-                  job={job}
-                  currentPage={currentPage}
-                  router={router}
-                />
-              ))
-            ) : (
-              <div className="col-span-full text-center text-gray-500 py-8">
-                No jobs found matching your criteria.
-              </div>
-            )}
+      {/* Jobs Grid */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        {isLoading ? (
+          <div className="col-span-full text-center text-gray-500 py-10">
+            Loading open positions...
           </div>
+        ) : error ? (
+          <div className="col-span-full bg-white rounded-[10px] p-8 text-center">
+            <p className="text-red-600 mb-4">
+              Unable to load careers from Mainstay right now.
+            </p>
+            <p className="text-gray-600 mb-6">{error}</p>
+            <button onClick={onRetry} className="gradient-bg-btn">
+              Retry
+            </button>
+          </div>
+        ) : paginatedJobs.length > 0 ? (
+          paginatedJobs.map((job) => (
+            <JobCard
+              key={job.id}
+              job={job}
+              currentPage={currentPage}
+              router={router}
+            />
+          ))
+        ) : (
+          <div className="col-span-full text-center text-gray-500 py-8">
+            No jobs found.
+          </div>
+        )}
+      </div>
 
-          {/* Pagination */}
-          {pageCount > 1 && (
-            <div className="mt-10 flex justify-center">
-              <ReactPaginate
-                breakLabel="..."
-                nextLabel="›"
-                previousLabel="‹"
-                onPageChange={onPageChange}
-                pageRangeDisplayed={3}
-                pageCount={pageCount}
-                forcePage={currentPage}
-                containerClassName="flex items-center gap-3"
-                pageClassName="flex items-center justify-center"
-                activeClassName="bg-gradient-to-r from-[#6D28D9] to-[#3B82F6] text-white font-medium shadow rounded-full"
-                pageLinkClassName="w-8 h-8 flex items-center justify-center rounded-full hover:text-black border border-transparent hover:bg-gray-300 cursor-pointer transition"
-                previousLinkClassName="w-8 h-8 flex items-center justify-center rounded-full text-gray-700 hover:text-black transition cursor-pointer"
-                nextLinkClassName="w-8 h-8 flex items-center justify-center rounded-full text-gray-700 hover:text-black transition cursor-pointer"
-              />
-            </div>
-          )}
-        </>
+      {/* Pagination */}
+      {pageCount > 1 && (
+        <div className="mt-10 flex justify-center">
+          <ReactPaginate
+            breakLabel="..."
+            nextLabel="›"
+            previousLabel="‹"
+            onPageChange={onPageChange}
+            pageRangeDisplayed={3}
+            pageCount={pageCount}
+            forcePage={currentPage}
+            containerClassName="flex items-center gap-3"
+            pageClassName="flex items-center justify-center"
+            activeClassName="bg-gradient-to-r from-[#6D28D9] to-[#3B82F6] text-white font-medium shadow rounded-full"
+            pageLinkClassName="w-8 h-8 flex items-center justify-center rounded-full hover:text-black border border-transparent hover:bg-gray-300 cursor-pointer transition"
+            previousLinkClassName="w-8 h-8 flex items-center justify-center rounded-full text-gray-700 hover:text-black transition cursor-pointer"
+            nextLinkClassName="w-8 h-8 flex items-center justify-center rounded-full text-gray-700 hover:text-black transition cursor-pointer"
+          />
+        </div>
       )}
     </div>
   </div>
@@ -367,8 +332,10 @@ export default function Careers() {
   const pageFromURL = parseInt(searchParams.get("page")) || 1;
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(pageFromURL - 1);
+  const [jobs, setJobs] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
   const [filters, setFilters] = useState({
     Location: null,
     Department: null,
@@ -376,49 +343,45 @@ export default function Careers() {
     WorkType: null,
   });
 
-  // API state
-  const [allJobs, setAllJobs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
+  // Breadcrumb configuration
   const breadObj = {
     home: "/",
     Careers: "/careers",
   };
 
-  // Fetch jobs from API
-  const loadJobs = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const result = await fetchCareers({
-        search: searchQuery,
-        sortBy: "order",
-        order: "ASC",
-      });
-
-      setAllJobs(result.data || []);
-    } catch (err) {
-      console.error("Failed to load jobs:", err);
-      setError(err.message || "Failed to load jobs. Please try again.");
-      setAllJobs([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Load jobs when component mounts or search changes
-  useEffect(() => {
-    loadJobs();
-  }, [searchQuery]);
-
-  // Sync page with URL
+  // Sync current page with URL
   useEffect(() => {
     setCurrentPage(pageFromURL - 1);
   }, [pageFromURL]);
 
-  // Set location filter from localStorage
+  // Load jobs from Mainstay public careers endpoint
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadJobs = async () => {
+      try {
+        setIsLoading(true);
+        setError("");
+        const careers = await fetchPublicCareers({ signal: controller.signal });
+        setJobs(careers);
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        console.error("Failed to fetch careers:", err);
+        setError(err instanceof Error ? err.message : "Unknown error");
+        setJobs([]);
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadJobs();
+
+    return () => controller.abort();
+  }, []);
+
+  // Set location filter based on stored country code
   useEffect(() => {
     const storedCountryCode = localStorage.getItem("selectedCountry");
     if (!storedCountryCode) return;
@@ -427,64 +390,74 @@ export default function Careers() {
     if (!locationValue) return;
 
     const selectedLocation = FILTER_OPTIONS.Location.find(
-      (opt) => opt.value === locationValue
+      (opt) => opt.value === locationValue,
     );
 
     if (selectedLocation) {
-      setFilters((prev) => ({ ...prev, Location: selectedLocation }));
+      setFilters((prev) => ({
+        ...prev,
+        Location: selectedLocation,
+      }));
     }
   }, []);
 
-  // Reset page when filters change
+  // Reset to first page when filters or search changes
   useEffect(() => {
     setCurrentPage(0);
-  }, [filters]);
+  }, [filters, searchTerm]);
 
-  // Handle search
-  const handleSearch = () => {
-    setSearchQuery(searchTerm);
-    setCurrentPage(0);
-  };
-
-  // Client-side filtering
+  // Filter jobs based on search and filters
   const filteredJobs = useMemo(() => {
-    return allJobs.filter((job) => {
+    return jobs.filter((job) => {
+      const matchesSearch = job.title
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase());
+
       const matchesLocation = filters.Location
-        ? job.location
-            ?.toLowerCase()
-            .includes(filters.Location.value.toLowerCase())
+        ? job.country === filters.Location.value
         : true;
 
       const matchesDepartment = filters.Department
-        ? job.department === filters.Department.value
+        ? job.Department === filters.Department.value
         : true;
 
       const matchesJobType = filters.JobType
-        ? job.employmentType === filters.JobType.value
+        ? job.jobType === filters.JobType.value
         : true;
 
       const matchesWorkType = filters.WorkType
-        ? job.workType?.toLowerCase() === filters.WorkType.value.toLowerCase()
+        ? job.sitting === filters.WorkType.value
         : true;
 
       return (
+        matchesSearch &&
         matchesLocation &&
         matchesDepartment &&
         matchesJobType &&
         matchesWorkType
       );
     });
-  }, [allJobs, filters]);
+  }, [searchTerm, filters, jobs]);
 
   // Pagination logic
   const pageCount = Math.ceil(
-    filteredJobs.length / PAGINATION_CONFIG.itemsPerPage
+    filteredJobs.length / PAGINATION_CONFIG.itemsPerPage,
   );
-  
   const paginatedJobs = filteredJobs.slice(
     currentPage * PAGINATION_CONFIG.itemsPerPage,
-    currentPage * PAGINATION_CONFIG.itemsPerPage + PAGINATION_CONFIG.itemsPerPage
+    currentPage * PAGINATION_CONFIG.itemsPerPage +
+      PAGINATION_CONFIG.itemsPerPage,
   );
+
+  useEffect(() => {
+    if (pageCount === 0) {
+      setCurrentPage(0);
+      return;
+    }
+    if (currentPage > pageCount - 1) {
+      setCurrentPage(pageCount - 1);
+    }
+  }, [pageCount, currentPage]);
 
   // Handle page change
   const handlePageClick = (event) => {
@@ -510,7 +483,21 @@ export default function Careers() {
     setFilters((prev) => ({ ...prev, [filterName]: value }));
   };
 
-  // ✅ THIS WAS MISSING - THE ACTUAL RENDER!
+  const handleRetry = async () => {
+    try {
+      setIsLoading(true);
+      setError("");
+      const careers = await fetchPublicCareers();
+      setJobs(careers);
+    } catch (err) {
+      console.error("Retry failed:", err);
+      setError(err instanceof Error ? err.message : "Unknown error");
+      setJobs([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="bg-gray-100 min-h-screen">
       <HeroSection breadObj={breadObj} />
@@ -520,7 +507,6 @@ export default function Careers() {
         onSearchChange={setSearchTerm}
         filters={filters}
         onFilterChange={handleFilterChange}
-        onSearch={handleSearch}
       />
       <JobsListSection
         filteredJobs={filteredJobs}
@@ -529,9 +515,9 @@ export default function Careers() {
         pageCount={pageCount}
         onPageChange={handlePageClick}
         router={router}
-        loading={loading}
+        isLoading={isLoading}
         error={error}
-        onRetry={loadJobs}
+        onRetry={handleRetry}
       />
     </div>
   );

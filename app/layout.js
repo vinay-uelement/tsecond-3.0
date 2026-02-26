@@ -206,6 +206,7 @@ const getSiteNavigationSchema = () => ({
 export default function RootLayout({ children }) {
   // Runtime environment variables for client-side access
   const runtimeEnv = {
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || "",
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || "",
     NEXT_PUBLIC_INTERNAL_SECRET:
       process.env.NEXT_PUBLIC_INTERNAL_SECRET ||
@@ -213,6 +214,8 @@ export default function RootLayout({ children }) {
       "",
     NEXT_PUBLIC_RECAPTCHA_SITE_KEY:
       process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "",
+    NEXT_PUBLIC_TENANT_SLUG: process.env.NEXT_PUBLIC_TENANT_SLUG || "",
+    NEXT_PUBLIC_TENANT_ID: process.env.NEXT_PUBLIC_TENANT_ID || "",
   };
 
   const runtimeEnvScript = `window.__ENV__ = Object.assign({}, window.__ENV__, ${JSON.stringify(

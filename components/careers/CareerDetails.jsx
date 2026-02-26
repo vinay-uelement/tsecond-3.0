@@ -1,35 +1,19 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react"; // ✅ ADD Suspense HERE
-import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { toast } from "react-hot-toast";
 import PhoneInput from "react-phone-input-2";
 import Select from "react-select";
 import { FaLocationDot, FaUser, FaBriefcase } from "react-icons/fa6";
 import "react-phone-input-2/lib/style.css";
 import Breadcrumb from "../global/Breadcrumb";
-import { buildApiUrl, getInternalSecret } from "@/utils/runtimeEnv";
+import { buildCareerApplicationUrl } from "@/services/publicCareersService";
 import useSafeGoogleReCaptcha from "@/utils/useSafeGoogleReCaptcha";
-import { fetchCareerById } from "@/services/careersService";
 
-// Form field mapping for API
-const API_FIELD_MAP = {
-  name: "full_name",
-  phone: "phone",
-  email: "email",
-  workPermit: "has_work_permit",
-  jobRole: "job_role",
-  city: "city",
-  state: "state",
-  country: "country",
-  linkedinProfile: "linkedin_profile",
-  heardAbout: "heard_about",
-  message: "message",
-  cv: "cv_file",
-};
-
+// File upload constraints
 const FILE_CONSTRAINTS = {
-  maxSize: 10 * 1024 * 1024,
+  maxSize: 10 * 1024 * 1024, // 10MB
   allowedTypes: [
     "application/pdf",
     "application/msword",
@@ -37,6 +21,7 @@ const FILE_CONSTRAINTS = {
   ],
 };
 
+// Form options
 const FORM_OPTIONS = {
   heardAbout: [
     { value: "LinkedIn", label: "LinkedIn" },
@@ -51,6 +36,7 @@ const FORM_OPTIONS = {
   ],
 };
 
+// Glassmorphism styles
 const GLASSMORPHISM_STYLES = {
   background: "rgba(255, 255, 255, 0.1)",
   backdropFilter: "blur(12px)",
@@ -58,6 +44,16 @@ const GLASSMORPHISM_STYLES = {
   boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
 };
 
+const getApiErrorMessage = (payload, fallback) => {
+  if (!payload || typeof payload !== "object") return fallback;
+  if (typeof payload.error === "string" && payload.error.trim())
+    return payload.error;
+  if (typeof payload.message === "string" && payload.message.trim())
+    return payload.message;
+  return fallback;
+};
+
+// Field validation function
 const validateField = (name, value) => {
   let error = "";
 
@@ -110,6 +106,7 @@ const validateField = (name, value) => {
   return error;
 };
 
+// Get Select styles based on theme
 const getSelectStyles = (theme, isSubmitted, hasError) => ({
   control: (base, state) => ({
     ...base,
@@ -157,6 +154,7 @@ const getSelectStyles = (theme, isSubmitted, hasError) => ({
   }),
 });
 
+// Hero Section Component
 const HeroSection = ({ breadObj }) => (
   <div
     className="w-full relative transition-colors section-block-breadcrumb container-padding !text-white"
@@ -190,174 +188,153 @@ const HeroSection = ({ breadObj }) => (
   </div>
 );
 
-const JobDetailsSection = ({ jobData }) => {
-  const parseDescription = (desc) => {
-    if (!desc) return {};
+// Job Details Section Component
+const JobDetailsSection = ({ jobData }) => (
+  <div className="order-2 lg:order-1 bg-white rounded-[10px] p-8 shadow-global">
+    <h1 className="fl1 mb-6 border-b pb-2 border-[#8a8a8a] inline-block">
+      {jobData.title}
+    </h1>
 
-    if (typeof desc === "object") return desc;
-
-    try {
-      return JSON.parse(desc);
-    } catch (e) {
-      return { summary: desc };
-    }
-  };
-
-  const description = parseDescription(jobData.description);
-
-  return (
-    <div className="order-2 lg:order-1 bg-white rounded-[10px] p-8 shadow-global">
-      <h1 className="fl1 mb-6 border-b pb-2 border-[#8a8a8a] inline-block">
-        {jobData.title}
-      </h1>
-
-      <div className="flex flex-wrap md:flex-col gap-4 mb-8">
-        <div className="flex items-start gap-2">
-          <FaLocationDot className="w-5 h-5 text-gray-700" />
-          <div className="ml-2 w-full flex gap-3 items-center">
-            <div className="flex gap-1 items-center w-1/3 md:w-fit">
-              <span className="fl3-1 md:min-w-[110px] min-w-[80px]">
-                Location
-              </span>
-              <span className="mx-2">—</span>
-            </div>
-            <div className="w-2/3 md:w-auto ml-6 md:ml-0 fl3-1">
-              {jobData.location || "Not specified"}
-            </div>
+    {/* Job Info */}
+    <div className="flex flex-wrap md:flex-col gap-4 mb-8">
+      {/* Location */}
+      <div className="flex items-start gap-2">
+        <FaLocationDot className="w-5 h-5 text-gray-700" />
+        <div className="ml-2 w-full flex gap-3 items-center">
+          <div className="flex gap-1 items-center w-1/3 md:w-fit">
+            <span className="fl3-1 md:min-w-[110px] min-w-[80px]">
+              Location
+            </span>
+            <span className="mx-2">—</span>
           </div>
-        </div>
-
-        {description.reporting && (
-          <div className="flex items-start gap-2">
-            <FaUser className="w-5 h-5 text-gray-700" />
-            <div className="ml-2 w-full flex gap-3 items-center">
-              <div className="flex gap-1 items-center md:w-auto">
-                <span className="flex-shrink-0 fl3-1 md:min-w-[110px] min-w-[80px]">
-                  Reporting to
-                </span>
-                <span className="mx-2">—</span>
-              </div>
-              <div className="md:w-auto break-words ml-2 md:ml-0 fl3-1">
-                {description.reporting}
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div className="flex items-start gap-2">
-          <FaBriefcase className="w-5 h-5 text-gray-700" />
-          <div className="ml-2 w-full flex gap-3 items-center">
-            <div className="flex gap-1 items-center md:w-auto">
-              <span className="fl3-1 flex-shrink-0 md:min-w-[110px] min-w-[80px]">
-                Job Type
-              </span>
-              <span className="mx-2">—</span>
-            </div>
-            <div className="md:w-auto break-words ml-2 md:ml-0 fl3-1">
-              {jobData.employmentType || "Not specified"}
-            </div>
+          <div className="w-2/3 md:w-auto ml-6 md:ml-0 fl3-1">
+            {jobData.location}
           </div>
         </div>
       </div>
 
-      {description.summary && (
-        <div className="mb-8">
-          <h2 className="fl1 mb-4">Role Overview</h2>
-          <p
-            className="fl4 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: description.summary }}
-          />
-        </div>
-      )}
-
-      {description.responsibilities &&
-        description.responsibilities.length > 0 && (
-          <div className="mb-8">
-            <h2 className="fl1 mb-4">Key Responsibilities</h2>
-            <ul className="space-y-3">
-              {description.responsibilities.map((item, index) => {
-                const hasNestedList = /<ul/i.test(item);
-                return (
-                  <li
-                    key={index}
-                    className={`fl4 leading-relaxed opacity-90 ${
-                      hasNestedList ? "list-none pl-0" : "flex gap-3"
-                    }`}
-                  >
-                    {!hasNestedList && (
-                      <span className="text-[var(--foreground)] flex-shrink-0">
-                        •
-                      </span>
-                    )}
-                    <span dangerouslySetInnerHTML={{ __html: item }} />
-                  </li>
-                );
-              })}
-            </ul>
+      {/* Reporting To */}
+      {jobData.reporting && (
+        <div className="flex items-start gap-2">
+          <FaUser className="w-5 h-5 text-gray-700" />
+          <div className="ml-2 w-full flex gap-3 items-center">
+            <div className="flex gap-1 items-center md:w-auto">
+              <span className="flex-shrink-0 fl3-1 md:min-w-[110px] min-w-[80px]">
+                Reporting to
+              </span>
+              <span className="mx-2">—</span>
+            </div>
+            <div className="md:w-auto break-words ml-2 md:ml-0 fl3-1">
+              {jobData.reporting}
+            </div>
           </div>
-        )}
-
-      {description.requiredSkills && description.requiredSkills.length > 0 && (
-        <div className="mb-8">
-          <h2 className="fl1 mb-4">Required Qualifications</h2>
-          <ul className="space-y-3">
-            {description.requiredSkills.map((item, index) => (
-              <li key={index} className="flex gap-3 fl4 leading-relaxed">
-                <span className="text-[var(--foreground)] flex-shrink-0">
-                  •
-                </span>
-                <span
-                  className="opacity-90"
-                  dangerouslySetInnerHTML={{ __html: item }}
-                />
-              </li>
-            ))}
-          </ul>
         </div>
       )}
 
-      {description.preferredSkills &&
-        description.preferredSkills.length > 0 && (
-          <div className="mb-8">
-            <h2 className="fl1 mb-4">Preferred Qualifications</h2>
-            <ul className="space-y-3">
-              {description.preferredSkills.map((item, index) => (
-                <li key={index} className="flex gap-3 fl4 leading-relaxed">
-                  <span className="text-[var(--foreground)] flex-shrink-0">
-                    •
-                  </span>
-                  <span
-                    className="opacity-90"
-                    dangerouslySetInnerHTML={{ __html: item }}
-                  />
-                </li>
-              ))}
-            </ul>
+      {/* Job Type */}
+      <div className="flex items-start gap-2">
+        <FaBriefcase className="w-5 h-5 text-gray-700" />
+        <div className="ml-2 w-full flex gap-3 items-center">
+          <div className="flex gap-1 items-center md:w-auto">
+            <span className="fl3-1 flex-shrink-0 md:min-w-[110px] min-w-[80px]">
+              Job Type
+            </span>
+            <span className="mx-2">—</span>
           </div>
-        )}
-
-      {description.whyJoin && description.whyJoin.length > 0 && (
-        <div>
-          <h2 className="fl1 mb-4">Why Join Tsecond?</h2>
-          <ul className="space-y-3">
-            {description.whyJoin.map((item, index) => (
-              <li key={index} className="flex gap-3 fl4 leading-relaxed">
-                <span className="text-[var(--foreground)] flex-shrink-0">
-                  •
-                </span>
-                <span
-                  className="opacity-90"
-                  dangerouslySetInnerHTML={{ __html: item }}
-                />
-              </li>
-            ))}
-          </ul>
+          <div className="md:w-auto break-words ml-2 md:ml-0 fl3-1">
+            {jobData.jobType}
+          </div>
         </div>
-      )}
+      </div>
     </div>
-  );
-};
 
+    {/* Role Overview */}
+    <div className="mb-8">
+      <h2 className="fl1 mb-4">Role Overview</h2>
+      <p
+        className="fl4 leading-relaxed"
+        dangerouslySetInnerHTML={{ __html: jobData.summary }}
+      />
+    </div>
+
+    {/* Key Responsibilities */}
+    <div className="mb-8">
+      <h2 className="fl1 mb-4">Key Responsibilities</h2>
+      <ul className="space-y-3">
+        {jobData.responsibilities.map((item, index) => {
+          const hasNestedList = /<ul/i.test(item);
+          return (
+            <li
+              key={index}
+              className={`fl4 leading-relaxed opacity-90 ${
+                hasNestedList ? "list-none pl-0" : "flex gap-3"
+              }`}
+            >
+              {!hasNestedList && (
+                <span className="text-[var(--foreground)] flex-shrink-0">
+                  •
+                </span>
+              )}
+              <span dangerouslySetInnerHTML={{ __html: item }} />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    {/* Required Qualifications */}
+    <div className="mb-8">
+      <h2 className="fl1 mb-4">Required Qualifications</h2>
+      <ul className="space-y-3">
+        {jobData.requiredSkills.map((item, index) => (
+          <li key={index} className="flex gap-3 fl4 leading-relaxed">
+            <span className="text-[var(--foreground)] flex-shrink-0">•</span>
+            <span
+              className="opacity-90"
+              dangerouslySetInnerHTML={{ __html: item }}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {/* Preferred Qualifications */}
+    {jobData?.preferredSkills && (
+      <div className="mb-8">
+        <h2 className="fl1 mb-4">Preferred Qualifications</h2>
+        <ul className="space-y-3">
+          {jobData.preferredSkills.map((item, index) => (
+            <li key={index} className="flex gap-3 fl4 leading-relaxed">
+              <span className="text-[var(--foreground)] flex-shrink-0">•</span>
+              <span
+                className="opacity-90"
+                dangerouslySetInnerHTML={{ __html: item }}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {/* Why Join Tsecond */}
+    <div>
+      <h2 className="fl1 mb-4">Why Join Tsecond?</h2>
+      <ul className="space-y-3">
+        {jobData.whyJoin.map((item, index) => (
+          <li key={index} className="flex gap-3 fl4 leading-relaxed">
+            <span className="text-[var(--foreground)] flex-shrink-0">•</span>
+            <span
+              className="opacity-90"
+              dangerouslySetInnerHTML={{ __html: item }}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+);
+
+// Application Form Component
 const ApplicationForm = ({ jobData, theme }) => {
   const { executeRecaptcha } = useSafeGoogleReCaptcha();
   const [errors, setErrors] = useState({});
@@ -482,42 +459,60 @@ const ApplicationForm = ({ jobData, theme }) => {
         return;
       }
 
-      const token = await executeRecaptcha("submit");
+      await executeRecaptcha("submit");
 
-      const submitData = new FormData();
+      const currentLocation = [formData.city, formData.state, formData.country]
+        .map((value) => (typeof value === "string" ? value.trim() : ""))
+        .filter(Boolean)
+        .join(", ");
 
-      if (formData.cv) {
-        submitData.append("cv", formData.cv);
+      const submitPayload = {
+        fullName: formData.name?.trim(),
+        email: formData.email?.trim(),
+        consentToDataProcessing: true,
+      };
+
+      if (formData.phone) submitPayload.phone = formData.phone;
+      if (formData.message?.trim())
+        submitPayload.coverLetter = formData.message.trim();
+      if (formData.linkedinProfile?.trim()) {
+        submitPayload.linkedinUrl = formData.linkedinProfile.trim();
       }
+      if (currentLocation) submitPayload.currentLocation = currentLocation;
+      // Mainstay public apply endpoint currently expects JSON; file binary is intentionally excluded.
 
-      Object.keys(formData).forEach((key) => {
-        if (key !== "cv") {
-          const apiKey = API_FIELD_MAP[key] || key;
-          if (
-            formData[key] !== null &&
-            formData[key] !== undefined &&
-            formData[key] !== ""
-          ) {
-            submitData.append(apiKey, formData[key]);
-          }
-        }
-      });
-
-      submitData.append("g-recaptcha-response", token);
-
-      const headers = {};
-      const internalSecret = getInternalSecret();
-      if (internalSecret) {
-        headers["X-Internal-Secret"] = internalSecret;
-      }
-
-      const response = await fetch(buildApiUrl("/api/job-applications"), {
+      const response = await fetch(buildCareerApplicationUrl(jobData.id), {
         method: "POST",
-        headers,
-        body: submitData,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(submitPayload),
       });
 
-      if (!response.ok) throw new Error("Server error");
+      let responsePayload = null;
+      let responseText = "";
+      try {
+        responseText = await response.text();
+        responsePayload = responseText ? JSON.parse(responseText) : null;
+      } catch (_) {
+        responsePayload = null;
+      }
+
+      if (response.status !== 201) {
+        const fallbackMessage =
+          response.status === 400
+            ? "Application submission failed. Please check your details and try again."
+            : "Error submitting application. Please try again.";
+        throw new Error(
+          getApiErrorMessage(
+            responsePayload,
+            typeof responseText === "string" && responseText.trim()
+              ? responseText.trim()
+              : fallbackMessage,
+          ),
+        );
+      }
 
       toast.success("Application submitted successfully!", {
         id: loadingToast,
@@ -541,9 +536,12 @@ const ApplicationForm = ({ jobData, theme }) => {
       setErrors({});
     } catch (error) {
       console.error("Submission error:", error);
-      toast.error("Error submitting application. Please try again.", {
-        id: loadingToast,
-      });
+      toast.error(
+        error?.message || "Error submitting application. Please try again.",
+        {
+          id: loadingToast,
+        },
+      );
     } finally {
       setIsSubmitted(false);
     }
@@ -555,6 +553,7 @@ const ApplicationForm = ({ jobData, theme }) => {
         <h3 className="fl1 text-left mb-6">Apply for this Opportunity</h3>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Name */}
           <div>
             <label className="block career-lable mb-1.5 fl3-1">Name</label>
             <input
@@ -572,6 +571,7 @@ const ApplicationForm = ({ jobData, theme }) => {
             )}
           </div>
 
+          {/* Phone & Email */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block career-lable mb-1.5 fl3-1">Phone</label>
@@ -662,6 +662,7 @@ const ApplicationForm = ({ jobData, theme }) => {
             </div>
           </div>
 
+          {/* Job Role */}
           <div>
             <label className="block career-lable mb-1.5 fl3-1">Job Role</label>
             <input
@@ -675,6 +676,7 @@ const ApplicationForm = ({ jobData, theme }) => {
             />
           </div>
 
+          {/* City & State */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block career-lable mb-1.5 fl3-1">City</label>
@@ -711,6 +713,7 @@ const ApplicationForm = ({ jobData, theme }) => {
             </div>
           </div>
 
+          {/* Country & LinkedIn */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block career-lable mb-1.5 fl3-1">Country</label>
@@ -756,6 +759,7 @@ const ApplicationForm = ({ jobData, theme }) => {
             </div>
           </div>
 
+          {/* How did you hear about us */}
           <div>
             <label className="block career-lable mb-1.5 fl3-1">
               How did you hear about Tsecond?
@@ -775,11 +779,12 @@ const ApplicationForm = ({ jobData, theme }) => {
               isClearable
               classNamePrefix="react-select"
               placeholder="Select an option"
-              menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
+              menuPortalTarget={document.body}
               styles={getSelectStyles(theme, isSubmitted, errors.heardAbout)}
             />
           </div>
 
+          {/* Work Permit */}
           <div>
             <label className="block career-lable mb-1.5 fl3-1">
               Do you have the legal right to work in the country for which you
@@ -800,7 +805,7 @@ const ApplicationForm = ({ jobData, theme }) => {
               isClearable
               classNamePrefix="react-select"
               placeholder="Select an option"
-              menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
+              menuPortalTarget={document.body}
               styles={getSelectStyles(theme, isSubmitted, errors.workPermit)}
             />
             {isSubmitted && errors.workPermit && (
@@ -808,6 +813,7 @@ const ApplicationForm = ({ jobData, theme }) => {
             )}
           </div>
 
+          {/* Message */}
           <div>
             <label className="block career-lable mb-1.5 fl3-1">Message</label>
             <textarea
@@ -820,6 +826,7 @@ const ApplicationForm = ({ jobData, theme }) => {
             />
           </div>
 
+          {/* CV Upload */}
           <div className="flex md:flex-row flex-col items-center gap-3">
             <span className="career-lable fl3-1">Attach File:</span>
             <label
@@ -843,8 +850,9 @@ const ApplicationForm = ({ jobData, theme }) => {
             )}
           </div>
 
+          {/* Submit Button */}
           <div className="flex flex-col items-center gap-3 pt-2 text-center md:mt-8 mt-6">
-            <button type="submit" className="gradient-bg-btn" disabled={isSubmitted}>
+            <button type="submit" className="gradient-bg-btn">
               Submit Application
             </button>
 
@@ -876,47 +884,14 @@ const ApplicationForm = ({ jobData, theme }) => {
   );
 };
 
-// ✅ Internal Content Component
-function CareerDetailsContent() {
-  const router = useRouter();
+// Main CareerDetails Component
+export default function CareerDetails({ jobData }) {
   const searchParams = useSearchParams();
 
-  const jobId = searchParams.get("id");
   const fromPage = (parseInt(searchParams.get("page")) || 1) - 1;
-
-  const [jobData, setJobData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [theme, setTheme] = useState("light");
 
-  useEffect(() => {
-    const loadJobData = async () => {
-      if (!jobId) {
-        router.push(`/careers?page=${fromPage + 1}`);
-        return;
-      }
-
-      try {
-        setLoading(true);
-        setError(null);
-
-        const data = await fetchCareerById(jobId);
-        setJobData(data);
-      } catch (err) {
-        console.error("Failed to load job:", err);
-        setError(err.message || "Failed to load job details");
-
-        setTimeout(() => {
-          router.push(`/careers?page=${fromPage + 1}`);
-        }, 3000);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadJobData();
-  }, [jobId, fromPage, router]);
-
+  // Theme handling
   useEffect(() => {
     const updateTheme = () => {
       const currentTheme = localStorage.getItem("theme") || "light";
@@ -928,47 +903,10 @@ function CareerDetailsContent() {
     return () => window.removeEventListener("themeChange", updateTheme);
   }, []);
 
-  if (loading) {
+  if (!jobData) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600"></div>
-          <p className="text-xl">Loading job details...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !jobData) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-red-500 mb-4">
-            <svg
-              className="w-16 h-16 mx-auto"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          </div>
-          <div className="text-xl text-red-500 mb-4">
-            {error || "Job not found"}
-          </div>
-          <p className="text-gray-600 mb-4">Redirecting to careers page...</p>
-          <button
-            onClick={() => router.push(`/careers?page=${fromPage + 1}`)}
-            className="gradient-bg-btn"
-          >
-            Go Back Now
-          </button>
-        </div>
+        <div className="text-xl">Loading...</div>
       </div>
     );
   }
@@ -976,7 +914,7 @@ function CareerDetailsContent() {
   const breadObj = {
     home: "/",
     Careers: "/careers",
-    [jobData.title]: `/careers/details?id=${jobId}&page=${fromPage + 1}`,
+    [jobData.title]: `/careers?id=${jobData.title}&page=${fromPage + 1}`,
   };
 
   return (
@@ -990,23 +928,5 @@ function CareerDetailsContent() {
         </div>
       </div>
     </div>
-  );
-}
-
-// ✅ Main Export with Suspense
-export default function CareerDetails() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="flex flex-col items-center gap-4">
-            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600"></div>
-            <p className="text-xl">Loading...</p>
-          </div>
-        </div>
-      }
-    >
-      <CareerDetailsContent />
-    </Suspense>
   );
 }
