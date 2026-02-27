@@ -7,15 +7,18 @@ const ThemeContext = createContext({
   setTheme: () => {},
 });
 
-export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("dark");
+export function ThemeProvider({ children, initialTheme = "dark" }) {
+  // initialTheme comes from server (layout.js) — no flash ✅
+  const [theme, setTheme] = useState(initialTheme);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "dark";
-    setTheme(savedTheme);
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }, []);
+    // Apply to DOM immediately on mount
+    document.documentElement.setAttribute("data-theme", initialTheme);
+    // Cache it so subsequent navigations are instant
+    localStorage.setItem("theme", initialTheme);
+  }, [initialTheme]);
 
+  // changeTheme kept for any future manual override (optional)
   const changeTheme = (newTheme) => {
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
