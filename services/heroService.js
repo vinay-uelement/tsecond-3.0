@@ -1,23 +1,55 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+import { buildApiUrl, getTenantId, getTenantSlug } from "../utils/runtimeEnv";
+
+const getTenantContext = (slugOverride = "") => {
+  const slug = (slugOverride || getTenantSlug() || "").trim();
+  if (slug) {
+    return { slug, tenantId: "" };
+  }
+
+  const tenantId = (getTenantId() || "").trim();
+  return { slug: "", tenantId };
+};
+
+const buildHeaders = ({ slug, tenantId }) => {
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  if (slug) {
+    headers["X-Tenant-Slug"] = slug;
+  } else if (tenantId) {
+    headers["X-Tenant-Id"] = tenantId;
+  }
+
+  return headers;
+};
+
+const buildTenantQuery = ({ slug, tenantId }) => {
+  const params = new URLSearchParams();
+  if (slug) {
+    params.set("slug", slug);
+  } else if (tenantId) {
+    params.set("tenant_id", tenantId);
+  }
+  return params.toString();
+};
 
 export const heroService = {
   async getActiveHeroSections(slug) {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/hero-sections/active?slug=${slug}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          // Add timeout
-          signal: AbortSignal.timeout(10000), // 10 second timeout
-        },
+      const tenantContext = getTenantContext(slug);
+      const query = buildTenantQuery(tenantContext);
+      const url = buildApiUrl(
+        `/hero-sections/active${query ? `?${query}` : ""}`,
       );
+      const response = await fetch(url, {
+        method: "GET",
+        headers: buildHeaders(tenantContext),
+        signal: AbortSignal.timeout(10000),
+      });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(`Request failed for ${url} with status ${response.status}`);
       }
 
       const data = await response.json();
@@ -36,19 +68,17 @@ export const heroService = {
 
   async getAllHeroSections(slug) {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/hero-sections?slug=${slug}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          signal: AbortSignal.timeout(10000),
-        },
-      );
+      const tenantContext = getTenantContext(slug);
+      const query = buildTenantQuery(tenantContext);
+      const url = buildApiUrl(`/hero-sections${query ? `?${query}` : ""}`);
+      const response = await fetch(url, {
+        method: "GET",
+        headers: buildHeaders(tenantContext),
+        signal: AbortSignal.timeout(10000),
+      });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(`Request failed for ${url} with status ${response.status}`);
       }
 
       const data = await response.json();

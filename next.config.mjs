@@ -12,7 +12,15 @@ const nextConfig = {
         hostname: "localhost",
         pathname: "/**",
       },
-    ],  },
+      {
+        protocol: "https",
+        hostname: "tsecond-staging.vercel.app",
+        pathname: "/**",
+      },
+    ],
+  },
 };
+
+// tsecond-staging.vercel.app
 
 export default nextConfig;

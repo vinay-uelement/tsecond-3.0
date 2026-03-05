@@ -38,6 +38,15 @@ export const getCareersApiBaseUrl = () =>
     ),
   );
 
+export const getCareerApplicationsApiBaseUrl = () => {
+  const explicit = trimTrailingSlash(
+    readEnv("NEXT_PUBLIC_CAREER_APPLICATIONS_API_URL", ""),
+  );
+  if (explicit) return explicit;
+
+  return getCareersApiBaseUrl();
+};
+
 export const getTenantSlug = () => readEnv("NEXT_PUBLIC_TENANT_SLUG", "my-store");
 
 const buildPublicCareersBaseUrl = () => {
@@ -205,5 +214,6 @@ export const fetchPublicCareerById = async (careerId, { signal } = {}) => {
 export const buildCareerApplicationUrl = (careerId) => {
   const slug = getTenantSlug();
   const encodedId = encodeURIComponent(String(careerId));
-  return `${buildPublicCareersBaseUrl()}/${encodedId}/applications?slug=${encodeURIComponent(slug)}`;
+  const applicationsBase = getCareerApplicationsApiBaseUrl();
+  return `${applicationsBase}${withLeadingSlash(`public/careers/${encodedId}/applications`)}?slug=${encodeURIComponent(slug)}`;
 };
