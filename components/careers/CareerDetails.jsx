@@ -113,8 +113,8 @@ const getSelectStyles = (theme, isSubmitted, hasError) => ({
     borderColor: state.isFocused
       ? "#a855f7"
       : theme === "dark"
-      ? "#444"
-      : "#d1d5db",
+        ? "#444"
+        : "#d1d5db",
     boxShadow: state.isFocused ? "0 0 0 2px #a855f7" : "",
     borderRadius: "0.5rem",
     minHeight: "2.5rem",
@@ -133,8 +133,8 @@ const getSelectStyles = (theme, isSubmitted, hasError) => ({
         ? "#333"
         : "#f3f4f6"
       : theme === "dark"
-      ? "#232323"
-      : "#fff",
+        ? "#232323"
+        : "#fff",
     color: theme === "dark" ? "#fff" : "#000",
     cursor: "pointer",
   }),
@@ -264,9 +264,8 @@ const JobDetailsSection = ({ jobData }) => (
           return (
             <li
               key={index}
-              className={`fl4 leading-relaxed opacity-90 ${
-                hasNestedList ? "list-none pl-0" : "flex gap-3"
-              }`}
+              className={`fl4 leading-relaxed opacity-90 ${hasNestedList ? "list-none pl-0" : "flex gap-3"
+                }`}
             >
               {!hasNestedList && (
                 <span className="text-[var(--foreground)] flex-shrink-0">
@@ -337,6 +336,7 @@ const ApplicationForm = ({ jobData, theme }) => {
   const { executeRecaptcha } = useSafeGoogleReCaptcha();
   const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -347,6 +347,7 @@ const ApplicationForm = ({ jobData, theme }) => {
     state: "",
     country: "",
     linkedinProfile: "",
+    githubProfile: "",
     heardAbout: "",
     message: "",
     cv: null,
@@ -369,7 +370,7 @@ const ApplicationForm = ({ jobData, theme }) => {
     }
   };
 
-  const handleFileChange = (e) => {
+  const handleFileChange = async (e) => {
     const file = e.target.files[0];
 
     if (file && file.size > FILE_CONSTRAINTS.maxSize) {
@@ -383,9 +384,15 @@ const ApplicationForm = ({ jobData, theme }) => {
       return;
     }
 
-    setFormData({ ...formData, cv: file });
-    if (errors.cv) {
-      setErrors({ ...errors, cv: "" });
+    if (file) {
+      setIsUploading(true);
+      // Simulate file validation/uploading visual feedback for 1 second
+      await new Promise(resolve => setTimeout(resolve, 700));
+      setFormData({ ...formData, cv: file });
+      setIsUploading(false);
+      if (errors.cv) {
+        setErrors({ ...errors, cv: "" });
+      }
     }
   };
 
@@ -464,27 +471,28 @@ const ApplicationForm = ({ jobData, theme }) => {
         .filter(Boolean)
         .join(", ");
 
-      const submitPayload = {
-        fullName: formData.name?.trim(),
-        email: formData.email?.trim(),
-        consentToDataProcessing: true,
-      };
+      const submitData = new FormData();
+      submitData.append("fullName", formData.name?.trim());
+      submitData.append("email", formData.email?.trim());
+      submitData.append("consentToDataProcessing", "true");
 
-      if (formData.phone) submitPayload.phone = formData.phone;
-      if (formData.message?.trim()) submitPayload.coverLetter = formData.message.trim();
+      if (formData.phone) submitData.append("phone", formData.phone);
+      if (formData.message?.trim()) submitData.append("coverLetter", formData.message.trim());
       if (formData.linkedinProfile?.trim()) {
-        submitPayload.linkedinUrl = formData.linkedinProfile.trim();
+        submitData.append("linkedinUrl", formData.linkedinProfile.trim());
       }
-      if (currentLocation) submitPayload.currentLocation = currentLocation;
-      // Mainstay public apply endpoint currently expects JSON; file binary is intentionally excluded.
+      if (formData.githubProfile?.trim()) {
+        submitData.append("githubUrl", formData.githubProfile.trim());
+      }
+      if (currentLocation) submitData.append("currentLocation", currentLocation);
+      if (formData.cv) submitData.append("resume", formData.cv);
 
       const response = await fetch(buildCareerApplicationUrl(jobData.id), {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(submitPayload),
+        body: submitData,
       });
 
       let responsePayload = null;
@@ -526,6 +534,7 @@ const ApplicationForm = ({ jobData, theme }) => {
         state: "",
         country: "",
         linkedinProfile: "",
+        githubProfile: "",
         heardAbout: "",
         message: "",
         cv: null,
@@ -541,6 +550,26 @@ const ApplicationForm = ({ jobData, theme }) => {
     }
   };
 
+  const isFormValid = () => {
+    const requiredFields = [
+      "name",
+      "email",
+      "phone",
+      "city",
+      "state",
+      "country",
+      "jobRole",
+      "cv",
+      "workPermit",
+    ];
+    for (const field of requiredFields) {
+      if (validateField(field, formData[field])) {
+        return false;
+      }
+    }
+    return !isUploading;
+  };
+
   return (
     <div className="order-2">
       <div className="bg-white backdrop-blur-[6px] shadow-global rounded-[10px] p-8 lg:sticky lg:top-24">
@@ -549,15 +578,16 @@ const ApplicationForm = ({ jobData, theme }) => {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Name */}
           <div>
-            <label className="block career-lable mb-1.5 fl3-1">Name</label>
+            <label className="block career-lable mb-1.5 fl3-1">
+              Name <span className="text-red-500">*</span>
+            </label>
             <input
               name="name"
               type="text"
               value={formData.name}
               onChange={handleChange}
-              className={`form-input !bg-[#EEEEEE] !text-[#232223] ${
-                isSubmitted && errors.name ? "ring-2 ring-red-500" : ""
-              }`}
+              className={`form-input !bg-[#EEEEEE] !text-[#232223] ${isSubmitted && errors.name ? "ring-2 ring-red-500" : ""
+                }`}
               placeholder="Name"
             />
             {isSubmitted && errors.name && (
@@ -568,7 +598,9 @@ const ApplicationForm = ({ jobData, theme }) => {
           {/* Phone & Email */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block career-lable mb-1.5 fl3-1">Phone</label>
+              <label className="block career-lable mb-1.5 fl3-1">
+                Phone <span className="text-red-500">*</span>
+              </label>
               <div className="relative z-30">
                 <PhoneInput
                   country={(
@@ -630,15 +662,16 @@ const ApplicationForm = ({ jobData, theme }) => {
             </div>
 
             <div>
-              <label className="block career-lable mb-1.5 fl3-1">Email</label>
+              <label className="block career-lable mb-1.5 fl3-1">
+                Email <span className="text-red-500">*</span>
+              </label>
               <input
                 name="email"
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
-                className={`form-input !bg-[#EEEEEE] !text-[#232223] ${
-                  isSubmitted && errors.email ? "ring-2 ring-red-500" : ""
-                }`}
+                className={`form-input !bg-[#EEEEEE] !text-[#232223] ${isSubmitted && errors.email ? "ring-2 ring-red-500" : ""
+                  }`}
                 placeholder="Email"
                 onBlur={(e) => {
                   const error = validateField("email", e.target.value);
@@ -673,15 +706,16 @@ const ApplicationForm = ({ jobData, theme }) => {
           {/* City & State */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block career-lable mb-1.5 fl3-1">City</label>
+              <label className="block career-lable mb-1.5 fl3-1">
+                City <span className="text-red-500">*</span>
+              </label>
               <input
                 name="city"
                 type="text"
                 value={formData.city}
                 onChange={handleChange}
-                className={`form-input !bg-[#EEEEEE] !text-[#232223] ${
-                  isSubmitted && errors.city ? "ring-2 ring-red-500" : ""
-                }`}
+                className={`form-input !bg-[#EEEEEE] !text-[#232223] ${isSubmitted && errors.city ? "ring-2 ring-red-500" : ""
+                  }`}
                 placeholder="City"
               />
               {isSubmitted && errors.city && (
@@ -690,15 +724,16 @@ const ApplicationForm = ({ jobData, theme }) => {
             </div>
 
             <div>
-              <label className="block career-lable mb-1.5 fl3-1">State</label>
+              <label className="block career-lable mb-1.5 fl3-1">
+                State <span className="text-red-500">*</span>
+              </label>
               <input
                 name="state"
                 type="text"
                 value={formData.state}
                 onChange={handleChange}
-                className={`form-input !bg-[#EEEEEE] !text-[#232223] ${
-                  isSubmitted && errors.state ? "ring-2 ring-red-500" : ""
-                }`}
+                className={`form-input !bg-[#EEEEEE] !text-[#232223] ${isSubmitted && errors.state ? "ring-2 ring-red-500" : ""
+                  }`}
                 placeholder="State"
               />
               {isSubmitted && errors.state && (
@@ -710,15 +745,16 @@ const ApplicationForm = ({ jobData, theme }) => {
           {/* Country & LinkedIn */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block career-lable mb-1.5 fl3-1">Country</label>
+              <label className="block career-lable mb-1.5 fl3-1">
+                Country <span className="text-red-500">*</span>
+              </label>
               <input
                 name="country"
                 type="text"
                 value={formData.country}
                 onChange={handleChange}
-                className={`form-input !bg-[#EEEEEE] !text-[#232223] ${
-                  isSubmitted && errors.country ? "ring-2 ring-red-500" : ""
-                }`}
+                className={`form-input !bg-[#EEEEEE] !text-[#232223] ${isSubmitted && errors.country ? "ring-2 ring-red-500" : ""
+                  }`}
                 placeholder="Country"
               />
               {isSubmitted && errors.country && (
@@ -753,6 +789,21 @@ const ApplicationForm = ({ jobData, theme }) => {
             </div>
           </div>
 
+          {/* GitHub */}
+          <div>
+            <label className="block career-lable mb-1.5 fl3-1">
+              GitHub Profile URL <span className="text-gray-400 text-sm ml-2 font-normal">(Boosts AI Screening Priority)</span>
+            </label>
+            <input
+              name="githubProfile"
+              type="url"
+              value={formData.githubProfile}
+              onChange={handleChange}
+              className="form-input !bg-[#EEEEEE] !text-[#232223]"
+              placeholder="https://github.com/username"
+            />
+          </div>
+
           {/* How did you hear about us */}
           <div>
             <label className="block career-lable mb-1.5 fl3-1">
@@ -782,7 +833,7 @@ const ApplicationForm = ({ jobData, theme }) => {
           <div>
             <label className="block career-lable mb-1.5 fl3-1">
               Do you have the legal right to work in the country for which you
-              are applying?
+              are applying? <span className="text-red-500">*</span>
             </label>
             <Select
               name="workPermit"
@@ -822,31 +873,73 @@ const ApplicationForm = ({ jobData, theme }) => {
 
           {/* CV Upload */}
           <div className="flex md:flex-row flex-col items-center gap-3">
-            <span className="career-lable fl3-1">Attach File:</span>
-            <label
-              htmlFor="cv-upload"
-              className="bg-[#D9D9D9] !text-[#232223] px-4 py-1.5 border border-[#b7b7b7] text-gray-900 text-base cursor-pointer transition hover:bg-[#cfcfcf] rounded-[10px]"
-            >
-              Choose File
-              <input
-                id="cv-upload"
-                type="file"
-                accept=".pdf,.doc,.docx"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-            </label>
-            <span className="career-lable">
-              {formData.cv ? formData.cv.name : "No file Chosen*"}
+            <span className="career-lable fl3-1">
+              Attach File <span className="text-red-500">*</span>:
             </span>
+            {!formData.cv ? (
+              <label
+                htmlFor="cv-upload"
+                className={`flex items-center gap-2 bg-[#D9D9D9] !text-[#232223] px-4 py-1.5 border border-[#b7b7b7] text-gray-900 text-base cursor-pointer transition hover:bg-[#cfcfcf] rounded-[10px] ${isUploading ? "opacity-75 cursor-wait" : ""
+                  }`}
+              >
+                {isUploading ? (
+                  <>
+                    <svg className="animate-spin h-4 w-4 text-gray-900" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Uploading...
+                  </>
+                ) : (
+                  "Choose File"
+                )}
+                <input
+                  id="cv-upload"
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  onChange={handleFileChange}
+                  className="hidden"
+                  disabled={isUploading}
+                />
+              </label>
+            ) : (
+              <div className="flex items-center gap-3">
+                <span className="bg-[#e2e8f0] px-3 py-1.5 border border-[#cbd5e1] text-gray-800 text-sm rounded-[5px] flex items-center gap-2 break-all max-w-[200px] md:max-w-xs shadow-sm shadow-[#ffffff10]">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-green-600 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  </svg>
+                  <span className="truncate">{formData.cv.name}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, cv: null })}
+                  className="text-red-500 hover:text-red-700 text-sm font-medium transition"
+                  title="Remove file"
+                >
+                  Remove
+                </button>
+              </div>
+            )}
+            {!formData.cv && (
+              <span className="career-lable ml-1 opacity-70">
+                No file Chosen*
+              </span>
+            )}
             {isSubmitted && errors.cv && (
-              <p className="text-red-500 text-base">{errors.cv}</p>
+              <p className="text-red-500 text-base ml-2">{errors.cv}</p>
             )}
           </div>
 
           {/* Submit Button */}
           <div className="flex flex-col items-center gap-3 pt-2 text-center md:mt-8 mt-6">
-            <button type="submit" className="gradient-bg-btn">
+            <button
+              type="submit"
+              disabled={!isFormValid()}
+              className={`transition-colors duration-300 ${!isFormValid()
+                ? "bg-gray-400 text-white px-8 py-2 rounded-[6px] cursor-not-allowed text-[14px] md:text-[16px]"
+                : "gradient-bg-btn hover:opacity-90"
+                }`}
+            >
               Submit Application
             </button>
 

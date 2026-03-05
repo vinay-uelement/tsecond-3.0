@@ -1,5 +1,28 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID || "your-tenant-id";
+import { buildApiUrl, getTenantId, getTenantSlug } from "../utils/runtimeEnv";
+
+const getTenantContext = () => {
+  const slug = (getTenantSlug() || "").trim();
+  if (slug) {
+    return { slug, tenantId: "" };
+  }
+
+  const tenantId = (getTenantId() || "").trim();
+  return { slug: "", tenantId };
+};
+
+const buildHeaders = ({ slug, tenantId }) => {
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  if (slug) {
+    headers["X-Tenant-Slug"] = slug;
+  } else if (tenantId) {
+    headers["X-Tenant-Id"] = tenantId;
+  }
+
+  return headers;
+};
 
 /**
  * Fetch active testimonials from the API
@@ -7,25 +30,29 @@ const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID || "your-tenant-id";
  */
 export async function getActiveTestimonials() {
   try {
-    const response = await fetch(
-      `${API_BASE_URL}/testimonials?tenant_id=${TENANT_ID}`,
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Tenant-Id": TENANT_ID,
-        },
-        cache: "no-store", // Always fetch fresh data
-      },
-    );
+    const tenantContext = getTenantContext();
+    const params = new URLSearchParams();
+    if (tenantContext.slug) {
+      params.set("slug", tenantContext.slug);
+    } else if (tenantContext.tenantId) {
+      params.set("tenant_id", tenantContext.tenantId);
+    }
+    const query = params.toString();
+    const url = buildApiUrl(`/testimonials${query ? `?${query}` : ""}`);
+
+    const response = await fetch(url, {
+      method: "GET",
+      headers: buildHeaders(tenantContext),
+      cache: "no-store",
+    });
 
     if (!response.ok) {
-      throw new Error(`Failed to fetch testimonials: ${response.statusText}`);
+      throw new Error(`Request failed for ${url} with status ${response.status}`);
     }
 
     const data = await response.json();
     console.log("✅ Testimonials loaded from API:", data.length);
-    return data;
+    return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error("❌ Error fetching testimonials:", error);
     return []; // Return empty array on error
