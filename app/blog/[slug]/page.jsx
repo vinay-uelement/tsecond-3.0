@@ -1,149 +1,143 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { blogData } from "@/data/blogs";
+import { fetchBlogBySlug } from "@/services/publicBlogService";
 import BlogDetail from "@/components/blog/BlogDetails";
 import PageLoader2 from "@/components/global/PageLoader2";
 
-// Site configuration
 const SITE_URL = "https://tsecond.ai";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/blogOPT/blog-image.webp`;
 const PUBLISHER_LOGO = `${SITE_URL}/contact/tsecond-office-1.webp`;
 
-// Blog post data sources
-const BLOG_SOURCES = ["blogmain", "articles", "topBlogs", "recommendations"];
+// Maps API shape → shape BlogDetail expects
+const transformBlogDetail = (blog) => ({
+  id: blog.id,
+  slug: blog.slug,
+  title: blog.title || "",
+  description: blog.excerpt || "",
+  image: blog.cover_image_url || "",
+  BreadcrumbTitle: blog.breadcrumb_title || blog.title || "",
+  tags: blog.tags || [],
+  reading_time: blog.reading_time || "",
+  whitepaperurl: blog.whitepaperurl || null,
+  issource: blog.issource || false,
+  date: blog.published_at
+    ? new Date(blog.published_at).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "",
+  author: {
+    name: blog.author_name || "",
+    role: blog.author_role || "",
+    avatar: blog.author_avatar || "",
+  },
+  content: {
+    introduction: blog.introduction || [],
+    keyAdvantages: blog.key_advantages
+      ? {
+          title: blog.key_advantages.title || "",
+          points:
+            blog.key_advantages.features || 
+            blog.key_advantages.points || 
+            [],
+        }
+      : null,
+    continuation: blog.continuation || [],
+  },
+});
 
-// Find blog post by slug across all data sources
-function getPostBySlug(slug) {
-  const sources = BLOG_SOURCES.map((key) => blogData[key]).filter(Boolean);
-
-  for (const arr of sources) {
-    const found = arr.find((p) => p.slug === slug);
-    if (found) return found;
-  }
-
-  return null;
-}
-
-// Build JSON-LD structured data for blog post
 function buildBlogPostingSchema(post) {
   const postUrl = `${SITE_URL}/blog/${post.slug}`;
-  const imageUrl = post.image ? `${SITE_URL}${post.image}` : DEFAULT_OG_IMAGE;
-
-  const publishedDate = new Date(post.date).toISOString();
-  const modifiedDate = post.content?.updatedAt
-    ? new Date(post.content.updatedAt).toISOString()
-    : publishedDate;
+  const imageUrl = post.image || DEFAULT_OG_IMAGE;
+  const publishedDate = post.date
+    ? new Date(post.date).toISOString()
+    : new Date().toISOString();
 
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": postUrl,
-    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     headline: post.title,
     description: post.description,
     image: imageUrl,
-    author: {
-      "@type": "Person",
-      name: post.author?.name || "Tsecond",
-    },
+    author: { "@type": "Person", name: post.author?.name || "Tsecond" },
     publisher: {
       "@type": "Organization",
       name: "Tsecond",
-      logo: {
-        "@type": "ImageObject",
-        url: PUBLISHER_LOGO,
-      },
+      logo: { "@type": "ImageObject", url: PUBLISHER_LOGO },
     },
     datePublished: publishedDate,
-    dateModified: modifiedDate,
+    dateModified: publishedDate,
   };
 }
 
-// Generate metadata for SEO
 export async function generateMetadata({ params }) {
   const { slug } = await params;
 
-  const post = getPostBySlug(slug);
+  try {
+    const raw = await fetchBlogBySlug(slug);
+    const post = transformBlogDetail(raw);
 
-  if (!post) {
+    const url = `${SITE_URL}/blog/${post.slug}`;
+    const ogImage = post.image || DEFAULT_OG_IMAGE;
+    const description =
+      post.description || post.content?.introduction?.[0]?.slice(0, 160) || "";
+
+    return {
+      title: `${post.title} | Tsecond`,
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        title: `${post.title} | Tsecond`,
+        description,
+        url,
+        siteName: "Tsecond",
+        images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
+        locale: "en_US",
+        type: "article",
+        article: {
+          publishedTime: post.date ? new Date(post.date).toISOString() : "",
+          authors: [post.author?.name || "Tsecond"],
+          tags: post.tags || [],
+        },
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${post.title} | Tsecond`,
+        description,
+        images: [ogImage],
+      },
+      robots: { index: true, follow: true },
+    };
+  } catch {
     return {
       title: "Not found | Tsecond",
       robots: { index: false, follow: false },
     };
   }
-
-  const url = `${SITE_URL}/blog/${post.slug}`;
-  const ogImage = post.image ? `${SITE_URL}${post.image}` : DEFAULT_OG_IMAGE;
-
-  const description =
-    post.description ||
-    (post.content?.introduction?.[0] || "").slice(0, 160);
-
-  const publishedTime = new Date(post.date).toISOString();
-  const modifiedTime = post.content?.updatedAt
-    ? new Date(post.content.updatedAt).toISOString()
-    : publishedTime;
-
-  return {
-    title: `${post.title} | Tsecond`,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: `${post.title} | Tsecond`,
-      description,
-      url,
-      siteName: "Tsecond",
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-      locale: "en_US",
-      type: "article",
-      article: {
-        publishedTime,
-        modifiedTime,
-        authors: [post.author?.name || "Tsecond"],
-        tags: post.tags || [],
-      },
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${post.title} | Tsecond`,
-      description,
-      images: [ogImage],
-    },
-    robots: post.draft
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
-  };
 }
 
-
-// Blog Detail Page Component
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
 
-  const post = getPostBySlug(slug);
-
-  if (!post) {
+  let post;
+  try {
+    const raw = await fetchBlogBySlug(slug);
+    if (!raw) return notFound();
+    post = transformBlogDetail(raw);
+  } catch {
     return notFound();
   }
 
-  const blogPostingSchema = buildBlogPostingSchema(post);
+  const schema = buildBlogPostingSchema(post);
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-
       <Suspense fallback={<PageLoader2 />}>
         <BlogDetail post={post} />
       </Suspense>

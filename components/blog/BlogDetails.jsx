@@ -14,7 +14,6 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/autoplay";
 
-
 // Swiper configuration
 const SWIPER_CONFIG = {
   speed: 600,
@@ -83,7 +82,11 @@ const BlogHeader = ({ blog, onShare }) => (
         className="flex flex-col items-center gap-1.5 sm:gap-2 text-[var(--muted)] hover:text-purple-600 transition-colors fl4"
         onClick={onShare}
       >
-        <img src="/blog/forward.svg" alt="Share" className="size-7 md:size-10" />
+        <img
+          src="/blog/forward.svg"
+          alt="Share"
+          className="size-7 md:size-10"
+        />
         <span>Share</span>
       </button>
     </div>
@@ -133,7 +136,7 @@ const KeyAdvantagesSection = ({ keyAdvantages, isMounted }) => {
     const containerWidth = swiper.wrapperEl?.clientWidth || 0;
     const totalSlidesWidth = Array.from(swiper.slides).reduce(
       (total, slide) => total + slide.offsetWidth,
-      0
+      0,
     );
 
     setShowControls(totalSlidesWidth > containerWidth);
@@ -369,27 +372,19 @@ const ArticleFooter = ({ blog }) => (
 );
 
 // Main Blog Detail Component
-export default function BlogDetail() {
+export default function BlogDetail({ post }) {
+  // ← accepts post as prop
   const [isMounted, setIsMounted] = useState(false);
-  const params = useParams();
-  const slug = params.slug;
 
-  // Get blog post from all sources
-  const allBlogs = [
-    ...blogData.blogmain,
-    ...blogData.articles,
-    ...blogData.topBlogs,
-  ];
-  const blog = allBlogs.find((b) => b.slug === slug);
+  const blog = post; // ✅ use prop directly
+  console.log("blog data:", blog);
 
-  // Handle share functionality
   const handleShare = async () => {
     const shareData = {
       title: blog.title,
-      text: blog.excerpt || "Check out this post!",
+      text: blog.description || "Check out this post!",
       url: window.location.href,
     };
-
     try {
       if (navigator.share) {
         await navigator.share(shareData);
@@ -401,12 +396,10 @@ export default function BlogDetail() {
     }
   };
 
-  // Set mounted state
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  // Show 404 if blog not found
   if (!blog) {
     return (
       <div className="container-padding section-block-padding text-center">
