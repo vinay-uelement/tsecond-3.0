@@ -109,8 +109,7 @@ export default function Hero3() {
   useEffect(() => {
     async function loadHeroMedia() {
       try {
-        const slug = "admin-1765795496951";
-        const data = await heroService.getActiveHeroSections(slug);
+        const data = await heroService.getActiveHeroSections();
         const transformed = transformHeroData(data);
 
         console.log("Fetched hero media:", transformed);

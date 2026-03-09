@@ -13,6 +13,7 @@ import LandingLoader from "@/components/global/LandingLoader";
 import { ThemeProvider } from "@/components/global/ThemeProvider";
 import { CountryProvider } from "@/utils/CountryContext";
 import Footer from "@/components/global/Footer";
+import { getActiveTheme } from "@/services/themeService";
 
 // Site configuration
 const DEFAULT_SITE_URL = "https://tsecond.ai";
@@ -203,9 +204,16 @@ const getSiteNavigationSchema = () => ({
   ],
 });
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+
+  const activeTheme = await getActiveTheme();
+  const themeName = activeTheme?.name || "light";      
+  
+  // console.log("Theme name applied:", themeName);
+
   // Runtime environment variables for client-side access
   const runtimeEnv = {
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || "",
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || "",
     NEXT_PUBLIC_INTERNAL_SECRET:
       process.env.NEXT_PUBLIC_INTERNAL_SECRET ||
@@ -213,6 +221,8 @@ export default function RootLayout({ children }) {
       "",
     NEXT_PUBLIC_RECAPTCHA_SITE_KEY:
       process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "",
+    NEXT_PUBLIC_TENANT_SLUG: process.env.NEXT_PUBLIC_TENANT_SLUG || "",
+    NEXT_PUBLIC_TENANT_ID: process.env.NEXT_PUBLIC_TENANT_ID || "",
   };
 
   const runtimeEnvScript = `window.__ENV__ = Object.assign({}, window.__ENV__, ${JSON.stringify(
@@ -253,7 +263,7 @@ export default function RootLayout({ children }) {
         <RecaptchaProvider>
           <CountryProvider>
             <ClientLayoutWrapper>
-              <ThemeProvider>
+              <ThemeProvider initialTheme={themeName}>
                 {/* Navigation */}
                 <LandingLoader />
                 <Suspense fallback={<div style={{ height: "64px" }} />}>

@@ -1,24 +1,56 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
-const TENANT_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG || "admin-1765795496951";
+import { buildApiUrl, getTenantId, getTenantSlug } from "../utils/runtimeEnv";
+
+const getTenantContext = (tenantIdOverride = "") => {
+  const slug = (getTenantSlug() || "").trim();
+  if (slug) {
+    return { slug, tenantId: "" };
+  }
+
+  const tenantId = (tenantIdOverride || getTenantId() || "").trim();
+  return { slug: "", tenantId };
+};
+
+const buildHeaders = ({ slug, tenantId }) => {
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  if (slug) {
+    headers["X-Tenant-Slug"] = slug;
+  } else if (tenantId) {
+    headers["X-Tenant-Id"] = tenantId;
+  }
+
+  return headers;
+};
+
+const buildPartnershipUrl = (tenantContext) => {
+  const params = new URLSearchParams();
+  if (tenantContext.slug) {
+    params.set("slug", tenantContext.slug);
+  } else if (tenantContext.tenantId) {
+    params.set("tenant_id", tenantContext.tenantId);
+  }
+  const query = params.toString();
+  return buildApiUrl(`/partnerships/active${query ? `?${query}` : ""}`);
+};
 
 export const partnershipService = {
   async getActivePartnerships() {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/partnerships/active`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Tenant-Slug": TENANT_SLUG, // ✅ Use slug instead of ID
-          },
-          signal: AbortSignal.timeout(10000),
-        }
-      );
+      const tenantContext = getTenantContext();
+      const url = buildPartnershipUrl(tenantContext);
+
+      const response = await fetch(url, {
+        method: "GET",
+        headers: buildHeaders(tenantContext),
+        signal: AbortSignal.timeout(10000),
+      });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(
+          `Request failed for ${url} with status ${response.status}`,
+        );
       }
 
       const data = await response.json();
@@ -27,6 +59,30 @@ export const partnershipService = {
       return Array.isArray(data) ? data : [];
     } catch (error) {
       console.error("Error fetching partnerships:", error);
+      return [];
+    }
+  },
+
+  async getAllPartnerships(tenantId) {
+    try {
+      const tenantContext = getTenantContext(tenantId);
+      const url = buildPartnershipUrl(tenantContext);
+      const response = await fetch(url, {
+        method: "GET",
+        headers: buildHeaders(tenantContext),
+        signal: AbortSignal.timeout(10000),
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          `Request failed for ${url} with status ${response.status}`,
+        );
+      }
+
+      const data = await response.json();
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      console.error("Error fetching all partnerships:", error);
       return [];
     }
   },

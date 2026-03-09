@@ -21,17 +21,53 @@ const readValue = (key, fallback = "") => {
 const trimTrailingSlash = (value) =>
   typeof value === "string" ? value.replace(/\/+$/, "") : value;
 
+const looksLikeAdminUiUrl = (value = "") => {
+  if (typeof value !== "string" || !value) return false;
+  try {
+    const parsed = new URL(value);
+    const isLocalhost =
+      parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
+    return isLocalhost && parsed.port === "4000";
+  } catch {
+    return false;
+  }
+};
+
 const defaultApiBase =
   (typeof process !== "undefined" && process.env?.NODE_ENV === "production"
     ? ""
     : "http://localhost:5000") || "";
 
-const resolveApiBaseUrl = () =>
-  trimTrailingSlash(readValue("NEXT_PUBLIC_API_BASE_URL", defaultApiBase));
+const resolveApiBaseUrl = () => {
+  // Prefer NEXT_PUBLIC_API_URL (gateway endpoint) over NEXT_PUBLIC_API_BASE_URL
+  // because older setups sometimes point API_BASE_URL to admin UI (:4000).
+  const fromApiUrl = trimTrailingSlash(readValue("NEXT_PUBLIC_API_URL", ""));
+  const fromApiBaseUrl = trimTrailingSlash(
+    readValue("NEXT_PUBLIC_API_BASE_URL", ""),
+  );
+
+  if (fromApiUrl && !looksLikeAdminUiUrl(fromApiUrl)) {
+    return fromApiUrl;
+  }
+
+  if (fromApiBaseUrl && !looksLikeAdminUiUrl(fromApiBaseUrl)) {
+    return fromApiBaseUrl;
+  }
+
+  return trimTrailingSlash(defaultApiBase);
+};
 
 export const getApiBaseUrl = () => resolveApiBaseUrl();
 
 export const API_BASE_URL = getApiBaseUrl();
+
+export const getTenantSlug = () => readValue("NEXT_PUBLIC_TENANT_SLUG", "");
+
+export const TENANT_SLUG = getTenantSlug();
+
+export const getTenantId = () => readValue("NEXT_PUBLIC_TENANT_ID", "");
+
+export const TENANT_ID = getTenantId();
 
 export const getInternalSecret = () =>
   readValue(

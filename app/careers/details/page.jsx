@@ -1,21 +1,23 @@
 import { Suspense } from "react";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import PageLoader2 from "@/components/global/PageLoader2";
 import CareerDetails from "@/components/careers/CareerDetails";
-import { fetchCareerById } from "@/services/careersService";
+import { fetchPublicCareerById } from "@/services/publicCareersService";
 
 // Site configuration
 const SITE_URL = "https://tsecond.ai";
 const OG_IMAGE = `${SITE_URL}/contactOPT/tsecond-office-1.webp`;
 
-// Build JSON-LD structured data for the job posting
+const getJobById = cache(async (id) => fetchPublicCareerById(id));
+
 function buildJobPostingSchema(job, url) {
   // Parse description if it's JSON
-  let description = '';
   try {
-    const desc = typeof job.description === 'string' 
-      ? JSON.parse(job.description) 
-      : job.description;
+    const desc =
+      typeof job.description === "string"
+        ? JSON.parse(job.description)
+        : job.description;
     description = desc.summary || job.title;
   } catch {
     description = job.description || job.title;
@@ -33,7 +35,8 @@ function buildJobPostingSchema(job, url) {
     title: job.title,
     description: cleanDescription,
     datePosted: job.createdAt || new Date().toISOString(),
-    employmentType: job.employmentType?.toUpperCase().replace('-', '_') || "FULL_TIME",
+    employmentType:
+      job.employmentType?.toUpperCase().replace("-", "_") || "FULL_TIME",
     hiringOrganization: {
       "@type": "Organization",
       name: "Tsecond",
@@ -54,8 +57,9 @@ function buildJobPostingSchema(job, url) {
 
 // Generate metadata for SEO
 export async function generateMetadata({ searchParams }) {
-  const params = await searchParams;
-  const id = params?.id;
+  const params = await searchParams; // unwraping the promise
+  const id = params?.id ? String(params.id) : "";
+  const job = await getJobById(id);
 
   if (!id) {
     return {
@@ -70,13 +74,14 @@ export async function generateMetadata({ searchParams }) {
 
     const url = `${SITE_URL}/careers/details?id=${id}`;
     const title = `${job.title} | Careers at Tsecond`;
-    
+
     // Parse description
     let description = job.title;
     try {
-      const desc = typeof job.description === 'string' 
-        ? JSON.parse(job.description) 
-        : job.description;
+      const desc =
+        typeof job.description === "string"
+          ? JSON.parse(job.description)
+          : job.description;
       description = desc.summary || job.title;
     } catch {
       description = job.description || job.title;
@@ -103,7 +108,7 @@ export async function generateMetadata({ searchParams }) {
       robots: { index: true, follow: true },
     };
   } catch (error) {
-    console.error('Error generating metadata:', error);
+    console.error("Error generating metadata:", error);
     return {
       title: "Career Details | Tsecond",
       description: "Job not found.",
@@ -115,20 +120,8 @@ export async function generateMetadata({ searchParams }) {
 // Career Details Page Component
 export default async function CareerDetailsPage({ searchParams }) {
   const params = await searchParams;
-  const id = params?.id;
-
-  if (!id) {
-    return notFound();
-  }
-
-  let job = null;
-  
-  try {
-    job = await fetchCareerById(id);
-  } catch (error) {
-    console.error('Failed to fetch job:', error);
-    return notFound();
-  }
+  const id = params?.id ? String(params.id) : "";
+  const job = await getJobById(id);
 
   if (!job) {
     return notFound();
@@ -145,7 +138,7 @@ export default async function CareerDetailsPage({ searchParams }) {
       />
 
       <Suspense fallback={<PageLoader2 />}>
-        <CareerDetails />
+        <CareerDetails jobData={job} />
       </Suspense>
     </main>
   );

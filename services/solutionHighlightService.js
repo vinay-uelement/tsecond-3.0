@@ -1,6 +1,28 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
-const TENANT_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG || "admin-1765795496951";
+import { buildApiUrl, getTenantId, getTenantSlug } from "../utils/runtimeEnv";
+
+const getTenantContext = () => {
+  const slug = (getTenantSlug() || "").trim();
+  if (slug) {
+    return { slug, tenantId: "" };
+  }
+
+  const tenantId = (getTenantId() || "").trim();
+  return { slug: "", tenantId };
+};
+
+const buildHeaders = ({ slug, tenantId }) => {
+  const headers = {
+    "Content-Type": "application/json",
+  };
+
+  if (slug) {
+    headers["X-Tenant-Slug"] = slug;
+  } else if (tenantId) {
+    headers["X-Tenant-Id"] = tenantId;
+  }
+
+  return headers;
+};
 
 /**
  * Fetch active solution highlights from the API
@@ -8,24 +30,33 @@ const TENANT_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG || "admin-1765795496951"
  */
 export async function getActiveSolutionHighlights() {
   try {
-    const response = await fetch(`${API_BASE_URL}/solution-highlights/active`, {
+    const tenantContext = getTenantContext();
+    const params = new URLSearchParams();
+    if (tenantContext.slug) {
+      params.set("slug", tenantContext.slug);
+    } else if (tenantContext.tenantId) {
+      params.set("tenant_id", tenantContext.tenantId);
+    }
+    const query = params.toString();
+    const url = buildApiUrl(
+      `/solution-highlights/active${query ? `?${query}` : ""}`,
+    );
+
+    const response = await fetch(url, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Tenant-Slug": TENANT_SLUG, // ✅ Use slug instead of ID
-      },
+      headers: buildHeaders(tenantContext),
       cache: "no-store",
     });
 
     if (!response.ok) {
       throw new Error(
-        `Failed to fetch solution highlights: ${response.statusText}`,
+        `Request failed for ${url} with status ${response.status}`,
       );
     }
 
     const data = await response.json();
     console.log("✅ Solution highlights loaded from API:", data.length);
-    return data;
+    return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error("❌ Error fetching solution highlights:", error);
     return [];
