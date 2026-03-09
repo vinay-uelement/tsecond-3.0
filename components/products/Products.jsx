@@ -413,7 +413,7 @@ const CategorySection = ({ category, products }) => {
     };
 
     return (
-        <div className="container-padding section-block-top bg-[var(--default)]">
+        <div className="container-padding section-block-top bg-surfaceAlt">
             <div className="flex items-center justify-between text-center md:text-start mb-6">
                 <h2 className="fl1 !w-full !text-white">{category}</h2>
 
@@ -571,7 +571,7 @@ const StandardCard = ({ product }) => {
 
                 <div className="flex justify-center">
                     <button
-                        className="card-btn"
+                        className="card-btn border border-secondary! text-secondary!"
                         onClick={() => router.push(product.link)}
                     >
                         Know more
@@ -625,7 +625,7 @@ const DriveCard = ({ product }) => {
 
                 <div className="flex justify-center">
                     <button
-                        className="card-btn"
+                        className="card-btn border border-secondary! text-secondary!"
                         onClick={() => router.push(product.link)}
                     >
                         Know more

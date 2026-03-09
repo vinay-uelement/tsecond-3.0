@@ -285,7 +285,7 @@ const TechnicalSpecifications = ({ specifications }) => {
   if (!specifications) return null;
 
   return (
-    <section className="w-full container-padding min-h-[450px] bg-[var(--default)] py-10 md:pb-16 3xl:pb-20">
+    <section className="w-full container-padding min-h-[450px] bg-surfaceAlt rounded-sm py-10 md:pb-16 3xl:pb-20">
       <h4 className="fl1 !text-white mb-4 md:mb-6 3xl:mb-8">
         Technical Specifications
       </h4>
