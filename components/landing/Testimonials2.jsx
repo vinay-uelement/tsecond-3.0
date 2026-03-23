@@ -73,7 +73,7 @@ const GRADIENT_DIVIDER_STYLE = {
 
 // Testimonial Card Component
 const TestimonialCard = ({ testimonial }) => (
-  <div className="bg-[#161F33] rounded-[10px] p-6 flex flex-col gap-6 w-full h-full md:min-h-[300px] transition-all hover-glow-card">
+  <div className="border-[0.5px] border-secondary/50 bg-surface/10 backdrop-blur-xl rounded-[10px] p-6 flex flex-col gap-6 w-full h-full md:min-h-[300px] transition-all hover-glow-card">
     {/* Header with Name & Designation */}
     <div className="flex items-start justify-between flex-shrink-0 pb-6 relative">
       <div className="flex items-center gap-3">
@@ -200,7 +200,7 @@ export default function Testimonials2() {
 
   return (
     <section
-      className="container-padding section-block-padding relative bg-[var(--default)]"
+      className="container-padding section-block-padding relative bg-surfaceAlt"
       id="testimonials"
       style={{ color: "var(--foreground)" }}
     >

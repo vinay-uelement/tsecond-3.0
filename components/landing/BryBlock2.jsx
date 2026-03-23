@@ -356,7 +356,7 @@ export default function BryBlock2() {
 
   return (
     <div
-      className="bg-[#ffffff] text-[var(--foreground)] section-block-padding container-padding overflow-hidden"
+      className="text-[#232223] bg-[linear-gradient(180deg,white_30%,#0f1727_70%)] section-block-padding container-padding overflow-hidden"
       id="product"
     >
       <div className="relative" style={{ overflow: "visible" }}>

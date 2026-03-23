@@ -14,7 +14,7 @@ export default function IndustriesContent({
   
   return (
     <section className="bg-tertiary-gredient section-block-padding container-padding pt-0">
-      <div className="w-full items-stretch flex md:flex-row flex-col-reverse gap-8 md:gap-16 bg-(--default) p-6">
+      <div className="w-full items-stretch flex md:flex-row flex-col-reverse gap-8 md:gap-16 bg-surfaceAlt rounded-sm p-6">
         {/* Left: image card */}
         <div className="flex flex-col justify-center h-full md:w-1/2 w-full">
           <div className="title-content-gap">

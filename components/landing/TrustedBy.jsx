@@ -61,11 +61,11 @@ export default function TrustedBy() {
   if (!isMounted) {
     return (
       <section
-        className="w-full container-padding section-block-top bg-[var(--default)] transition-colors duration-300"
+        className="w-full container-padding section-block-top transition-colors duration-300"
         id="partners"
       >
-        <div className="w-full">
-          <h1 className="text-left fl1 mb-6 md:mb-8 3xl:mb-10 !text-white">
+        <div className="w-full bg-surfaceAlt!">
+          <h1 className="text-left fl1 mb-6 md:mb-8 3xl:mb-10">
             Partnerships & Associations
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-10 lg:gap-12 3xl:gap-16 lg:grid lg:grid-cols-7">
@@ -92,12 +92,12 @@ export default function TrustedBy() {
 
   return (
     <section
-      className="w-full container-padding section-block-top bg-[var(--default)] transition-colors duration-300"
+      className="w-full container-padding transition-colors bg-surfaceAlt duration-300"
       id="partners"
     >
-      <div className="w-full">
+      <div className="w-full py-10 px-4 rounded-md">
         {/* Section Heading */}
-        <h1 className="text-left fl1 mb-6 md:mb-8 3xl:mb-10 !text-white">
+        <h1 className="text-left text-white fl1 mb-6 md:mb-8 3xl:mb-10">
           Partnerships & Associations
         </h1>
 

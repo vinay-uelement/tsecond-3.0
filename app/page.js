@@ -34,12 +34,12 @@ export default function Home() {
 
   return (
     <main className="">
-      <div className="relative overflow-hidden hero-gradient bg-white">
-        <div className="relative">
+      <div className="relative overflow-hidden">
+        <div className="relative mx-3 overflow-hidden rounded-2xl">
           {/* <div className="bg-gradient-to-r from-[#53535300] via-[#1D377B99] to-[#113369] inset-0 absolute"></div> */}
           <Hero />
         </div>
-        <div className="container-padding section-block-top">
+        <div className="mx-4">
           <OurMission />
           <PioneerAI />
         </div>

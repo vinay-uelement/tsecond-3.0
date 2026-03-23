@@ -14,6 +14,7 @@
 
   /* Default Theme (Dark - #0f1727 bg with white text) */
   --color:#ffffff;
+  --color-secondary:#232223;
   --background: #0f1727;
   --foreground: #ffffff;
   --card: #1e2939;
@@ -66,9 +67,10 @@
 }
 
 [data-theme="light"] {
-  --color: #000;
+  --color: #232223;
+  --color-secondary:#fff;
   --background: #ffffff;
-  --foreground: #232323;
+  --foreground: #0f1727;
   --card: #f0f0f0;
   --muted: #555555;
   --navbar-bg: #ffffff;
@@ -105,6 +107,7 @@
 
 [data-theme="dark"] {
   --color:#ffffff;
+  --color-secondary:#232223;
   --background: #0f1727;
   --foreground: #ffffff;
   --card: #1e2939;
@@ -330,6 +333,12 @@
   --font-inter-regular: "InterRegular", sans-serif;
   --font-inter-medium: "InterMedium", sans-serif;
   --font-sora-bold: "SoraBold", sans-serif;
+
+  /* color */
+  --color-primary:var(--color);
+  --color-secondary:var(--color-secondary);
+  --color-surface:var(--background);
+  --color-surfaceAlt:var(--foreground);
 }
 
 /* Utilities */
@@ -387,27 +396,27 @@ body {
 }
 
 .fl1 {
-  @apply text-[20px] leading-[1.15] md:text-[26px] xl:text-[28px] 3xl:text-[32px] font-sora-bold text-[#232323];
+  @apply text-[20px] leading-[1.15] md:text-[26px] xl:text-[28px] 3xl:text-[32px] font-sora-bold ;
 }
 
 .fl2 {
-  @apply font-inter-semibold md:text-[22px] xl:text-[24px] 3xl:text-[26px] text-[16px] text-[#232323];
+  @apply font-inter-semibold md:text-[22px] xl:text-[24px] 3xl:text-[26px] text-[16px] ;
 }
 
 .fl2-1 {
-  @apply font-inter-semibold md:text-[26px] text-[16px] text-[#232323];
+  @apply font-inter-semibold md:text-[26px] text-[16px] ;
 }
 
 .fl3 {
-  @apply font-inter-medium md:text-[16px] xl:text-[18px] 3xl:text-[20px] text-[14px] text-[#232323] leading-[1.2] md:leading-[1.4];
+  @apply font-inter-medium md:text-[16px] xl:text-[18px] 3xl:text-[20px] text-[14px]  leading-[1.2] md:leading-[1.4];
 }
 
 .fl3-1 {
-  @apply font-inter-medium md:text-[16px] text-[12px] text-[#232323] leading-[1.2] md:leading-[1.4];
+  @apply font-inter-medium md:text-[16px] text-[12px]  leading-[1.2] md:leading-[1.4];
 }
 
 .fl4 {
-  @apply font-inter-light md:text-[14px] text-[12px] text-[#232323];
+  @apply font-inter-light md:text-[14px] text-[12px] ;
 }
 
 .gradient-btn-wrapper {
@@ -462,6 +471,20 @@ body {
   background-clip: text;
   /* for Firefox */
   color: transparent;
+}
+
+.glass {
+  @apply text-transparent bg-white/10 bg-clip-text;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  -webkit-text-stroke: 0.8px rgba(255,255,255,0.45);
+
+  /* realistic glass depth */
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.6),
+    0 4px 12px rgba(255,255,255,0.25);
 }
 
 .grecaptcha-badge {

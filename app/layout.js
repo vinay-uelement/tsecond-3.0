@@ -207,7 +207,7 @@ const getSiteNavigationSchema = () => ({
 export default async function RootLayout({ children }) {
 
   const activeTheme = await getActiveTheme();
-  const themeName = activeTheme?.name || "black";      
+  const themeName = activeTheme?.name || "light";      
   
   // console.log("Theme name applied:", themeName);
 

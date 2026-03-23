@@ -40,8 +40,10 @@ const GRADIENT_TEXT_STYLE = {
 const StepItem = ({ step, index, isLastStep = false }) => (
   <div className="flex flex-col flex-1 relative z-10 items-center justify-center md:px-2 w-full md:w-auto text-[var(--black-white)]">
     {/* Background number */}
-    <div className="absolute top-0 left-1/2 -translate-x-1/2 z-5 text-[6rem] sm:text-[7rem] font-bold text-[#eeeeee] pointer-events-none -mt-[5rem] -ml-[2.5rem]">
-      {index + 1}
+    <div className="absolute top-0 left-1/2 -translate-x-1/2 z-5 text-[6rem] sm:text-[7rem] font-bold text-secondary pointer-events-none -mt-[5rem] -ml-[2.5rem]">
+      <span className="glass">
+        {index + 1}
+        </span>
     </div>
 
     {/* Icon */}
@@ -66,7 +68,7 @@ const StepItem = ({ step, index, isLastStep = false }) => (
         className="w-[21vw] absolute top-15 left-1/2 -z-10"
         style={{
           height: "0px",
-          borderTop: "3px dotted #80808020",
+          borderTop: "3px dashed",
           zIndex: 0,
         }}
       />
@@ -78,10 +80,10 @@ const MobileStepItem = ({ step, index, customPositioning = {} }) => (
   <div className="flex flex-col items-center flex-1 max-w-[140px] relative">
     {/* Background number */}
     <div
-      className="absolute top-0 left-1/2 -translate-x-1/2 z-5 text-[6rem] sm:text-[7rem] font-bold text-[#eeeeee] pointer-events-none"
+      className="absolute top-0 left-1/2 -translate-x-1/2 z-5 text-[6rem] sm:text-[7rem] font-bold pointer-events-none"
       style={customPositioning}
     >
-      {index + 1}
+     {index + 1}
     </div>
 
     {/* Icon */}
@@ -107,7 +109,7 @@ const MobileStepItem = ({ step, index, customPositioning = {} }) => (
 export default function PioneerAI() {
   return (
     <div
-      className="w-full flex flex-col items-center justify-center px-4 bg-white"
+      className="w-full flex flex-col items-center justify-center px-4 bg-[#cad2e3] text-black! rounded-b-md"
       id="pioneer"
     >
       {/* Section Title */}

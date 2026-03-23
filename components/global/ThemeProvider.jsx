@@ -7,7 +7,7 @@ const ThemeContext = createContext({
   setTheme: () => {},
 });
 
-export function ThemeProvider({ children, initialTheme = "dark" }) {
+export function ThemeProvider({ children, initialTheme = "light" }) {
   // initialTheme comes from server (layout.js) — no flash ✅
   const [theme, setTheme] = useState(initialTheme);
 

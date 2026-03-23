@@ -465,10 +465,10 @@ const CategorySection = ({ category, products }) => {
     swiper.navigation.update();
   };
 
-  return (
-    <div className="container-padding section-block-top bg-[var(--default)]">
-      <div className="flex items-center justify-between text-center md:text-start mb-6">
-        <h2 className="fl1 !w-full !text-white">{category}</h2>
+    return (
+        <div className="container-padding section-block-top bg-surfaceAlt">
+            <div className="flex items-center justify-between text-center md:text-start mb-6">
+                <h2 className="fl1 !w-full !text-white">{category}</h2>
 
         {/* Desktop Navigation Buttons */}
         {needsDesktopNavigation && (
